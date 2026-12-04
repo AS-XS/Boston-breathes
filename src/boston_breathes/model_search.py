@@ -123,13 +123,19 @@ def weekly_table() -> pl.DataFrame:
     return table.join(wide, on="week_start", how="left")
 
 
-def designs(df: pl.DataFrame, inputs: str) -> dict[str, np.ndarray]:
-    """The inputs of each kind of model: linear (model_comparison.py's week-of-year design), trees
-    (model_comparison.py's), and smooth (for the network, the Gaussian process and the support vector machine)."""
-    extra = [] if inputs == INPUTS[0] else EXTRA + university_columns(df)
-    linear = mc.design(df, mc.WEEKS, ["presence_index", *extra])
-    trees = mc.design(df, mc.TREES, ["presence_index", *extra])
-    x = df.select(*mc.WEATHER, *mc.CALENDAR, "network", "presence_index", *extra).cast(pl.Float64).to_numpy()
+def input_columns(df: pl.DataFrame, inputs: str) -> list[str]:
+    """The inputs beyond model_comparison.py's weather, holidays and network size: the index, and with more
+    inputs the extra ones and the universities' calendars."""
+    return ["presence_index"] if inputs == INPUTS[0] else ["presence_index", *EXTRA, *university_columns(df)]
+
+
+def designs(df: pl.DataFrame, columns: list[str]) -> dict[str, np.ndarray]:
+    """The inputs of each kind of model, with `columns` added: linear (model_comparison.py's week-of-year design),
+    trees (model_comparison.py's), and smooth (for the network, the Gaussian process and the support vector
+    machine)."""
+    linear = mc.design(df, mc.WEEKS, columns)
+    trees = mc.design(df, mc.TREES, columns)
+    x = df.select(*mc.WEATHER, *mc.CALENDAR, "network", *columns).cast(pl.Float64).to_numpy()
     angle = (df["day_of_year"].to_numpy() - 1) * 2 * np.pi / 365.25
     season = np.column_stack([f(k * angle) for k in range(1, 5) for f in (np.sin, np.cos)])
     return {"linear": linear, "trees": trees, "smooth": np.column_stack([x, season, *mc.levels(df, "year")])}
@@ -236,23 +242,31 @@ def combine(pred: dict, oof: dict, y: np.ndarray) -> tuple[dict, np.ndarray]:
             "mean: ridge, tuned trees, neural network": p[:, three].mean(axis=1)}, w
 
 
+def held_out_month(d: dict[str, np.ndarray], y: np.ndarray, weeks: np.ndarray, months: np.ndarray,
+                   month: str) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Every model's predictions for one calendar month, fitted without it and the week on either side, and the
+    weights of the stack of all eleven."""
+    test = months == month
+    buffer = np.timedelta64(7 * mc.BUFFER_WEEKS, "D")
+    train = ~((weeks >= weeks[test].min() - buffer) & (weeks <= weeks[test].max() + buffer))
+    p, o = target_members(d, y, months, train, test)
+    c, w = combine(p, o, y[train])
+    return {**p, **c}, w
+
+
 def target_predictions(target: str, inputs: str) -> tuple[pl.DataFrame, np.ndarray]:
     """Held-out predictions of every model for every week, and the mean stacking weights."""
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
     with threadpool_limits(limits=1):
         df = mc.prepare(weekly_table(), target)
-        d = designs(df, inputs)
+        d = designs(df, input_columns(df, inputs))
         y, weeks, months = df["y"].to_numpy(), df["week_start"].to_numpy(), df["block"].to_numpy()
-        buffer = np.timedelta64(7 * mc.BUFFER_WEEKS, "D")
         pred = {n: np.empty(len(y)) for n in [*SINGLES, *COMBINED]}
         weights = []
         for month in np.unique(months):
-            test = months == month
-            train = ~((weeks >= weeks[test].min() - buffer) & (weeks <= weeks[test].max() + buffer))
-            p, o = target_members(d, y, months, train, test)
-            c, w = combine(p, o, y[train])
-            for name, v in {**p, **c}.items():
-                pred[name][test] = v
+            p, w = held_out_month(d, y, weeks, months, month)
+            for name, v in p.items():
+                pred[name][months == month] = v
             weights.append(w)
     return (df.select("week_start", "y", "block", (pl.col("presence_index") >= mc.IN_SESSION).alias("in_session"))
             .with_columns(**{n: pl.Series(v) for n, v in pred.items()}), np.mean(weights, axis=0))

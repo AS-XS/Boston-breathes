@@ -21,7 +21,7 @@ def test_extra_inputs_split_the_breaks_and_follow_the_index():
 
 def test_the_comparisons_inputs_are_model_comparisons_designs():
     df = mc.prepare(ms.weekly_table(), "MBTA total")
-    base, more = ms.designs(df, ms.INPUTS[0]), ms.designs(df, ms.INPUTS[1])
+    base, more = (ms.designs(df, ms.input_columns(df, inputs)) for inputs in ms.INPUTS)
     assert np.array_equal(base["linear"], mc.design(df, mc.WEEKS, ["presence_index"]))
     assert np.array_equal(base["trees"], mc.design(df, mc.TREES, ["presence_index"]))
     added = len(ms.EXTRA) + ms.TOP_UNIVERSITIES
