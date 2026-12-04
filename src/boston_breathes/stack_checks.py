@@ -34,6 +34,7 @@ Outputs in data/processed/:
 """
 
 import functools
+import multiprocessing
 import os
 import warnings
 from concurrent.futures import ProcessPoolExecutor
@@ -96,7 +97,8 @@ def predictions() -> pl.DataFrame:
     tables = {target: mc.prepare(ms.weekly_table(), target) for target in mc.TARGETS}
     tasks = [(target, inputs, month) for target, df in tables.items() for inputs in SETS
              for month in df["block"].unique().sort()]
-    with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
+    # Spawned, not forked: a worker forked after this process has read tables can hang inside polars.
+    with ProcessPoolExecutor(max_workers=os.cpu_count(), mp_context=multiprocessing.get_context("spawn")) as pool:
         results = dict(zip(tasks, pool.map(month_predictions, *zip(*tasks))))
     frames = []
     for target, df in tables.items():
