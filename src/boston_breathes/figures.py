@@ -2017,6 +2017,15 @@ def model_search_data() -> pl.DataFrame:
                           pl.col("rmse_change_pct_high").round(1).alias("high_pct")))
 
 
+def error_axis(values: pl.Series) -> alt.X:
+    """A typical-error axis zoomed to the values, with at most about six labels."""
+    low, high = math.floor(values.min()), math.ceil(values.max())
+    step = 1 if high - low <= 5 else 2 if high - low <= 10 else 4
+    return alt.X("error_pct:Q", title="Typical error on held-out months (%)",
+                 scale=alt.Scale(domain=[low, high], zero=False),
+                 axis=alt.Axis(values=list(range(low, high + 1, step)), labelExpr="datum.value + '%'"))
+
+
 def model_search_chart(t: dict) -> alt.TopLevelMixin:
     df = model_search_data()
     order = list(SEARCH_MODELS.values())
@@ -2028,11 +2037,7 @@ def model_search_chart(t: dict) -> alt.TopLevelMixin:
         data = df.filter(pl.col("target") == target)
         best = data.filter((pl.col("model") == pl.col("reference")) & (pl.col("inputs") == "the comparison's"))
         reference = best.row(0, named=True)
-        low, high = math.floor(data["error_pct"].min()), math.ceil(data["error_pct"].max())
-        step = 1 if high - low <= 6 else 2 if high - low <= 10 else 4  # at most about six labels
-        x = alt.X("error_pct:Q", title="Typical error on held-out months (%)",
-                  scale=alt.Scale(domain=[low, high], zero=False),
-                  axis=alt.Axis(values=list(range(low, high + 1, step)), labelExpr="datum.value + '%'"))
+        x = error_axis(data["error_pct"])
         y = alt.Y("label:N", sort=order, title=None,
                   axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8, labelLimit=300)
                   if i % 2 == 0 else None)
@@ -2063,6 +2068,117 @@ def model_search_table() -> pl.DataFrame:
         pl.col("error_pct").alias("Typical error on held-out months (%)"),
         pl.col("change_pct").alias("Change against the best existing model (%)"),
         pl.col("low_pct").alias("95% low (%)"), pl.col("high_pct").alias("95% high (%)"))
+
+
+CHECK_KINDS = {"all weeks": "All weeks", "fully in session": "Fully in session",
+               "partly in session": "Partly in session", "out of session": "Out of session",
+               "before the pandemic": "Before the pandemic", "after the pandemic": "After the pandemic"}
+CHECK_ENTRIES = {"reference": "The comparison's better model", "all": "Stack, all inputs",
+                 "the index and the weather detail": "Stack, the index and weather detail",
+                 "the weather detail alone": "Stack, weather detail alone (no student calendars)"}
+
+
+def stack_checks_data() -> pl.DataFrame:
+    entry = pl.when(pl.col("model") == "reference").then(pl.lit("reference")).otherwise(pl.col("inputs"))
+    return (read("stack_checks_accuracy.csv")
+            .filter((pl.col("model") == "reference") | (pl.col("model") == "stacked, all"))
+            .with_columns(entry.replace_strict(CHECK_ENTRIES).alias("entry"),
+                          pl.col("kind_of_week").replace_strict(CHECK_KINDS).alias("kind"),
+                          pl.col("typical_error_pct").round(2).alias("error_pct"),
+                          pl.col("change_against_all_pct").round(1).alias("against_all_pct"),
+                          pl.col("change_against_all_pct_low").round(1).alias("low_pct"),
+                          pl.col("change_against_all_pct_high").round(1).alias("high_pct")))
+
+
+def stack_checks_chart(t: dict) -> alt.TopLevelMixin:
+    df = stack_checks_data()
+    entries = list(CHECK_ENTRIES.values())
+    shape = alt.Scale(domain=entries, range=["circle", "circle", "square", "diamond"])
+    color = alt.Scale(domain=entries, range=[t["muted"], t["series1"], t["series3"], t["series2"]])
+    panels = []
+    for i, target in enumerate(TARGETS):
+        data = df.filter(pl.col("target") == target)
+        x = error_axis(data["error_pct"])
+        y = alt.Y("kind:N", sort=list(CHECK_KINDS.values()), title=None,
+                  axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8)
+                  if i % 2 == 0 else None)
+        tooltip = [alt.Tooltip("target:N", title="Target"), alt.Tooltip("kind:N", title="Weeks"),
+                   alt.Tooltip("entry:N", title="Model"),
+                   alt.Tooltip("error_pct:Q", title="Typical error (%)", format=".2f"),
+                   alt.Tooltip("against_all_pct:Q", title="Change against all inputs (%)", format="+.1f"),
+                   alt.Tooltip("low_pct:Q", title="95% low (%)", format="+.1f"),
+                   alt.Tooltip("high_pct:Q", title="95% high (%)", format="+.1f")]
+        legend = alt.Legend(title=None, orient="top", direction="horizontal", columns=2) if i == 0 else None
+        points = alt.Chart(data).mark_point(size=60, filled=True, opacity=1, stroke=t["surface"],
+                                            strokeWidth=1).encode(
+            x=x, y=y, yOffset=alt.YOffset("entry:N", sort=entries, scale=alt.Scale(paddingOuter=0.6)),
+            shape=alt.Shape("entry:N", scale=shape, legend=legend),
+            color=alt.Color("entry:N", scale=color, legend=legend), tooltip=tooltip)
+        panels.append(points.properties(width=(WIDTH - 260) // 2, height=alt.Step(9),
+                                        title=alt.Title(target, fontSize=12, anchor="start")))
+    return alt.vconcat(alt.hconcat(*panels[:2], spacing=24), alt.hconcat(*panels[2:], spacing=24), spacing=16)
+
+
+def stack_checks_table() -> pl.DataFrame:
+    return stack_checks_data().select(
+        pl.col("target").alias("Target"), pl.col("kind").alias("Weeks"), pl.col("entry").alias("Model"),
+        pl.col("error_pct").alias("Typical error on held-out months (%)"),
+        pl.col("against_all_pct").alias("Change against all inputs (%)"),
+        pl.col("low_pct").alias("95% low (%)"), pl.col("high_pct").alias("95% high (%)"))
+
+
+INTERVAL_METHODS = {"pooled": "From all other months' errors", "by kind of week": "From weeks of the same kind",
+                    "by period": "From weeks of the same period",
+                    "by kind of week and period": "From weeks of the same kind and period"}
+
+
+def stack_intervals_data() -> pl.DataFrame:
+    return (read("stack_checks_intervals.csv").filter(pl.col("model") == "stacked, all")
+            .with_columns(pl.col("method").replace_strict(INTERVAL_METHODS).alias("method_label"),
+                          pl.col("kind_of_week").replace_strict(CHECK_KINDS).alias("kind"),
+                          (100 * pl.col("level")).round(0).cast(pl.Int64).alias("level_pct"),
+                          (100 * pl.col("coverage")).round(1).alias("coverage_pct"),
+                          pl.col("half_width_pct").round(1)))
+
+
+def stack_intervals_chart(t: dict) -> alt.TopLevelMixin:
+    df = stack_intervals_data().filter(pl.col("level_pct") == 80)
+    methods = list(INTERVAL_METHODS.values())
+    shape = alt.Scale(domain=methods, range=["circle", "circle", "square", "diamond"])
+    color = alt.Scale(domain=methods, range=[t["muted"], t["series1"], t["series3"], t["series2"]])
+    low = math.floor(df["coverage_pct"].min() / 10) * 10
+    x = alt.X("coverage_pct:Q", title="Share of weeks inside their 80% interval (%)",
+              scale=alt.Scale(domain=[low, 100], zero=False),
+              axis=alt.Axis(values=list(range(low, 101, 10)), labelExpr="datum.value + '%'"))
+    panels = []
+    for i, target in enumerate(TARGETS):
+        data = df.filter(pl.col("target") == target)
+        y = alt.Y("kind:N", sort=list(CHECK_KINDS.values()), title=None,
+                  axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8)
+                  if i % 2 == 0 else None)
+        tooltip = [alt.Tooltip("target:N", title="Target"), alt.Tooltip("kind:N", title="Weeks"),
+                   alt.Tooltip("method_label:N", title="Interval"),
+                   alt.Tooltip("coverage_pct:Q", title="Inside the 80% interval (%)", format=".1f"),
+                   alt.Tooltip("half_width_pct:Q", title="Mean half-width (%)", format=".1f"),
+                   alt.Tooltip("weeks:Q", title="Weeks")]
+        legend = alt.Legend(title=None, orient="top", direction="horizontal", columns=2) if i == 0 else None
+        level = alt.Chart(pl.DataFrame({"coverage_pct": [80]})).mark_rule(
+            color=t["ink2"], strokeWidth=1, strokeDash=[4, 3]).encode(x=x)
+        points = alt.Chart(data).mark_point(size=60, filled=True, opacity=1, stroke=t["surface"],
+                                            strokeWidth=1).encode(
+            x=x, y=y, yOffset=alt.YOffset("method_label:N", sort=methods, scale=alt.Scale(paddingOuter=0.6)),
+            shape=alt.Shape("method_label:N", scale=shape, legend=legend),
+            color=alt.Color("method_label:N", scale=color, legend=legend), tooltip=tooltip)
+        panels.append(alt.layer(level, points).properties(
+            width=(WIDTH - 260) // 2, height=alt.Step(9), title=alt.Title(target, fontSize=12, anchor="start")))
+    return alt.vconcat(alt.hconcat(*panels[:2], spacing=24), alt.hconcat(*panels[2:], spacing=24), spacing=16)
+
+
+def stack_intervals_table() -> pl.DataFrame:
+    return stack_intervals_data().select(
+        pl.col("target").alias("Target"), pl.col("kind").alias("Weeks"), pl.col("method_label").alias("Interval"),
+        pl.col("level_pct").alias("Level (%)"), pl.col("coverage_pct").alias("Weeks inside (%)"),
+        pl.col("half_width_pct").alias("Mean half-width (%)"))
 
 
 FINAL_STEPS = {"subway": "Subway alone", "bikes": "Bluebikes alone", "subway and bikes": "Subway and Bluebikes together",
@@ -2165,8 +2281,8 @@ SECTION_F = {
     "intro": "Section F of the Boston Breathes figures: each model scored on data it was not fitted on, against a "
              "baseline, the steps to the final shares away, and combinations of models. Values come from "
              "data/processed/population_model_forward.csv, model_comparison.csv, joint_population_shares.csv, "
-             "population_estimate_shares.csv, ensemble_targets_accuracy.csv, ensemble_signals_accuracy.csv and "
-             "model_search_targets.csv.",
+             "population_estimate_shares.csv, ensemble_targets_accuracy.csv, ensemble_signals_accuracy.csv, "
+             "model_search_targets.csv, stack_checks_accuracy.csv and stack_checks_intervals.csv.",
     "charts": [
         {
             "name": "f16_population_model_tests",
@@ -2257,6 +2373,32 @@ SECTION_F = {
                       "single one's lead is partly luck. The table gives each change in error with its 95% interval "
                       "from resampling months."],
             "chart": model_search_chart, "table": model_search_table,
+        },
+        {
+            "name": "f23_stack_checks",
+            "title": "Travel models: what the student calendars add to the best model",
+            "question": "Does the best model still need the student calendars, and in which weeks?",
+            "notes": ["Typical error on held-out months of the stack of eleven models with all inputs, with the index "
+                      "and the weather detail only, and with the weather detail alone, which has no input from the "
+                      "student calendars (the season, holidays and weather stay); grey: the comparison's better model "
+                      "with the index.",
+                      "Kinds of week by the Student Presence Index: fully in session at 0.9 or more, out of session "
+                      "at 0.1 or less. The table gives the change in error against all inputs with its 95% interval "
+                      "from resampling months."],
+            "chart": stack_checks_chart, "table": stack_checks_table,
+        },
+        {
+            "name": "f24_stack_intervals",
+            "title": "Travel models: do the best model's intervals hold in every kind of week?",
+            "question": "How often does the stack's 80% interval contain the week's travel?",
+            "notes": ["Each week's interval is the stack's held-out prediction plus or minus the 80th percentile of "
+                      "the absolute held-out errors of the other months (without the week on either side), from all "
+                      "of them or only from weeks of the same kind, of the same period (before or after the "
+                      "pandemic), or both. The dashed line is the level the intervals claim.",
+                      "The groupings by period were added after a first run showed the pooled intervals too narrow "
+                      "after the pandemic for the subway. The table gives 95% intervals too, and the mean half-width "
+                      "of each."],
+            "chart": stack_intervals_chart, "table": stack_intervals_table,
         },
     ],
 }

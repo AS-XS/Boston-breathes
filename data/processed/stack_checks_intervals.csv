@@ -1,0 +1,385 @@
+target,model,method,level,kind_of_week,weeks,coverage,half_width_pct
+Bluebikes campus ratio,"stacked, all",pooled,0.8,all weeks,534,0.8015,6.1431
+Bluebikes campus ratio,"stacked, all",pooled,0.8,fully in session,231,0.8009,6.1414
+Bluebikes campus ratio,"stacked, all",pooled,0.8,partly in session,142,0.7254,6.1368
+Bluebikes campus ratio,"stacked, all",pooled,0.8,out of session,161,0.8696,6.1511
+Bluebikes campus ratio,"stacked, all",pooled,0.8,before the pandemic,269,0.7175,6.1366
+Bluebikes campus ratio,"stacked, all",pooled,0.8,after the pandemic,265,0.8868,6.1497
+Bluebikes campus ratio,"stacked, all",pooled,0.95,all weeks,534,0.9494,10.9384
+Bluebikes campus ratio,"stacked, all",pooled,0.95,fully in session,231,0.9654,10.9397
+Bluebikes campus ratio,"stacked, all",pooled,0.95,partly in session,142,0.9155,10.9208
+Bluebikes campus ratio,"stacked, all",pooled,0.95,out of session,161,0.9565,10.952
+Bluebikes campus ratio,"stacked, all",pooled,0.95,before the pandemic,269,0.9294,10.9285
+Bluebikes campus ratio,"stacked, all",pooled,0.95,after the pandemic,265,0.9698,10.9484
+Bluebikes campus ratio,"stacked, all",by kind of week,0.8,all weeks,534,0.7996,6.3958
+Bluebikes campus ratio,"stacked, all",by kind of week,0.8,fully in session,231,0.7965,6.2507
+Bluebikes campus ratio,"stacked, all",by kind of week,0.8,partly in session,142,0.8028,7.6044
+Bluebikes campus ratio,"stacked, all",by kind of week,0.8,out of session,161,0.8012,5.5381
+Bluebikes campus ratio,"stacked, all",by kind of week,0.8,before the pandemic,269,0.7212,6.3633
+Bluebikes campus ratio,"stacked, all",by kind of week,0.8,after the pandemic,265,0.8792,6.4288
+Bluebikes campus ratio,"stacked, all",by kind of week,0.95,all weeks,534,0.9532,11.6265
+Bluebikes campus ratio,"stacked, all",by kind of week,0.95,fully in session,231,0.9481,10.2805
+Bluebikes campus ratio,"stacked, all",by kind of week,0.95,partly in session,142,0.9577,12.429
+Bluebikes campus ratio,"stacked, all",by kind of week,0.95,out of session,161,0.9565,12.8499
+Bluebikes campus ratio,"stacked, all",by kind of week,0.95,before the pandemic,269,0.9257,11.5888
+Bluebikes campus ratio,"stacked, all",by kind of week,0.95,after the pandemic,265,0.9811,11.6648
+Bluebikes campus ratio,"stacked, all",by period,0.8,all weeks,534,0.8015,6.4948
+Bluebikes campus ratio,"stacked, all",by period,0.8,fully in session,231,0.8139,6.5151
+Bluebikes campus ratio,"stacked, all",by period,0.8,partly in session,142,0.7394,6.4708
+Bluebikes campus ratio,"stacked, all",by period,0.8,out of session,161,0.8385,6.4869
+Bluebikes campus ratio,"stacked, all",by period,0.8,before the pandemic,269,0.803,7.6339
+Bluebikes campus ratio,"stacked, all",by period,0.8,after the pandemic,265,0.8,5.3385
+Bluebikes campus ratio,"stacked, all",by period,0.95,all weeks,534,0.9476,11.4508
+Bluebikes campus ratio,"stacked, all",by period,0.95,fully in session,231,0.9654,11.4832
+Bluebikes campus ratio,"stacked, all",by period,0.95,partly in session,142,0.9296,11.398
+Bluebikes campus ratio,"stacked, all",by period,0.95,out of session,161,0.9379,11.4507
+Bluebikes campus ratio,"stacked, all",by period,0.95,before the pandemic,269,0.9442,12.833
+Bluebikes campus ratio,"stacked, all",by period,0.95,after the pandemic,265,0.9509,10.0477
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.8,all weeks,534,0.8146,6.567
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.8,fully in session,231,0.8095,6.5663
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.8,partly in session,142,0.8099,7.6346
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.8,out of session,161,0.8261,5.6264
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.8,before the pandemic,269,0.8141,7.6892
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.8,after the pandemic,265,0.8151,5.4278
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.95,all weeks,534,0.9551,12.1642
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.95,fully in session,231,0.9567,10.3696
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.95,partly in session,142,0.9507,12.4132
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.95,out of session,161,0.9565,14.5196
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.95,before the pandemic,269,0.9591,14.5143
+Bluebikes campus ratio,"stacked, all",by kind of week and period,0.95,after the pandemic,265,0.9509,9.7787
+Bluebikes campus ratio,reference,pooled,0.8,all weeks,534,0.8015,7.099
+Bluebikes campus ratio,reference,pooled,0.8,fully in session,231,0.8052,7.0991
+Bluebikes campus ratio,reference,pooled,0.8,partly in session,142,0.7324,7.0859
+Bluebikes campus ratio,reference,pooled,0.8,out of session,161,0.8571,7.1102
+Bluebikes campus ratio,reference,pooled,0.8,before the pandemic,269,0.7063,7.0805
+Bluebikes campus ratio,reference,pooled,0.8,after the pandemic,265,0.8981,7.1177
+Bluebikes campus ratio,reference,pooled,0.95,all weeks,534,0.9513,12.4405
+Bluebikes campus ratio,reference,pooled,0.95,fully in session,231,0.9654,12.4408
+Bluebikes campus ratio,reference,pooled,0.95,partly in session,142,0.9225,12.4363
+Bluebikes campus ratio,reference,pooled,0.95,out of session,161,0.9565,12.4437
+Bluebikes campus ratio,reference,pooled,0.95,before the pandemic,269,0.9182,12.4339
+Bluebikes campus ratio,reference,pooled,0.95,after the pandemic,265,0.9849,12.4471
+Bluebikes campus ratio,reference,by kind of week,0.8,all weeks,534,0.7996,7.2153
+Bluebikes campus ratio,reference,by kind of week,0.8,fully in session,231,0.8009,7.0796
+Bluebikes campus ratio,reference,by kind of week,0.8,partly in session,142,0.7958,8.4586
+Bluebikes campus ratio,reference,by kind of week,0.8,out of session,161,0.8012,6.3136
+Bluebikes campus ratio,reference,by kind of week,0.8,before the pandemic,269,0.7175,7.1872
+Bluebikes campus ratio,reference,by kind of week,0.8,after the pandemic,265,0.883,7.2438
+Bluebikes campus ratio,reference,by kind of week,0.95,all weeks,534,0.9532,13.3722
+Bluebikes campus ratio,reference,by kind of week,0.95,fully in session,231,0.9524,12.0019
+Bluebikes campus ratio,reference,by kind of week,0.95,partly in session,142,0.9507,15.6053
+Bluebikes campus ratio,reference,by kind of week,0.95,out of session,161,0.9565,13.3687
+Bluebikes campus ratio,reference,by kind of week,0.95,before the pandemic,269,0.9182,13.2888
+Bluebikes campus ratio,reference,by kind of week,0.95,after the pandemic,265,0.9887,13.4568
+Bluebikes campus ratio,reference,by period,0.8,all weeks,534,0.8034,7.25
+Bluebikes campus ratio,reference,by period,0.8,fully in session,231,0.8268,7.2676
+Bluebikes campus ratio,reference,by period,0.8,partly in session,142,0.7324,7.1831
+Bluebikes campus ratio,reference,by period,0.8,out of session,161,0.8323,7.2839
+Bluebikes campus ratio,reference,by period,0.8,before the pandemic,269,0.8067,8.6773
+Bluebikes campus ratio,reference,by period,0.8,after the pandemic,265,0.8,5.8013
+Bluebikes campus ratio,reference,by period,0.95,all weeks,534,0.9532,12.9664
+Bluebikes campus ratio,reference,by period,0.95,fully in session,231,0.974,13.0234
+Bluebikes campus ratio,reference,by period,0.95,partly in session,142,0.9225,12.8819
+Bluebikes campus ratio,reference,by period,0.95,out of session,161,0.9503,12.959
+Bluebikes campus ratio,reference,by period,0.95,before the pandemic,269,0.9517,15.8913
+Bluebikes campus ratio,reference,by period,0.95,after the pandemic,265,0.9547,9.9973
+Bluebikes campus ratio,reference,by kind of week and period,0.8,all weeks,534,0.8109,7.3355
+Bluebikes campus ratio,reference,by kind of week and period,0.8,fully in session,231,0.8139,6.849
+Bluebikes campus ratio,reference,by kind of week and period,0.8,partly in session,142,0.8028,8.7095
+Bluebikes campus ratio,reference,by kind of week and period,0.8,out of session,161,0.8137,6.8217
+Bluebikes campus ratio,reference,by kind of week and period,0.8,before the pandemic,269,0.8104,8.8445
+Bluebikes campus ratio,reference,by kind of week and period,0.8,after the pandemic,265,0.8113,5.8037
+Bluebikes campus ratio,reference,by kind of week and period,0.95,all weeks,534,0.9551,14.9395
+Bluebikes campus ratio,reference,by kind of week and period,0.95,fully in session,231,0.9567,11.4658
+Bluebikes campus ratio,reference,by kind of week and period,0.95,partly in session,142,0.9577,18.9335
+Bluebikes campus ratio,reference,by kind of week and period,0.95,out of session,161,0.9503,16.4007
+Bluebikes campus ratio,reference,by kind of week and period,0.95,before the pandemic,269,0.9554,19.3373
+Bluebikes campus ratio,reference,by kind of week and period,0.95,after the pandemic,265,0.9547,10.4752
+MBTA campus ratio,"stacked, all",pooled,0.8,all weeks,538,0.7993,4.5842
+MBTA campus ratio,"stacked, all",pooled,0.8,fully in session,233,0.8112,4.5843
+MBTA campus ratio,"stacked, all",pooled,0.8,partly in session,144,0.7708,4.5812
+MBTA campus ratio,"stacked, all",pooled,0.8,out of session,161,0.8075,4.5869
+MBTA campus ratio,"stacked, all",pooled,0.8,before the pandemic,269,0.9182,4.6188
+MBTA campus ratio,"stacked, all",pooled,0.8,after the pandemic,269,0.6803,4.5497
+MBTA campus ratio,"stacked, all",pooled,0.95,all weeks,538,0.9517,14.3024
+MBTA campus ratio,"stacked, all",pooled,0.95,fully in session,233,0.9657,14.3052
+MBTA campus ratio,"stacked, all",pooled,0.95,partly in session,144,0.9375,14.3003
+MBTA campus ratio,"stacked, all",pooled,0.95,out of session,161,0.9441,14.3001
+MBTA campus ratio,"stacked, all",pooled,0.95,before the pandemic,269,0.9963,14.3824
+MBTA campus ratio,"stacked, all",pooled,0.95,after the pandemic,269,0.9071,14.2223
+MBTA campus ratio,"stacked, all",by kind of week,0.8,all weeks,538,0.8011,4.6962
+MBTA campus ratio,"stacked, all",by kind of week,0.8,fully in session,233,0.8026,4.4609
+MBTA campus ratio,"stacked, all",by kind of week,0.8,partly in session,144,0.8056,5.2152
+MBTA campus ratio,"stacked, all",by kind of week,0.8,out of session,161,0.795,4.5726
+MBTA campus ratio,"stacked, all",by kind of week,0.8,before the pandemic,269,0.9294,4.7581
+MBTA campus ratio,"stacked, all",by kind of week,0.8,after the pandemic,269,0.6729,4.6344
+MBTA campus ratio,"stacked, all",by kind of week,0.95,all weeks,538,0.9461,15.7616
+MBTA campus ratio,"stacked, all",by kind of week,0.95,fully in session,233,0.9399,13.0501
+MBTA campus ratio,"stacked, all",by kind of week,0.95,partly in session,144,0.9444,17.522
+MBTA campus ratio,"stacked, all",by kind of week,0.95,out of session,161,0.9565,18.1111
+MBTA campus ratio,"stacked, all",by kind of week,0.95,before the pandemic,269,0.9963,15.8538
+MBTA campus ratio,"stacked, all",by kind of week,0.95,after the pandemic,269,0.8959,15.6694
+MBTA campus ratio,"stacked, all",by period,0.8,all weeks,538,0.803,5.2868
+MBTA campus ratio,"stacked, all",by period,0.8,fully in session,233,0.7897,5.2615
+MBTA campus ratio,"stacked, all",by period,0.8,partly in session,144,0.7986,5.311
+MBTA campus ratio,"stacked, all",by period,0.8,out of session,161,0.8261,5.3016
+MBTA campus ratio,"stacked, all",by period,0.8,before the pandemic,269,0.803,3.4033
+MBTA campus ratio,"stacked, all",by period,0.8,after the pandemic,269,0.803,7.1703
+MBTA campus ratio,"stacked, all",by period,0.95,all weeks,538,0.948,13.3824
+MBTA campus ratio,"stacked, all",by period,0.95,fully in session,233,0.9442,13.2852
+MBTA campus ratio,"stacked, all",by period,0.95,partly in session,144,0.9375,13.4831
+MBTA campus ratio,"stacked, all",by period,0.95,out of session,161,0.9627,13.4332
+MBTA campus ratio,"stacked, all",by period,0.95,before the pandemic,269,0.9517,5.5954
+MBTA campus ratio,"stacked, all",by period,0.95,after the pandemic,269,0.9442,21.1695
+MBTA campus ratio,"stacked, all",by kind of week and period,0.8,all weeks,538,0.8067,5.4368
+MBTA campus ratio,"stacked, all",by kind of week and period,0.8,fully in session,233,0.8026,5.208
+MBTA campus ratio,"stacked, all",by kind of week and period,0.8,partly in session,144,0.8056,5.2466
+MBTA campus ratio,"stacked, all",by kind of week and period,0.8,out of session,161,0.8137,5.9381
+MBTA campus ratio,"stacked, all",by kind of week and period,0.8,before the pandemic,269,0.8104,3.4502
+MBTA campus ratio,"stacked, all",by kind of week and period,0.8,after the pandemic,269,0.803,7.4235
+MBTA campus ratio,"stacked, all",by kind of week and period,0.95,all weeks,538,0.9554,13.9871
+MBTA campus ratio,"stacked, all",by kind of week and period,0.95,fully in session,233,0.9571,12.9733
+MBTA campus ratio,"stacked, all",by kind of week and period,0.95,partly in session,144,0.9583,16.6304
+MBTA campus ratio,"stacked, all",by kind of week and period,0.95,out of session,161,0.9503,13.0901
+MBTA campus ratio,"stacked, all",by kind of week and period,0.95,before the pandemic,269,0.9591,5.5987
+MBTA campus ratio,"stacked, all",by kind of week and period,0.95,after the pandemic,269,0.9517,22.3756
+MBTA campus ratio,reference,pooled,0.8,all weeks,538,0.803,5.9149
+MBTA campus ratio,reference,pooled,0.8,fully in session,233,0.8026,5.9101
+MBTA campus ratio,reference,pooled,0.8,partly in session,144,0.8125,5.9071
+MBTA campus ratio,reference,pooled,0.8,out of session,161,0.795,5.929
+MBTA campus ratio,reference,pooled,0.8,before the pandemic,269,0.948,6.0241
+MBTA campus ratio,reference,pooled,0.8,after the pandemic,269,0.658,5.8058
+MBTA campus ratio,reference,pooled,0.95,all weeks,538,0.9498,14.9502
+MBTA campus ratio,reference,pooled,0.95,fully in session,233,0.9614,14.9507
+MBTA campus ratio,reference,pooled,0.95,partly in session,144,0.9444,14.9495
+MBTA campus ratio,reference,pooled,0.95,out of session,161,0.9379,14.9501
+MBTA campus ratio,reference,pooled,0.95,before the pandemic,269,0.9963,15.0594
+MBTA campus ratio,reference,pooled,0.95,after the pandemic,269,0.9033,14.841
+MBTA campus ratio,reference,by kind of week,0.8,all weeks,538,0.803,5.9787
+MBTA campus ratio,reference,by kind of week,0.8,fully in session,233,0.8026,6.0124
+MBTA campus ratio,reference,by kind of week,0.8,partly in session,144,0.7986,5.6881
+MBTA campus ratio,reference,by kind of week,0.8,out of session,161,0.8075,6.19
+MBTA campus ratio,reference,by kind of week,0.8,before the pandemic,269,0.9442,6.0747
+MBTA campus ratio,reference,by kind of week,0.8,after the pandemic,269,0.6617,5.8828
+MBTA campus ratio,reference,by kind of week,0.95,all weeks,538,0.9517,14.8067
+MBTA campus ratio,reference,by kind of week,0.95,fully in session,233,0.9528,12.2786
+MBTA campus ratio,reference,by kind of week,0.95,partly in session,144,0.9444,16.4658
+MBTA campus ratio,reference,by kind of week,0.95,out of session,161,0.9565,16.9815
+MBTA campus ratio,reference,by kind of week,0.95,before the pandemic,269,0.9963,14.8712
+MBTA campus ratio,reference,by kind of week,0.95,after the pandemic,269,0.9071,14.7422
+MBTA campus ratio,reference,by period,0.8,all weeks,538,0.803,6.5677
+MBTA campus ratio,reference,by period,0.8,fully in session,233,0.8069,6.5317
+MBTA campus ratio,reference,by period,0.8,partly in session,144,0.8056,6.6051
+MBTA campus ratio,reference,by period,0.8,out of session,161,0.795,6.5863
+MBTA campus ratio,reference,by period,0.8,before the pandemic,269,0.803,3.8361
+MBTA campus ratio,reference,by period,0.8,after the pandemic,269,0.803,9.2993
+MBTA campus ratio,reference,by period,0.95,all weeks,538,0.9498,12.8101
+MBTA campus ratio,reference,by period,0.95,fully in session,233,0.9442,12.7087
+MBTA campus ratio,reference,by period,0.95,partly in session,144,0.9444,12.8794
+MBTA campus ratio,reference,by period,0.95,out of session,161,0.9627,12.8948
+MBTA campus ratio,reference,by period,0.95,before the pandemic,269,0.948,6.5149
+MBTA campus ratio,reference,by period,0.95,after the pandemic,269,0.9517,19.1053
+MBTA campus ratio,reference,by kind of week and period,0.8,all weeks,538,0.8104,6.7496
+MBTA campus ratio,reference,by kind of week and period,0.8,fully in session,233,0.8026,6.4125
+MBTA campus ratio,reference,by kind of week and period,0.8,partly in session,144,0.8125,7.0345
+MBTA campus ratio,reference,by kind of week and period,0.8,out of session,161,0.8199,6.9827
+MBTA campus ratio,reference,by kind of week and period,0.8,before the pandemic,269,0.8104,4.0078
+MBTA campus ratio,reference,by kind of week and period,0.8,after the pandemic,269,0.8104,9.4915
+MBTA campus ratio,reference,by kind of week and period,0.95,all weeks,538,0.9554,13.6033
+MBTA campus ratio,reference,by kind of week and period,0.95,fully in session,233,0.9571,12.8113
+MBTA campus ratio,reference,by kind of week and period,0.95,partly in session,144,0.9514,15.5596
+MBTA campus ratio,reference,by kind of week and period,0.95,out of session,161,0.9565,12.9998
+MBTA campus ratio,reference,by kind of week and period,0.95,before the pandemic,269,0.9591,6.6589
+MBTA campus ratio,reference,by kind of week and period,0.95,after the pandemic,269,0.9517,20.5477
+Bluebikes total,"stacked, all",pooled,0.8,all weeks,534,0.8015,11.2322
+Bluebikes total,"stacked, all",pooled,0.8,fully in session,231,0.8312,11.2335
+Bluebikes total,"stacked, all",pooled,0.8,partly in session,142,0.7254,11.2015
+Bluebikes total,"stacked, all",pooled,0.8,out of session,161,0.8261,11.2574
+Bluebikes total,"stacked, all",pooled,0.8,before the pandemic,269,0.7918,11.2314
+Bluebikes total,"stacked, all",pooled,0.8,after the pandemic,265,0.8113,11.233
+Bluebikes total,"stacked, all",pooled,0.95,all weeks,534,0.9494,21.5102
+Bluebikes total,"stacked, all",pooled,0.95,fully in session,231,0.961,21.509
+Bluebikes total,"stacked, all",pooled,0.95,partly in session,142,0.9296,21.4911
+Bluebikes total,"stacked, all",pooled,0.95,out of session,161,0.9503,21.5287
+Bluebikes total,"stacked, all",pooled,0.95,before the pandemic,269,0.9517,21.5073
+Bluebikes total,"stacked, all",pooled,0.95,after the pandemic,265,0.9472,21.513
+Bluebikes total,"stacked, all",by kind of week,0.8,all weeks,534,0.8052,11.3146
+Bluebikes total,"stacked, all",by kind of week,0.8,fully in session,231,0.8009,10.0726
+Bluebikes total,"stacked, all",by kind of week,0.8,partly in session,142,0.8028,14.1169
+Bluebikes total,"stacked, all",by kind of week,0.8,out of session,161,0.8137,10.625
+Bluebikes total,"stacked, all",by kind of week,0.8,before the pandemic,269,0.7955,11.3006
+Bluebikes total,"stacked, all",by kind of week,0.8,after the pandemic,265,0.8151,11.3288
+Bluebikes total,"stacked, all",by kind of week,0.95,all weeks,534,0.9532,23.0825
+Bluebikes total,"stacked, all",by kind of week,0.95,fully in session,231,0.9524,20.4888
+Bluebikes total,"stacked, all",by kind of week,0.95,partly in session,142,0.9507,26.015
+Bluebikes total,"stacked, all",by kind of week,0.95,out of session,161,0.9565,24.2173
+Bluebikes total,"stacked, all",by kind of week,0.95,before the pandemic,269,0.9517,23.0402
+Bluebikes total,"stacked, all",by kind of week,0.95,after the pandemic,265,0.9547,23.1254
+Bluebikes total,"stacked, all",by period,0.8,all weeks,534,0.7996,11.3647
+Bluebikes total,"stacked, all",by period,0.8,fully in session,231,0.8355,11.3727
+Bluebikes total,"stacked, all",by period,0.8,partly in session,142,0.7183,11.3147
+Bluebikes total,"stacked, all",by period,0.8,out of session,161,0.8199,11.3973
+Bluebikes total,"stacked, all",by period,0.8,before the pandemic,269,0.7993,11.6715
+Bluebikes total,"stacked, all",by period,0.8,after the pandemic,265,0.8,11.0532
+Bluebikes total,"stacked, all",by period,0.95,all weeks,534,0.9513,22.3378
+Bluebikes total,"stacked, all",by period,0.95,fully in session,231,0.961,22.3566
+Bluebikes total,"stacked, all",by period,0.95,partly in session,142,0.9366,22.2219
+Bluebikes total,"stacked, all",by period,0.95,out of session,161,0.9503,22.4132
+Bluebikes total,"stacked, all",by period,0.95,before the pandemic,269,0.9517,22.3055
+Bluebikes total,"stacked, all",by period,0.95,after the pandemic,265,0.9509,22.3706
+Bluebikes total,"stacked, all",by kind of week and period,0.8,all weeks,534,0.809,11.7376
+Bluebikes total,"stacked, all",by kind of week and period,0.8,fully in session,231,0.8009,10.4499
+Bluebikes total,"stacked, all",by kind of week and period,0.8,partly in session,142,0.8169,14.6267
+Bluebikes total,"stacked, all",by kind of week and period,0.8,out of session,161,0.8137,11.037
+Bluebikes total,"stacked, all",by kind of week and period,0.8,before the pandemic,269,0.8104,12.1479
+Bluebikes total,"stacked, all",by kind of week and period,0.8,after the pandemic,265,0.8075,11.3211
+Bluebikes total,"stacked, all",by kind of week and period,0.95,all weeks,534,0.9588,25.0688
+Bluebikes total,"stacked, all",by kind of week and period,0.95,fully in session,231,0.9567,21.391
+Bluebikes total,"stacked, all",by kind of week and period,0.95,partly in session,142,0.9577,27.158
+Bluebikes total,"stacked, all",by kind of week and period,0.95,out of session,161,0.9627,28.503
+Bluebikes total,"stacked, all",by kind of week and period,0.95,before the pandemic,269,0.9591,24.1956
+Bluebikes total,"stacked, all",by kind of week and period,0.95,after the pandemic,265,0.9585,25.9552
+Bluebikes total,reference,pooled,0.8,all weeks,534,0.8015,15.3465
+Bluebikes total,reference,pooled,0.8,fully in session,231,0.8442,15.3689
+Bluebikes total,reference,pooled,0.8,partly in session,142,0.7817,15.3421
+Bluebikes total,reference,pooled,0.8,out of session,161,0.7578,15.3185
+Bluebikes total,reference,pooled,0.8,before the pandemic,269,0.777,15.3355
+Bluebikes total,reference,pooled,0.8,after the pandemic,265,0.8264,15.3577
+Bluebikes total,reference,pooled,0.95,all weeks,534,0.9476,27.7207
+Bluebikes total,reference,pooled,0.95,fully in session,231,0.9524,27.7291
+Bluebikes total,reference,pooled,0.95,partly in session,142,0.9366,27.6704
+Bluebikes total,reference,pooled,0.95,out of session,161,0.9503,27.7531
+Bluebikes total,reference,pooled,0.95,before the pandemic,269,0.9405,27.7056
+Bluebikes total,reference,pooled,0.95,after the pandemic,265,0.9547,27.7361
+Bluebikes total,reference,by kind of week,0.8,all weeks,534,0.8034,15.0635
+Bluebikes total,reference,by kind of week,0.8,fully in session,231,0.7965,13.8002
+Bluebikes total,reference,by kind of week,0.8,partly in session,142,0.8099,15.7047
+Bluebikes total,reference,by kind of week,0.8,out of session,161,0.8075,16.3107
+Bluebikes total,reference,by kind of week,0.8,before the pandemic,269,0.7658,15.0134
+Bluebikes total,reference,by kind of week,0.8,after the pandemic,265,0.8415,15.1145
+Bluebikes total,reference,by kind of week,0.95,all weeks,534,0.9494,29.8095
+Bluebikes total,reference,by kind of week,0.95,fully in session,231,0.9437,27.7359
+Bluebikes total,reference,by kind of week,0.95,partly in session,142,0.9507,34.4724
+Bluebikes total,reference,by kind of week,0.95,out of session,161,0.9565,28.6718
+Bluebikes total,reference,by kind of week,0.95,before the pandemic,269,0.9368,29.6645
+Bluebikes total,reference,by kind of week,0.95,after the pandemic,265,0.9623,29.9566
+Bluebikes total,reference,by period,0.8,all weeks,534,0.8052,15.219
+Bluebikes total,reference,by period,0.8,fully in session,231,0.8528,15.2529
+Bluebikes total,reference,by period,0.8,partly in session,142,0.7887,15.2037
+Bluebikes total,reference,by period,0.8,out of session,161,0.7516,15.184
+Bluebikes total,reference,by period,0.8,before the pandemic,269,0.803,16.0271
+Bluebikes total,reference,by period,0.8,after the pandemic,265,0.8075,14.3988
+Bluebikes total,reference,by period,0.95,all weeks,534,0.9476,28.027
+Bluebikes total,reference,by period,0.95,fully in session,231,0.9567,28.0971
+Bluebikes total,reference,by period,0.95,partly in session,142,0.9296,27.9008
+Bluebikes total,reference,by period,0.95,out of session,161,0.9503,28.0378
+Bluebikes total,reference,by period,0.95,before the pandemic,269,0.9442,29.637
+Bluebikes total,reference,by period,0.95,after the pandemic,265,0.9509,26.3928
+Bluebikes total,reference,by kind of week and period,0.8,all weeks,534,0.8015,15.2478
+Bluebikes total,reference,by kind of week and period,0.8,fully in session,231,0.8095,13.7095
+Bluebikes total,reference,by kind of week and period,0.8,partly in session,142,0.8028,16.2212
+Bluebikes total,reference,by kind of week and period,0.8,out of session,161,0.7888,16.5963
+Bluebikes total,reference,by kind of week and period,0.8,before the pandemic,269,0.7993,16.3596
+Bluebikes total,reference,by kind of week and period,0.8,after the pandemic,265,0.8038,14.1192
+Bluebikes total,reference,by kind of week and period,0.95,all weeks,534,0.9532,31.4153
+Bluebikes total,reference,by kind of week and period,0.95,fully in session,231,0.9481,29.2927
+Bluebikes total,reference,by kind of week and period,0.95,partly in session,142,0.9577,37.21
+Bluebikes total,reference,by kind of week and period,0.95,out of session,161,0.9565,29.35
+Bluebikes total,reference,by kind of week and period,0.95,before the pandemic,269,0.948,33.7152
+Bluebikes total,reference,by kind of week and period,0.95,after the pandemic,265,0.9585,29.0807
+MBTA total,"stacked, all",pooled,0.8,all weeks,538,0.8011,7.2771
+MBTA total,"stacked, all",pooled,0.8,fully in session,233,0.8069,7.2785
+MBTA total,"stacked, all",pooled,0.8,partly in session,144,0.8611,7.2818
+MBTA total,"stacked, all",pooled,0.8,out of session,161,0.7391,7.2709
+MBTA total,"stacked, all",pooled,0.8,before the pandemic,269,0.881,7.3077
+MBTA total,"stacked, all",pooled,0.8,after the pandemic,269,0.7212,7.2465
+MBTA total,"stacked, all",pooled,0.95,all weeks,538,0.9517,16.9509
+MBTA total,"stacked, all",pooled,0.95,fully in session,233,0.9614,16.9753
+MBTA total,"stacked, all",pooled,0.95,partly in session,144,0.9653,16.9574
+MBTA total,"stacked, all",pooled,0.95,out of session,161,0.9255,16.9097
+MBTA total,"stacked, all",pooled,0.95,before the pandemic,269,0.9888,17.2003
+MBTA total,"stacked, all",pooled,0.95,after the pandemic,269,0.9145,16.7015
+MBTA total,"stacked, all",by kind of week,0.8,all weeks,538,0.8067,7.6171
+MBTA total,"stacked, all",by kind of week,0.8,fully in session,233,0.8069,7.0083
+MBTA total,"stacked, all",by kind of week,0.8,partly in session,144,0.8056,6.4782
+MBTA total,"stacked, all",by kind of week,0.8,out of session,161,0.8075,9.5169
+MBTA total,"stacked, all",by kind of week,0.8,before the pandemic,269,0.8848,7.6827
+MBTA total,"stacked, all",by kind of week,0.8,after the pandemic,269,0.7286,7.5516
+MBTA total,"stacked, all",by kind of week,0.95,all weeks,538,0.9517,15.9949
+MBTA total,"stacked, all",by kind of week,0.95,fully in session,233,0.9485,13.9453
+MBTA total,"stacked, all",by kind of week,0.95,partly in session,144,0.9514,13.8282
+MBTA total,"stacked, all",by kind of week,0.95,out of session,161,0.9565,20.8992
+MBTA total,"stacked, all",by kind of week,0.95,before the pandemic,269,0.9888,16.0562
+MBTA total,"stacked, all",by kind of week,0.95,after the pandemic,269,0.9145,15.9337
+MBTA total,"stacked, all",by period,0.8,all weeks,538,0.7974,7.9479
+MBTA total,"stacked, all",by period,0.8,fully in session,233,0.7983,7.9187
+MBTA total,"stacked, all",by period,0.8,partly in session,144,0.8264,7.9672
+MBTA total,"stacked, all",by period,0.8,out of session,161,0.7702,7.9729
+MBTA total,"stacked, all",by period,0.8,before the pandemic,269,0.7993,5.665
+MBTA total,"stacked, all",by period,0.8,after the pandemic,269,0.7955,10.2308
+MBTA total,"stacked, all",by period,0.95,all weeks,538,0.948,15.0337
+MBTA total,"stacked, all",by period,0.95,fully in session,233,0.9614,14.9803
+MBTA total,"stacked, all",by period,0.95,partly in session,144,0.9514,15.0975
+MBTA total,"stacked, all",by period,0.95,out of session,161,0.9255,15.0538
+MBTA total,"stacked, all",by period,0.95,before the pandemic,269,0.948,10.1548
+MBTA total,"stacked, all",by period,0.95,after the pandemic,269,0.948,19.9125
+MBTA total,"stacked, all",by kind of week and period,0.8,all weeks,538,0.7993,7.7632
+MBTA total,"stacked, all",by kind of week and period,0.8,fully in session,233,0.7897,7.415
+MBTA total,"stacked, all",by kind of week and period,0.8,partly in session,144,0.8056,6.3956
+MBTA total,"stacked, all",by kind of week and period,0.8,out of session,161,0.8075,9.4904
+MBTA total,"stacked, all",by kind of week and period,0.8,before the pandemic,269,0.803,5.6726
+MBTA total,"stacked, all",by kind of week and period,0.8,after the pandemic,269,0.7955,9.8539
+MBTA total,"stacked, all",by kind of week and period,0.95,all weeks,538,0.9554,17.2276
+MBTA total,"stacked, all",by kind of week and period,0.95,fully in session,233,0.9528,14.6251
+MBTA total,"stacked, all",by kind of week and period,0.95,partly in session,144,0.9583,17.0644
+MBTA total,"stacked, all",by kind of week and period,0.95,out of session,161,0.9565,21.1398
+MBTA total,"stacked, all",by kind of week and period,0.95,before the pandemic,269,0.9554,11.4005
+MBTA total,"stacked, all",by kind of week and period,0.95,after the pandemic,269,0.9554,23.0547
+MBTA total,reference,pooled,0.8,all weeks,538,0.8011,8.9879
+MBTA total,reference,pooled,0.8,fully in session,233,0.824,8.9899
+MBTA total,reference,pooled,0.8,partly in session,144,0.8264,8.9769
+MBTA total,reference,pooled,0.8,out of session,161,0.7453,8.9951
+MBTA total,reference,pooled,0.8,before the pandemic,269,0.8959,9.0422
+MBTA total,reference,pooled,0.8,after the pandemic,269,0.7063,8.9337
+MBTA total,reference,pooled,0.95,all weeks,538,0.9517,16.1001
+MBTA total,reference,pooled,0.95,fully in session,233,0.9657,16.1138
+MBTA total,reference,pooled,0.95,partly in session,144,0.9583,16.0947
+MBTA total,reference,pooled,0.95,out of session,161,0.9255,16.0852
+MBTA total,reference,pooled,0.95,before the pandemic,269,0.9888,16.173
+MBTA total,reference,pooled,0.95,after the pandemic,269,0.9145,16.0273
+MBTA total,reference,by kind of week,0.8,all weeks,538,0.803,8.9806
+MBTA total,reference,by kind of week,0.8,fully in session,233,0.8026,8.5763
+MBTA total,reference,by kind of week,0.8,partly in session,144,0.8056,8.3399
+MBTA total,reference,by kind of week,0.8,out of session,161,0.8012,10.1389
+MBTA total,reference,by kind of week,0.8,before the pandemic,269,0.881,9.0263
+MBTA total,reference,by kind of week,0.8,after the pandemic,269,0.7249,8.935
+MBTA total,reference,by kind of week,0.95,all weeks,538,0.9517,15.536
+MBTA total,reference,by kind of week,0.95,fully in session,233,0.9528,13.6324
+MBTA total,reference,by kind of week,0.95,partly in session,144,0.9514,13.9267
+MBTA total,reference,by kind of week,0.95,out of session,161,0.9503,19.7305
+MBTA total,reference,by kind of week,0.95,before the pandemic,269,0.9888,15.577
+MBTA total,reference,by kind of week,0.95,after the pandemic,269,0.9145,15.4951
+MBTA total,reference,by period,0.8,all weeks,538,0.8011,8.9005
+MBTA total,reference,by period,0.8,fully in session,233,0.8112,8.8805
+MBTA total,reference,by period,0.8,partly in session,144,0.8194,8.9407
+MBTA total,reference,by period,0.8,out of session,161,0.7702,8.8936
+MBTA total,reference,by period,0.8,before the pandemic,269,0.803,6.8062
+MBTA total,reference,by period,0.8,after the pandemic,269,0.7993,10.9948
+MBTA total,reference,by period,0.95,all weeks,538,0.948,15.8154
+MBTA total,reference,by period,0.95,fully in session,233,0.9528,15.7605
+MBTA total,reference,by period,0.95,partly in session,144,0.9583,15.8574
+MBTA total,reference,by period,0.95,out of session,161,0.9317,15.8573
+MBTA total,reference,by period,0.95,before the pandemic,269,0.948,11.7515
+MBTA total,reference,by period,0.95,after the pandemic,269,0.948,19.8793
+MBTA total,reference,by kind of week and period,0.8,all weeks,538,0.8011,9.1446
+MBTA total,reference,by kind of week and period,0.8,fully in session,233,0.7983,8.7548
+MBTA total,reference,by kind of week and period,0.8,partly in session,144,0.7986,8.7536
+MBTA total,reference,by kind of week and period,0.8,out of session,161,0.8075,10.0584
+MBTA total,reference,by kind of week and period,0.8,before the pandemic,269,0.8067,7.0081
+MBTA total,reference,by kind of week and period,0.8,after the pandemic,269,0.7955,11.281
+MBTA total,reference,by kind of week and period,0.95,all weeks,538,0.9554,16.6517
+MBTA total,reference,by kind of week and period,0.95,fully in session,233,0.9571,14.6947
+MBTA total,reference,by kind of week and period,0.95,partly in session,144,0.9583,15.5513
+MBTA total,reference,by kind of week and period,0.95,out of session,161,0.9503,20.468
+MBTA total,reference,by kind of week and period,0.95,before the pandemic,269,0.9554,12.2547
+MBTA total,reference,by kind of week and period,0.95,after the pandemic,269,0.9554,21.0487

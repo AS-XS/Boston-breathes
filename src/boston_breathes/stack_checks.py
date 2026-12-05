@@ -18,8 +18,10 @@ Each week's error is broken down by kind of week (fully in session, partly, out 
 and after the COVID-19 pandemic, whose weeks are left out), against the better of model_comparison.py's linear model
 and trees with the index (the reference), with 95% intervals from drawing calendar months with replacement (the same
 draws for every comparison). Intervals for the predictions are formed from the other months' held-out errors (the
-quantile of their absolute size, without the held-out month and the week on either side), pooled or from weeks of
-the same kind only, and scored by how often they contain the week's travel.
+quantile of their absolute size, without the held-out month and the week on either side), pooled or from only the
+weeks of the same kind, of the same period, or both, and scored by how often they contain the week's travel. The
+groupings by period were added after a first run showed the pooled intervals too narrow after the pandemic for the
+subway.
 
 Run time: about 4 hours on 4 cores.
 
@@ -195,10 +197,13 @@ def intervals(pred: pl.DataFrame) -> pl.DataFrame:
         df = pred.filter((pl.col("target") == target) & (pl.col("inputs") == SETS[0]))
         kinds = kinds_of_week(df)
         session = np.select([kinds["fully in session"], kinds["partly in session"]], [0, 1], 2)
+        period = kinds["after the pandemic"].astype(int)
+        methods = {"pooled": np.zeros(len(df), dtype=int), "by kind of week": session, "by period": period,
+                   "by kind of week and period": 2 * session + period}
         y, weeks, months = df["y"].to_numpy(), df["week_start"].to_numpy(), df["block"].to_numpy()
         for model in (STACK, REFERENCE):
             residual = y - df[model].to_numpy()
-            for method, groups in (("pooled", np.zeros(len(df), dtype=int)), ("by kind of week", session)):
+            for method, groups in methods.items():
                 for level in LEVELS:
                     half = interval_half_widths(residual, weeks, months, groups, level)
                     inside = np.abs(residual) <= half
