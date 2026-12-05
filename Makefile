@@ -153,7 +153,7 @@ stack-checks:
 stack-effects:
 	$(RUN) boston_breathes.stack_effects
 
-# Station closures as inputs to the subway models, after stack-checks, whose stack it compares with (about 40
+# Station closures as inputs to the subway models, after stack-checks, whose stack it compares with (about 50
 # minutes on 4 cores).
 closures-check:
 	$(RUN) boston_breathes.closures_check

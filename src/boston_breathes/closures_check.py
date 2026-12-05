@@ -20,7 +20,7 @@ own effect.
 The stack without the closures is read from stack_checks.py's held-out predictions, which make stack-checks writes
 first.
 
-Run time: about 40 minutes on 4 cores.
+Run time: about 50 minutes on 4 cores.
 
 Outputs in data/processed/:
   * closures_weekly.csv    each week's share of study-area station-days closed, in all, at campus stations and

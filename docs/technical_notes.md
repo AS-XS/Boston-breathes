@@ -727,7 +727,7 @@ Typical error of the comparison's better model with the index → the stack with
 | After the pandemic (265) | 4.5% → 4.1% (−8.8; −17.8 to +0.8) | 8.5% → 8.1% (−4.2; −12.6 to +4.8) | 11.8% → 9.9% (−14.9; −24.6 to −6.7) | 9.1% → 8.8% (−2.5; −11.6 to +5.1) |
 
 * **The Bluebikes gains hold in every kind of week**, most of all in weeks partly in session for the campus ratio (17.5% less error), when some universities are in session and others are not.
-* **The MBTA gains are clear only before the pandemic** (9.6% and 13.4% less error) and, for the campus ratio, in weeks fully in session (7.0%). After the pandemic every model misses the subway by more (8–12% typical error, against 3–7% before), and the stack gains little. The misses are in the weeks of station closures for track work, which no input describes: the tenth of weeks with the most closed station-days (8.4% or more of them, in `mbta.py`'s flag) hold 63% of the stack's squared error for the campus ratio and 35% for the total, and in 2024, the year with the most closures (7.7% of station-days), the stack's typical error is 13.9% and 12.7%, against 2.2–4.0% and 3.2–6.9% in 2015–2019.
+* **The MBTA gains are clear only before the pandemic** (9.6% and 13.4% less error) and, for the campus ratio, in weeks fully in session (7.0%). After the pandemic every model misses the subway by more (8–12% typical error, against 3–7% before), and the stack gains little. The misses are in the weeks of station closures for track work, which no input describes ([Station closures](#station-closures)): the tenth of weeks with the most closed station-days (8.4% or more of them, in `mbta.py`'s flag) hold 63% of the stack's squared error for the campus ratio and 35% for the total, and in 2024, the year with the most closures (7.7% of station-days), the stack's typical error is 13.9% and 12.7%, against 2.2–4.0% and 3.2–6.9% in 2015–2019.
 
 The stack without some inputs: typical error and change in RMSE against all inputs:
 
@@ -808,3 +808,39 @@ Change in weekly travel from an index of 0 to 1 (`stack_effects.csv`; the compar
 * **The stack implies about the effect of the linear models**: the same as the week-of-year model for the Bluebikes total (+31.6%), close to it for the MBTA total (+15.9% against +17.5%), and a little below both linear models for the Bluebikes campus ratio (+12.8% against +15.1% and +18.1%). The linear coefficients are not an artefact of a straight line.
 * **For the MBTA campus ratio every model implies a small effect** (−3.3% to +3.2%), as in the comparison, where its effect did not survive the week-of-year baseline.
 * **The models disagree most on the totals**: the trees and forests imply +4.5% to +15.3%, the search's linear models and ridge +17.5% to +37.9%. An index of 1 in August or of 0 in October is never observed, so every model must extrapolate there, and trees can only repeat values they have seen; they probably give the day of the year what the linear models give the index. The stack's log effect is the mean of its members', weighted by how well they predict held-out weeks, not by how well they read the effect.
+
+### Station closures
+
+The stack's worst subway misses are weeks of station closures for track work ([Best-model checks](#best-model-checks)). `mbta.py` flags a station-day as closed when its entries are below half of its usual level for that kind of day, after the whole system's change that day, and the population model leaves out station-weeks with a closed day; but the travel models' subway targets add up every study-area station and have no input for closures. `closures_check.py` adds the share of study-area station-days closed each week (for the campus ratio, at campus stations and at stations away from campuses, its two halves) to the comparison's three families with the index and to the stack of eleven with all its inputs, on the same held-out months. It takes about 50 minutes on 4 cores.
+
+The flag is read from the entries themselves, so it is not an input known in advance; it measures how much of the network was shut, which a schedule of planned closures would also give. It is not set off by the students: its correlation with the index is −0.02 to 0.07.
+
+Typical error without → with the closures, and the change in RMSE with its 95% interval from resampling months (`closures_accuracy.csv`):
+
+| MBTA campus ratio | All weeks | Before the pandemic | After the pandemic |
+|---|---|---|---|
+| Linear, smooth season | 6.6% → 4.9% (−24.7; −32.5 to −13.6) | 3.8% → 3.3% (−13.2; −22.5 to −3.6) | 8.6% → 6.2% (−27.2; −35.9 to −14.4) |
+| Linear, week of year | 6.6% → 4.8% (−26.7; −34.2 to −17.0) | 4.0% → 3.4% (−14.1; −21.2 to −6.6) | 8.5% → 5.8% (−30.0; −38.4 to −18.4) |
+| Gradient boosting | 6.3% → 4.7% (−25.9; −35.4 to −14.7) | 3.2% → 2.8% (−9.7; −14.9 to −5.0) | 8.5% → 6.0% (−28.6; −39.4 to −15.8) |
+| *Stacked, all eleven* | 6.0% → 4.4% (−26.0; −33.1 to −16.3) | 2.8% → 2.7% (−5.5; −15.7 to +6.6) | 8.1% → 5.7% (−29.1; −36.6 to −18.8) |
+
+| MBTA total | All weeks | Before the pandemic | After the pandemic |
+|---|---|---|---|
+| Linear, smooth season | 8.2% → 7.4% (−8.9; −14.7 to −2.0) | 6.5% → 6.1% (−6.6; −13.7 to +1.5) | 9.5% → 8.5% (−10.0; −18.5 to −0.5) |
+| Linear, week of year | 7.6% → 6.8% (−9.9; −16.9 to −2.2) | 5.9% → 5.4% (−8.0; −16.5 to +2.9) | 9.1% → 8.1% (−10.7; −21.0 to −0.9) |
+| Gradient boosting | 8.3% → 7.1% (−14.9; −22.0 to −8.5) | 5.9% → 5.3% (−10.3; −15.4 to −6.3) | 10.3% → 8.5% (−16.5; −25.8 to −7.8) |
+| *Stacked, all eleven* | 7.2% → 6.2% (−13.6; −22.3 to −4.8) | 5.1% → 4.4% (−13.1; −19.6 to −5.1) | 8.8% → 7.6% (−13.8; −25.1 to −2.8) |
+
+* **Closures are the largest thing the subway models missed.** They cut every model's error on the campus ratio by about a quarter, more than all of the search's inputs and models together (the stack with all inputs had 4.9% less error than the comparison's best model), and on the total by 9–15%. The gain is largest after the pandemic, when closures were most frequent (the share of study-area station-days closed averaged 1.1–2.3% a year in 2016–2019 and 3.5–7.7% in 2022–2025).
+* **Each 10 points more of the station-days closed lower entries in all by 8.8%** (95% interval 6.5–11.0%), about in proportion. At campus stations they lower the campus ratio by only 4.7–4.9%, and away from campuses they raise it by 10.5%: perhaps some riders of a closed campus station enter at another one nearby, or the campus stations that close are the smaller ones.
+
+Effect of the index, without → with the closures, in the linear families (`closures_effects.csv`):
+
+| Target | Linear, smooth season | Linear, week of year |
+|---|---|---|
+| MBTA campus ratio | +5.3% (+3.4 to +7.3) → +4.5% (+2.7 to +6.4) | −2.6% (−9.6 to +4.9) → −3.2% (−7.9 to +1.7) |
+| MBTA total | +15.7% (+11.4 to +20.0) → +16.6% (+12.3 to +21.0) | +17.5% (+9.0 to +26.7) → +23.5% (+14.9 to +32.8) |
+
+* **For the subway total, closures hid part of the students' effect in the week-of-year model** (+17.5% to +23.5%). Beyond the week of the year, closures fell in weeks with more students than usual (partial correlation 0.15), mostly the Orange Line's 30-day shutdown of August and September 2022, which ran into the start of term, so they took travel away from weeks with more students. The campus ratio's effect stays small and uncertain.
+
+**What it changes.** The subway travel models should take closures as an input, as they take network size: it is the largest single gain in this work for the subway, and it raises the week-of-year model's student effect on the subway total. The other results above (the comparison, the search, the checks) were fitted without it. The population estimate does not change: it already leaves out station-weeks with a closed day.
