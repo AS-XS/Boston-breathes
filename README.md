@@ -97,7 +97,7 @@ All scores are on travel the models were not fitted on.
 
 ![Travel models: the student effect each model implies](figures/f25_stack_effects.png)
 
-* **The best model implies about the same student effect as the linear models.** With every university in session against none, the stack predicts 12.8% more Bluebikes travel at campus stations relative to the rest (95% interval 9–15%), and 31.6% more Bluebikes trips and 15.9% more subway entries in all, against 15.1%, 31.6% and 17.5% for the comparison's week-of-year model; the subway campus ratio moves little in either. The models disagree most on the totals, where the trees, which can only repeat values they have seen, imply as little as 4.5% ([The student effect the best model implies](docs/technical_notes.md#the-student-effect-the-best-model-implies)).
+* **The best model implies about the same student effect as the linear models.** With every university in session against none, the stack predicts 12.8% more Bluebikes travel at campus stations relative to the rest (refits on drawn months vary it by about ±3 points), and 31.6% more Bluebikes trips and 15.9% more subway entries in all, against 15.1%, 31.6% and 17.5% for the comparison's week-of-year model; the subway campus ratio moves little in either. The models disagree most on the totals, where the trees, which can only repeat values they have seen, imply as little as 4.5% ([The student effect the best model implies](docs/technical_notes.md#the-student-effect-the-best-model-implies)).
 
 ### The final model
 

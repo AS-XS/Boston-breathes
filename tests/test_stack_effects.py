@@ -5,6 +5,7 @@ import pytest
 from boston_breathes import model_comparison as mc
 from boston_breathes import stack_checks as sc
 from boston_breathes import stack_effects as se
+from boston_breathes.paths import PROCESSED
 
 
 def test_resampling_draws_whole_months():
@@ -30,3 +31,17 @@ def test_effects_are_changes_from_an_index_of_zero():
     stack = at_one.filter(pl.col("model") == sc.STACK).row(0, named=True)
     assert stack["effect_pct_low"] < stack["effect_pct"] < stack["effect_pct_high"]
     assert out.filter(pl.col("model") != sc.STACK)["effect_pct_low"].is_null().all()
+
+
+def test_processed_effects():
+    out = pl.read_csv(PROCESSED / "stack_effects.csv")
+    assert len(out) == len(mc.TARGETS) * len(se.MODELS) * len(se.VALUES)
+    assert (out.filter(pl.col("index") == 0)["effect_pct"] == 0).all()
+    draws = pl.read_csv(PROCESSED / "stack_effects_draws.csv")
+    assert len(draws) == len(mc.TARGETS) * se.DRAWS * len(se.VALUES)
+    # The stack's interval is the middle 95% of its refits on drawn months.
+    bounds = (draws.group_by("target", "index").agg(pl.col("effect_pct").quantile(0.025, "linear").alias("low"),
+                                                   pl.col("effect_pct").quantile(0.975, "linear").alias("high"))
+              .join(out.filter(pl.col("model") == sc.STACK), on=["target", "index"]))
+    assert (bounds["low"] - bounds["effect_pct_low"]).abs().max() < 0.01
+    assert (bounds["high"] - bounds["effect_pct_high"]).abs().max() < 0.01
