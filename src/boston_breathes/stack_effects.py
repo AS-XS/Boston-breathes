@@ -14,9 +14,10 @@ Interval: the stack refitted on calendar months drawn with replacement (100 draw
 
 Run time: about 1 hour on 4 cores.
 
-Output in data/processed/:
-  * stack_effects.csv  for each target, model and value of the index, the implied change in weekly travel against
-                       an index of 0 (%), and for the stack its 95% interval
+Outputs in data/processed/:
+  * stack_effects.csv        for each target, model and value of the index, the implied change in weekly travel
+                             against an index of 0 (%), and for the stack its 95% interval
+  * stack_effects_draws.csv  the stack's implied change in each of the refits on drawn months
 """
 
 import functools
@@ -70,11 +71,16 @@ def mean_predictions(target: str, draw: int) -> dict[str, np.ndarray]:
     return {name: v.reshape(len(VALUES), len(df)).mean(axis=1) for name, v in {**pred, **combined}.items()}
 
 
+def draw_effects(results: dict[tuple[str, int], dict[str, np.ndarray]], target: str) -> np.ndarray:
+    """The stack's implied change against an index of 0 (%) in each refit on drawn months, by value of the index."""
+    draws = np.stack([results[(target, k)][sc.STACK] for k in range(1, DRAWS + 1)])
+    return 100 * (np.exp(draws - draws[:, :1]) - 1)
+
+
 def effects(results: dict[tuple[str, int], dict[str, np.ndarray]]) -> pl.DataFrame:
     rows = []
     for target in mc.TARGETS:
-        draws = np.stack([results[(target, k)][sc.STACK] for k in range(1, DRAWS + 1)])
-        low, high = np.percentile(100 * (np.exp(draws - draws[:, :1]) - 1), [2.5, 97.5], axis=0)
+        low, high = np.percentile(draw_effects(results, target), [2.5, 97.5], axis=0)
         for model in MODELS:
             mean = results[(target, 0)][model]
             for j, value in enumerate(VALUES):
@@ -92,6 +98,9 @@ def main() -> None:
         results = dict(zip(tasks, pool.map(mean_predictions, *zip(*tasks))))
     out = effects(results).with_columns(pl.selectors.float().round(3))
     out.write_csv(PROCESSED / "stack_effects.csv")
+    pl.DataFrame([{"target": target, "draw": k + 1, "index": value, "effect_pct": round(float(e), 3)}
+                  for target in mc.TARGETS for k, row in enumerate(draw_effects(results, target))
+                  for value, e in zip(VALUES, row)]).write_csv(PROCESSED / "stack_effects_draws.csv")
     with pl.Config(tbl_rows=100, tbl_cols=-1, tbl_width_chars=200):
         print(out.filter(pl.col("index") == 1).sort("target", "effect_pct"))
 

@@ -789,3 +789,22 @@ Each model without the student calendars (*the weather detail alone*): change in
 * **The errors have long tails, the subway campus ratio's most**: its 95% intervals are 2.6 times as wide as its 80% intervals (14.0% against 5.4%), the other targets' about twice, against 1.5 times for normally distributed errors. The weeks of station closures are those missed by far more than the rest.
 
 **What it changes.** The stack's gain over the comparison's models comes mostly from weather and from combining flexible models, not from the student calendars, which beyond the average year clearly help only the Bluebikes campus ratio. That is no evidence against the students: the academic calendar repeats every year, so a level for each week of the year carries most of it, and in a single series of travel only its shifts from year to year are left to tell students from the season. The population model leans instead on comparisons within the same week, stations with more student riders against the rest and weekdays against weekends, and it leaves out station-weeks with a closed day ([Why these features and models](../README.md#why-these-features-and-models)). Intervals for weekly travel should be built from errors of the same kind of week and period.
+
+### The student effect the best model implies
+
+`stack_effects.py` asks how large an effect of the students the best model implies, and whether it agrees with the linear models' coefficients. The stack of all eleven, with the index and the weather detail (as accurate as with all inputs in the [best-model checks](#best-model-checks), with the index as its only input from the calendars), is fitted on every week; every week is then predicted again with the index set to 0, 0.25, 0.5, 0.75 and 1, everything else as observed. The change in the mean prediction from an index of 0 is the effect the model implies (its partial dependence on the index); for a linear model it is the index's coefficient. The stack's interval is the middle 95% of 100 refits on calendar months drawn with replacement. It takes about 1 hour on 4 cores.
+
+Change in weekly travel from an index of 0 to 1 (`stack_effects.csv`; the comparison's linear models with Newey-West intervals, from `model_comparison.csv`):
+
+| | Bluebikes campus ratio | MBTA campus ratio | Bluebikes total | MBTA total |
+|---|---|---|---|---|
+| Comparison: linear, smooth season | +18.1% (+13.6 to +22.8) | +5.3% (+3.4 to +7.3) | +28.7% (+21.9 to +35.9) | +15.7% (+11.4 to +20.0) |
+| Comparison: linear, week of year | +15.1% (+4.2 to +27.1) | −2.6% (−9.6 to +4.9) | +31.6% (+18.3 to +46.5) | +17.5% (+9.0 to +26.7) |
+| *Stacked, all eleven* | +12.8% (+9.3 to +15.1) | +2.5% (+0.8 to +3.6) | +31.6% (+18.6 to +37.0) | +15.9% (+8.6 to +18.2) |
+| Linear and ridge, alone or with trees or a network on what ridge misses | +14.1 to +17.0% | −3.3 to +1.0% | +36.2 to +37.9% | +17.5 to +19.0% |
+| Gradient boosting and forests | +11.2 to +12.6% | +2.5 to +2.6% | +7.4 to +15.3% | +4.5 to +11.3% |
+| Network, Gaussian process, support vector machine | +10.1 to +12.7% | +1.4 to +3.2% | +23.4 to +28.0% | +14.1 to +18.9% |
+
+* **The stack implies about the effect of the linear models**: the same as the week-of-year model for the Bluebikes total (+31.6%), close to it for the MBTA total (+15.9% against +17.5%), and a little below both linear models for the Bluebikes campus ratio (+12.8% against +15.1% and +18.1%). The linear coefficients are not an artefact of a straight line.
+* **For the MBTA campus ratio every model implies a small effect** (−3.3% to +3.2%), as in the comparison, where its effect did not survive the week-of-year baseline.
+* **The models disagree most on the totals**: the trees and forests imply +4.5% to +15.3%, the search's linear models and ridge +17.5% to +37.9%. An index of 1 in August or of 0 in October is never observed, so every model must extrapolate there, and trees can only repeat values they have seen; they probably give the day of the year what the linear models give the index. The stack's log effect is the mean of its members', weighted by how well they predict held-out weeks, not by how well they read the effect.

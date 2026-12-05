@@ -2181,6 +2181,76 @@ def stack_intervals_table() -> pl.DataFrame:
         pl.col("half_width_pct").alias("Mean half-width (%)"))
 
 
+EFFECT_GROUPS = {"comparison": "The comparison's linear models, with 95% interval",
+                 "search": "The search's models, with the index and weather detail",
+                 "stack": "Stacked: all eleven, with 95% interval from refits on drawn months"}
+COMPARISON_FAMILIES = {"linear, smooth season": "Comparison: linear, smooth season",
+                       "linear, week of year": "Comparison: linear, week of year"}
+
+
+def stack_effects_data() -> pl.DataFrame:
+    """The change in weekly travel from an index of 0 to 1 that each model implies."""
+    comparison = (read("model_comparison.csv")
+                  .filter((pl.col("model") == "index") & pl.col("family").is_in(list(COMPARISON_FAMILIES))
+                          & pl.col("metric").str.starts_with("presence_index_effect_pct"))
+                  .pivot(on="metric", index=["target", "family"], values="value")
+                  .select("target", pl.col("family").replace_strict(COMPARISON_FAMILIES).alias("label"),
+                          pl.lit(EFFECT_GROUPS["comparison"]).alias("group"),
+                          pl.col("presence_index_effect_pct").alias("effect_pct"),
+                          pl.col("presence_index_effect_pct_low").alias("low_pct"),
+                          pl.col("presence_index_effect_pct_high").alias("high_pct")))
+    search = (read("stack_effects.csv").filter(pl.col("index") == 1)
+              .select("target", pl.col("model").replace_strict(SEARCH_MODELS).alias("label"),
+                      pl.when(pl.col("model") == "stacked, all").then(pl.lit(EFFECT_GROUPS["stack"]))
+                      .otherwise(pl.lit(EFFECT_GROUPS["search"])).alias("group"),
+                      "effect_pct", pl.col("effect_pct_low").alias("low_pct"),
+                      pl.col("effect_pct_high").alias("high_pct")))
+    return pl.concat([comparison, search]).with_columns(pl.selectors.float().round(1))
+
+
+def stack_effects_chart(t: dict) -> alt.TopLevelMixin:
+    df = stack_effects_data()
+    order = [*COMPARISON_FAMILIES.values(), *SEARCH_MODELS.values()]
+    groups = list(EFFECT_GROUPS.values())
+    color = alt.Scale(domain=groups, range=[t["muted"], t["series1"], t["series2"]])
+    shape = alt.Scale(domain=groups, range=["square", "circle", "diamond"])
+    panels = []
+    for i, target in enumerate(TARGETS):
+        data = df.filter(pl.col("target") == target)
+        low = math.floor(min(0, data["low_pct"].min(), data["effect_pct"].min()) / 5) * 5
+        high = math.ceil(max(data["high_pct"].max(), data["effect_pct"].max()) / 5) * 5
+        step = 5 if high - low <= 30 else 10
+        scale = alt.Scale(domain=[low, high], zero=False)
+        x = alt.X("effect_pct:Q", title="Change in weekly travel, index 0 to 1 (%)", scale=scale,
+                  axis=alt.Axis(values=list(range(low, high + 1, step)), labelExpr=SIGNED_PCT))
+        y = alt.Y("label:N", sort=order, title=None,
+                  axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8, labelLimit=300)
+                  if i % 2 == 0 else None)
+        tooltip = [alt.Tooltip("target:N", title="Target"), alt.Tooltip("label:N", title="Model"),
+                   alt.Tooltip("effect_pct:Q", title="Change, index 0 to 1 (%)", format="+.1f"),
+                   alt.Tooltip("low_pct:Q", title="95% low (%)", format="+.1f"),
+                   alt.Tooltip("high_pct:Q", title="95% high (%)", format="+.1f")]
+        legend = alt.Legend(title=None, orient="top", direction="vertical") if i == 0 else None
+        zero = alt.Chart(pl.DataFrame({"effect_pct": [0.0]})).mark_rule(color=t["axis"], strokeWidth=1).encode(x=x)
+        bars = alt.Chart(data.filter(pl.col("low_pct").is_not_null())).mark_rule(strokeWidth=2).encode(
+            x=alt.X("low_pct:Q", scale=scale), x2="high_pct:Q", y=y,
+            color=alt.Color("group:N", scale=color, legend=legend))
+        points = alt.Chart(data).mark_point(size=60, filled=True, opacity=1, stroke=t["surface"],
+                                            strokeWidth=1).encode(
+            x=x, y=y, shape=alt.Shape("group:N", scale=shape, legend=legend),
+            color=alt.Color("group:N", scale=color, legend=legend), tooltip=tooltip)
+        panels.append(alt.layer(zero, bars, points).properties(
+            width=(WIDTH - 300) // 2, height=alt.Step(16), title=alt.Title(target, fontSize=12, anchor="start")))
+    return alt.vconcat(alt.hconcat(*panels[:2], spacing=24), alt.hconcat(*panels[2:], spacing=24), spacing=16)
+
+
+def stack_effects_table() -> pl.DataFrame:
+    return stack_effects_data().select(
+        pl.col("target").alias("Target"), pl.col("label").alias("Model"),
+        pl.col("effect_pct").alias("Change in weekly travel, index 0 to 1 (%)"),
+        pl.col("low_pct").alias("95% low (%)"), pl.col("high_pct").alias("95% high (%)"))
+
+
 FINAL_STEPS = {"subway": "Subway alone", "bikes": "Bluebikes alone", "subway and bikes": "Subway and Bluebikes together",
                "final": "Together, corrected for weekend riders (final)"}
 SHARE_PARTS = {"share_summer": "Summer", "share_breaks": "Other breaks"}
@@ -2282,7 +2352,7 @@ SECTION_F = {
              "baseline, the steps to the final shares away, and combinations of models. Values come from "
              "data/processed/population_model_forward.csv, model_comparison.csv, joint_population_shares.csv, "
              "population_estimate_shares.csv, ensemble_targets_accuracy.csv, ensemble_signals_accuracy.csv, "
-             "model_search_targets.csv, stack_checks_accuracy.csv and stack_checks_intervals.csv.",
+             "model_search_targets.csv, stack_checks_accuracy.csv, stack_checks_intervals.csv and stack_effects.csv.",
     "charts": [
         {
             "name": "f16_population_model_tests",
@@ -2399,6 +2469,20 @@ SECTION_F = {
                       "after the pandemic for the subway. The table gives 95% intervals too, and the mean half-width "
                       "of each."],
             "chart": stack_intervals_chart, "table": stack_intervals_table,
+        },
+        {
+            "name": "f25_stack_effects",
+            "title": "Travel models: the student effect each model implies",
+            "question": "How much more travel does each model predict when every university is in session?",
+            "notes": ["Each model's mean prediction over every week with the Student Presence Index set to 1, "
+                      "against 0, everything else as observed (its partial dependence on the index); for the "
+                      "comparison's linear models, the index's coefficient, the same quantity. The search's models "
+                      "are fitted on every week with the index and the weather detail.",
+                      "An index of 1 in August or 0 in October is never observed, so the flexible models must "
+                      "extrapolate there; the trees, which cannot, imply much smaller effects on the totals than "
+                      "the linear models. The stack's interval is the middle 95% of 100 refits on calendar months "
+                      "drawn with replacement."],
+            "chart": stack_effects_chart, "table": stack_effects_table,
         },
     ],
 }
