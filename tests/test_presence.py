@@ -58,6 +58,18 @@ def test_covid_weeks_are_away():
     assert out["covid_away"].to_list() == [False, True, False]
 
 
+def test_the_week_of_the_state_of_emergency_is_the_onset():
+    starts = [date(2020, 3, 2), date(2020, 3, 9), date(2020, 3, 16)]
+    e = enrollment([("1", "A", 2019, 100, 0, 100)])
+    academic = pl.DataFrame({"week_start": starts, "unitid": ["1"] * 3,
+                             "days_in_session": [7, 7, 7], "summer_break_days": [0, 0, 0]})
+    weekly, _ = presence.build(weeks(starts), e, academic, POLICY)
+    weekly = weekly.sort("week_start")
+    assert weekly["covid_period"].to_list() == ["normal", "onset", "lockdown"]
+    # Students are not yet treated as away in the onset week.
+    assert weekly["presence_index"].to_list() == [1.0, 1.0, 0.0]
+
+
 def test_build_indices():
     e = enrollment([("1", "A", 2019, 1000, 0, 1000), ("2", "B", 2019, 1000, 0, 1000)], beds=[600, 200])
     academic = pl.DataFrame({

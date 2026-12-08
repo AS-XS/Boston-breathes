@@ -1,127 +1,127 @@
 target,family,model,feature,coef,se,n
-Bluebikes campus ratio,"linear, smooth season",index,tmean_c,0.013096,0.004735,534
-Bluebikes campus ratio,"linear, smooth season",index,tmean_sq,-0.000382,0.000178,534
-Bluebikes campus ratio,"linear, smooth season",index,rain_days,-0.00333,0.003299,534
-Bluebikes campus ratio,"linear, smooth season",index,heavy_rain_days,0.002214,0.004693,534
-Bluebikes campus ratio,"linear, smooth season",index,snow_days,-0.01285,0.009569,534
-Bluebikes campus ratio,"linear, smooth season",index,ice_days,0.002264,0.008879,534
-Bluebikes campus ratio,"linear, smooth season",index,hot_days,0.006981,0.004909,534
-Bluebikes campus ratio,"linear, smooth season",index,wind_mean_ms,-0.000237,0.004028,534
-Bluebikes campus ratio,"linear, smooth season",index,n_holidays,0.001556,0.007189,534
-Bluebikes campus ratio,"linear, smooth season",index,year_end_week,-0.106552,0.028568,534
-Bluebikes campus ratio,"linear, smooth season",index,network,0.614373,0.106213,534
-Bluebikes campus ratio,"linear, smooth season",index,sin1,-0.056612,0.01277,534
-Bluebikes campus ratio,"linear, smooth season",index,cos1,-0.053224,0.020369,534
-Bluebikes campus ratio,"linear, smooth season",index,sin2,0.002451,0.010473,534
-Bluebikes campus ratio,"linear, smooth season",index,cos2,0.011464,0.013982,534
-Bluebikes campus ratio,"linear, smooth season",index,presence_index,0.166452,0.019749,534
-Bluebikes campus ratio,"linear, smooth season",index,tmean_0_to_20c,0.109055,0.03712,534
-Bluebikes campus ratio,"linear, week of year",index,tmean_c,0.012025,0.005086,534
-Bluebikes campus ratio,"linear, week of year",index,tmean_sq,-0.000337,0.000191,534
-Bluebikes campus ratio,"linear, week of year",index,rain_days,-0.003141,0.0035,534
-Bluebikes campus ratio,"linear, week of year",index,heavy_rain_days,0.004069,0.00522,534
-Bluebikes campus ratio,"linear, week of year",index,snow_days,-0.017525,0.00973,534
-Bluebikes campus ratio,"linear, week of year",index,ice_days,0.000029,0.009026,534
-Bluebikes campus ratio,"linear, week of year",index,hot_days,0.00429,0.005064,534
-Bluebikes campus ratio,"linear, week of year",index,wind_mean_ms,0.000149,0.004031,534
-Bluebikes campus ratio,"linear, week of year",index,n_holidays,-0.009963,0.010914,534
-Bluebikes campus ratio,"linear, week of year",index,year_end_week,-0.051398,0.029608,534
-Bluebikes campus ratio,"linear, week of year",index,network,0.618681,0.107332,534
-Bluebikes campus ratio,"linear, week of year",index,presence_index,0.140523,0.050693,534
-Bluebikes campus ratio,"linear, week of year",index,tmean_0_to_20c,0.105716,0.04075,534
-MBTA campus ratio,"linear, smooth season",index,tmean_c,-0.000172,0.001438,538
-MBTA campus ratio,"linear, smooth season",index,tmean_sq,-0.000048,0.000063,538
-MBTA campus ratio,"linear, smooth season",index,rain_days,-0.001814,0.001454,538
-MBTA campus ratio,"linear, smooth season",index,heavy_rain_days,0.00135,0.002219,538
-MBTA campus ratio,"linear, smooth season",index,snow_days,0.000247,0.003306,538
-MBTA campus ratio,"linear, smooth season",index,ice_days,-0.000528,0.003187,538
-MBTA campus ratio,"linear, smooth season",index,hot_days,0.002778,0.002963,538
-MBTA campus ratio,"linear, smooth season",index,wind_mean_ms,0.001039,0.001866,538
-MBTA campus ratio,"linear, smooth season",index,n_holidays,0.013192,0.003486,538
-MBTA campus ratio,"linear, smooth season",index,year_end_week,0.000405,0.010422,538
-MBTA campus ratio,"linear, smooth season",index,network,-0.556786,0.231111,538
-MBTA campus ratio,"linear, smooth season",index,sin1,-0.000939,0.005414,538
-MBTA campus ratio,"linear, smooth season",index,cos1,-0.033039,0.009114,538
-MBTA campus ratio,"linear, smooth season",index,sin2,0.008633,0.003512,538
-MBTA campus ratio,"linear, smooth season",index,cos2,0.002593,0.004445,538
-MBTA campus ratio,"linear, smooth season",index,closed_campus,-0.710235,0.102908,538
-MBTA campus ratio,"linear, smooth season",index,closed_away,0.917903,0.064211,538
-MBTA campus ratio,"linear, smooth season",index,presence_index,0.045787,0.00807,538
-MBTA campus ratio,"linear, smooth season",index,tmean_0_to_20c,-0.022543,0.016158,538
-MBTA campus ratio,"linear, week of year",index,tmean_c,0.00239,0.001525,538
-MBTA campus ratio,"linear, week of year",index,tmean_sq,-0.000106,0.000065,538
-MBTA campus ratio,"linear, week of year",index,rain_days,-0.002068,0.001419,538
-MBTA campus ratio,"linear, week of year",index,heavy_rain_days,0.001153,0.002069,538
-MBTA campus ratio,"linear, week of year",index,snow_days,0.000905,0.003212,538
-MBTA campus ratio,"linear, week of year",index,ice_days,0.006986,0.003387,538
-MBTA campus ratio,"linear, week of year",index,hot_days,-0.000201,0.002378,538
-MBTA campus ratio,"linear, week of year",index,wind_mean_ms,0.001102,0.001807,538
-MBTA campus ratio,"linear, week of year",index,n_holidays,0.016612,0.004574,538
-MBTA campus ratio,"linear, week of year",index,year_end_week,-0.01559,0.015923,538
-MBTA campus ratio,"linear, week of year",index,network,-0.694058,0.203952,538
-MBTA campus ratio,"linear, week of year",index,closed_campus,-0.704402,0.08532,538
-MBTA campus ratio,"linear, week of year",index,closed_away,0.903535,0.059255,538
-MBTA campus ratio,"linear, week of year",index,presence_index,0.004546,0.01429,538
-MBTA campus ratio,"linear, week of year",index,tmean_0_to_20c,0.005228,0.015226,538
-Bluebikes total,"linear, smooth season",index,tmean_c,0.054679,0.00618,534
-Bluebikes total,"linear, smooth season",index,tmean_sq,-0.001148,0.000227,534
-Bluebikes total,"linear, smooth season",index,rain_days,-0.035567,0.004125,534
-Bluebikes total,"linear, smooth season",index,heavy_rain_days,-0.022287,0.006864,534
-Bluebikes total,"linear, smooth season",index,snow_days,-0.040548,0.021154,534
-Bluebikes total,"linear, smooth season",index,ice_days,-0.005612,0.015133,534
-Bluebikes total,"linear, smooth season",index,hot_days,-0.006158,0.006098,534
-Bluebikes total,"linear, smooth season",index,wind_mean_ms,-0.002079,0.00748,534
-Bluebikes total,"linear, smooth season",index,n_holidays,-0.055451,0.010608,534
-Bluebikes total,"linear, smooth season",index,year_end_week,-0.41966,0.048875,534
-Bluebikes total,"linear, smooth season",index,network,1.083774,0.036275,534
-Bluebikes total,"linear, smooth season",index,sin1,-0.083505,0.016056,534
-Bluebikes total,"linear, smooth season",index,cos1,-0.203428,0.029904,534
-Bluebikes total,"linear, smooth season",index,sin2,0.026359,0.01423,534
-Bluebikes total,"linear, smooth season",index,cos2,0.064719,0.016214,534
-Bluebikes total,"linear, smooth season",index,presence_index,0.252091,0.027774,534
-Bluebikes total,"linear, smooth season",index,tmean_0_to_20c,0.634422,0.055066,534
-Bluebikes total,"linear, week of year",index,tmean_c,0.050444,0.006259,534
-Bluebikes total,"linear, week of year",index,tmean_sq,-0.001005,0.000234,534
-Bluebikes total,"linear, week of year",index,rain_days,-0.033997,0.003992,534
-Bluebikes total,"linear, week of year",index,heavy_rain_days,-0.019999,0.007053,534
-Bluebikes total,"linear, week of year",index,snow_days,-0.044349,0.019144,534
-Bluebikes total,"linear, week of year",index,ice_days,-0.018302,0.016383,534
-Bluebikes total,"linear, week of year",index,hot_days,-0.005603,0.005889,534
-Bluebikes total,"linear, week of year",index,wind_mean_ms,-0.011179,0.00621,534
-Bluebikes total,"linear, week of year",index,n_holidays,-0.056462,0.013352,534
-Bluebikes total,"linear, week of year",index,year_end_week,-0.144122,0.058488,534
-Bluebikes total,"linear, week of year",index,network,1.102776,0.035333,534
-Bluebikes total,"linear, week of year",index,presence_index,0.274732,0.054618,534
-Bluebikes total,"linear, week of year",index,tmean_0_to_20c,0.606943,0.05665,534
-MBTA total,"linear, smooth season",index,tmean_c,0.008081,0.003306,538
-MBTA total,"linear, smooth season",index,tmean_sq,-0.000309,0.000126,538
-MBTA total,"linear, smooth season",index,rain_days,-0.002271,0.00207,538
-MBTA total,"linear, smooth season",index,heavy_rain_days,-0.003926,0.003582,538
-MBTA total,"linear, smooth season",index,snow_days,-0.009429,0.008394,538
-MBTA total,"linear, smooth season",index,ice_days,-0.00934,0.007698,538
-MBTA total,"linear, smooth season",index,hot_days,0.003233,0.004061,538
-MBTA total,"linear, smooth season",index,wind_mean_ms,0.00478,0.003369,538
-MBTA total,"linear, smooth season",index,n_holidays,-0.084303,0.006811,538
-MBTA total,"linear, smooth season",index,year_end_week,-0.203972,0.027426,538
-MBTA total,"linear, smooth season",index,network,0.857776,0.378763,538
-MBTA total,"linear, smooth season",index,sin1,-0.026596,0.007422,538
-MBTA total,"linear, smooth season",index,cos1,-0.074092,0.015447,538
-MBTA total,"linear, smooth season",index,sin2,-0.007542,0.0064,538
-MBTA total,"linear, smooth season",index,cos2,0.039499,0.008998,538
-MBTA total,"linear, smooth season",index,closed_all,-0.931943,0.102252,538
-MBTA total,"linear, smooth season",index,presence_index,0.154305,0.018993,538
-MBTA total,"linear, smooth season",index,tmean_0_to_20c,0.038216,0.029548,538
-MBTA total,"linear, week of year",index,tmean_c,0.006203,0.003621,538
-MBTA total,"linear, week of year",index,tmean_sq,-0.000213,0.000126,538
-MBTA total,"linear, week of year",index,rain_days,-0.001445,0.001885,538
-MBTA total,"linear, week of year",index,heavy_rain_days,-0.002707,0.003123,538
-MBTA total,"linear, week of year",index,snow_days,-0.009827,0.007982,538
-MBTA total,"linear, week of year",index,ice_days,-0.012289,0.007808,538
-MBTA total,"linear, week of year",index,hot_days,-0.000189,0.003298,538
-MBTA total,"linear, week of year",index,wind_mean_ms,-0.003882,0.002811,538
-MBTA total,"linear, week of year",index,n_holidays,-0.05492,0.009508,538
-MBTA total,"linear, week of year",index,year_end_week,-0.140939,0.038361,538
-MBTA total,"linear, week of year",index,network,1.004641,0.328019,538
-MBTA total,"linear, week of year",index,closed_all,-0.907244,0.101479,538
-MBTA total,"linear, week of year",index,presence_index,0.216745,0.034687,538
-MBTA total,"linear, week of year",index,tmean_0_to_20c,0.038945,0.030024,538
+Bluebikes campus ratio,"linear, smooth season",index,tmean_c,0.013065,0.004729,533
+Bluebikes campus ratio,"linear, smooth season",index,tmean_sq,-0.000382,0.000178,533
+Bluebikes campus ratio,"linear, smooth season",index,rain_days,-0.00331,0.003297,533
+Bluebikes campus ratio,"linear, smooth season",index,heavy_rain_days,0.00226,0.004692,533
+Bluebikes campus ratio,"linear, smooth season",index,snow_days,-0.012945,0.009565,533
+Bluebikes campus ratio,"linear, smooth season",index,ice_days,0.002212,0.008869,533
+Bluebikes campus ratio,"linear, smooth season",index,hot_days,0.006992,0.004906,533
+Bluebikes campus ratio,"linear, smooth season",index,wind_mean_ms,-0.000274,0.00403,533
+Bluebikes campus ratio,"linear, smooth season",index,n_holidays,0.001627,0.007193,533
+Bluebikes campus ratio,"linear, smooth season",index,year_end_week,-0.106396,0.028565,533
+Bluebikes campus ratio,"linear, smooth season",index,network,0.615039,0.106257,533
+Bluebikes campus ratio,"linear, smooth season",index,sin1,-0.056846,0.012797,533
+Bluebikes campus ratio,"linear, smooth season",index,cos1,-0.053702,0.020423,533
+Bluebikes campus ratio,"linear, smooth season",index,sin2,0.002534,0.01048,533
+Bluebikes campus ratio,"linear, smooth season",index,cos2,0.011803,0.014055,533
+Bluebikes campus ratio,"linear, smooth season",index,presence_index,0.16702,0.01989,533
+Bluebikes campus ratio,"linear, smooth season",index,tmean_0_to_20c,0.108431,0.037087,533
+Bluebikes campus ratio,"linear, week of year",index,tmean_c,0.011907,0.005071,533
+Bluebikes campus ratio,"linear, week of year",index,tmean_sq,-0.000335,0.00019,533
+Bluebikes campus ratio,"linear, week of year",index,rain_days,-0.00317,0.003494,533
+Bluebikes campus ratio,"linear, week of year",index,heavy_rain_days,0.00422,0.005214,533
+Bluebikes campus ratio,"linear, week of year",index,snow_days,-0.017828,0.009699,533
+Bluebikes campus ratio,"linear, week of year",index,ice_days,-0.000362,0.00898,533
+Bluebikes campus ratio,"linear, week of year",index,hot_days,0.00432,0.005061,533
+Bluebikes campus ratio,"linear, week of year",index,wind_mean_ms,0.00011,0.004014,533
+Bluebikes campus ratio,"linear, week of year",index,n_holidays,-0.010069,0.010913,533
+Bluebikes campus ratio,"linear, week of year",index,year_end_week,-0.050994,0.029549,533
+Bluebikes campus ratio,"linear, week of year",index,network,0.620978,0.106795,533
+Bluebikes campus ratio,"linear, week of year",index,presence_index,0.139939,0.050765,533
+Bluebikes campus ratio,"linear, week of year",index,tmean_0_to_20c,0.10427,0.040668,533
+MBTA campus ratio,"linear, smooth season",index,tmean_c,-0.000071,0.001432,537
+MBTA campus ratio,"linear, smooth season",index,tmean_sq,-0.000048,0.000063,537
+MBTA campus ratio,"linear, smooth season",index,rain_days,-0.001864,0.001454,537
+MBTA campus ratio,"linear, smooth season",index,heavy_rain_days,0.00121,0.002217,537
+MBTA campus ratio,"linear, smooth season",index,snow_days,0.00054,0.003282,537
+MBTA campus ratio,"linear, smooth season",index,ice_days,-0.000389,0.003178,537
+MBTA campus ratio,"linear, smooth season",index,hot_days,0.002748,0.002966,537
+MBTA campus ratio,"linear, smooth season",index,wind_mean_ms,0.001142,0.001864,537
+MBTA campus ratio,"linear, smooth season",index,n_holidays,0.012985,0.003472,537
+MBTA campus ratio,"linear, smooth season",index,year_end_week,-0.000044,0.01044,537
+MBTA campus ratio,"linear, smooth season",index,network,-0.561638,0.231072,537
+MBTA campus ratio,"linear, smooth season",index,sin1,-0.000481,0.005372,537
+MBTA campus ratio,"linear, smooth season",index,cos1,-0.031919,0.009008,537
+MBTA campus ratio,"linear, smooth season",index,sin2,0.008321,0.003517,537
+MBTA campus ratio,"linear, smooth season",index,cos2,0.001648,0.004393,537
+MBTA campus ratio,"linear, smooth season",index,closed_campus,-0.711621,0.102446,537
+MBTA campus ratio,"linear, smooth season",index,closed_away,0.913816,0.064351,537
+MBTA campus ratio,"linear, smooth season",index,presence_index,0.044385,0.007909,537
+MBTA campus ratio,"linear, smooth season",index,tmean_0_to_20c,-0.020636,0.015978,537
+MBTA campus ratio,"linear, week of year",index,tmean_c,0.002598,0.001487,537
+MBTA campus ratio,"linear, week of year",index,tmean_sq,-0.00011,0.000064,537
+MBTA campus ratio,"linear, week of year",index,rain_days,-0.002013,0.001406,537
+MBTA campus ratio,"linear, week of year",index,heavy_rain_days,0.000884,0.00206,537
+MBTA campus ratio,"linear, week of year",index,snow_days,0.001391,0.003143,537
+MBTA campus ratio,"linear, week of year",index,ice_days,0.007576,0.003325,537
+MBTA campus ratio,"linear, week of year",index,hot_days,-0.000287,0.002362,537
+MBTA campus ratio,"linear, week of year",index,wind_mean_ms,0.00119,0.001788,537
+MBTA campus ratio,"linear, week of year",index,n_holidays,0.016745,0.004567,537
+MBTA campus ratio,"linear, week of year",index,year_end_week,-0.016153,0.01588,537
+MBTA campus ratio,"linear, week of year",index,network,-0.708734,0.202315,537
+MBTA campus ratio,"linear, week of year",index,closed_campus,-0.707352,0.084306,537
+MBTA campus ratio,"linear, week of year",index,closed_away,0.898403,0.059341,537
+MBTA campus ratio,"linear, week of year",index,presence_index,0.00582,0.01442,537
+MBTA campus ratio,"linear, week of year",index,tmean_0_to_20c,0.007936,0.014821,537
+Bluebikes total,"linear, smooth season",index,tmean_c,0.054744,0.006187,533
+Bluebikes total,"linear, smooth season",index,tmean_sq,-0.001148,0.000227,533
+Bluebikes total,"linear, smooth season",index,rain_days,-0.035603,0.004124,533
+Bluebikes total,"linear, smooth season",index,heavy_rain_days,-0.022375,0.006875,533
+Bluebikes total,"linear, smooth season",index,snow_days,-0.040384,0.021163,533
+Bluebikes total,"linear, smooth season",index,ice_days,-0.005523,0.015143,533
+Bluebikes total,"linear, smooth season",index,hot_days,-0.006187,0.006097,533
+Bluebikes total,"linear, smooth season",index,wind_mean_ms,-0.002015,0.007482,533
+Bluebikes total,"linear, smooth season",index,n_holidays,-0.05559,0.010613,533
+Bluebikes total,"linear, smooth season",index,year_end_week,-0.419982,0.048937,533
+Bluebikes total,"linear, smooth season",index,network,1.0838,0.036296,533
+Bluebikes total,"linear, smooth season",index,sin1,-0.08314,0.016049,533
+Bluebikes total,"linear, smooth season",index,cos1,-0.20259,0.029899,533
+Bluebikes total,"linear, smooth season",index,sin2,0.026175,0.014233,533
+Bluebikes total,"linear, smooth season",index,cos2,0.064073,0.016264,533
+Bluebikes total,"linear, smooth season",index,presence_index,0.251077,0.027826,533
+Bluebikes total,"linear, smooth season",index,tmean_0_to_20c,0.635729,0.055118,533
+Bluebikes total,"linear, week of year",index,tmean_c,0.050428,0.006264,533
+Bluebikes total,"linear, week of year",index,tmean_sq,-0.001005,0.000234,533
+Bluebikes total,"linear, week of year",index,rain_days,-0.034,0.003992,533
+Bluebikes total,"linear, week of year",index,heavy_rain_days,-0.019982,0.007059,533
+Bluebikes total,"linear, week of year",index,snow_days,-0.04438,0.019165,533
+Bluebikes total,"linear, week of year",index,ice_days,-0.018345,0.01642,533
+Bluebikes total,"linear, week of year",index,hot_days,-0.005599,0.005889,533
+Bluebikes total,"linear, week of year",index,wind_mean_ms,-0.011182,0.006213,533
+Bluebikes total,"linear, week of year",index,n_holidays,-0.056472,0.013347,533
+Bluebikes total,"linear, week of year",index,year_end_week,-0.144076,0.05843,533
+Bluebikes total,"linear, week of year",index,network,1.102798,0.035329,533
+Bluebikes total,"linear, week of year",index,presence_index,0.274655,0.054642,533
+Bluebikes total,"linear, week of year",index,tmean_0_to_20c,0.606744,0.056819,533
+MBTA total,"linear, smooth season",index,tmean_c,0.008383,0.003331,537
+MBTA total,"linear, smooth season",index,tmean_sq,-0.000309,0.000127,537
+MBTA total,"linear, smooth season",index,rain_days,-0.002429,0.002055,537
+MBTA total,"linear, smooth season",index,heavy_rain_days,-0.004308,0.003641,537
+MBTA total,"linear, smooth season",index,snow_days,-0.00859,0.008304,537
+MBTA total,"linear, smooth season",index,ice_days,-0.008942,0.007679,537
+MBTA total,"linear, smooth season",index,hot_days,0.0031,0.004057,537
+MBTA total,"linear, smooth season",index,wind_mean_ms,0.005108,0.003329,537
+MBTA total,"linear, smooth season",index,n_holidays,-0.08494,0.006834,537
+MBTA total,"linear, smooth season",index,year_end_week,-0.20536,0.027784,537
+MBTA total,"linear, smooth season",index,network,0.840375,0.379152,537
+MBTA total,"linear, smooth season",index,sin1,-0.025221,0.007234,537
+MBTA total,"linear, smooth season",index,cos1,-0.07058,0.014924,537
+MBTA total,"linear, smooth season",index,sin2,-0.008429,0.006336,537
+MBTA total,"linear, smooth season",index,cos2,0.036559,0.008318,537
+MBTA total,"linear, smooth season",index,closed_all,-0.947826,0.100293,537
+MBTA total,"linear, smooth season",index,presence_index,0.14984,0.018178,537
+MBTA total,"linear, smooth season",index,tmean_0_to_20c,0.044045,0.02903,537
+MBTA total,"linear, week of year",index,tmean_c,0.006771,0.003608,537
+MBTA total,"linear, week of year",index,tmean_sq,-0.000223,0.000126,537
+MBTA total,"linear, week of year",index,rain_days,-0.001301,0.001826,537
+MBTA total,"linear, week of year",index,heavy_rain_days,-0.003402,0.003177,537
+MBTA total,"linear, week of year",index,snow_days,-0.008555,0.007807,537
+MBTA total,"linear, week of year",index,ice_days,-0.010671,0.007756,537
+MBTA total,"linear, week of year",index,hot_days,-0.000453,0.003269,537
+MBTA total,"linear, week of year",index,wind_mean_ms,-0.003637,0.002781,537
+MBTA total,"linear, week of year",index,n_holidays,-0.054521,0.009534,537
+MBTA total,"linear, week of year",index,year_end_week,-0.142492,0.038805,537
+MBTA total,"linear, week of year",index,network,0.963857,0.324479,537
+MBTA total,"linear, week of year",index,closed_all,-0.926091,0.099376,537
+MBTA total,"linear, week of year",index,presence_index,0.220347,0.034437,537
+MBTA total,"linear, week of year",index,tmean_0_to_20c,0.046373,0.029201,537

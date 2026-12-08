@@ -36,14 +36,18 @@ worked out from these indices in students_away.py.
 COVID-19
     From COVID_START to COVID_END students are treated as away, although the
     calendars still show the spring 2020 term in session; from fall 2020 the
-    in-person enrollment already reflects remote study.
+    in-person enrollment already reflects remote study. The week before, when
+    Massachusetts declared a state of emergency (COVID_ONSET) and universities
+    told students to leave, is the onset: not a normal week (subway entries fell
+    by a quarter from the week before, against a rise of 9% in the same week of
+    2019 with the same calendar), but students are not yet treated as away.
 
     The 2020-21 academic year (fall 2020 and spring 2021) is flagged, because
     universities' policies differed and IPEDS records how courses were taught
     rather than where students lived. data/manual/covid_policy.csv records,
     per university and term, whether teaching was remote or hybrid and
     whether housing was open, limited or closed, with its source. Weekly
-    outputs give `covid_period` (normal, lockdown, remote_year) and the share
+    outputs give `covid_period` (normal, onset, lockdown, remote_year) and the share
     of normal enrollment at universities teaching remotely.
 
 Outputs in data/processed/:
@@ -58,6 +62,7 @@ import polars as pl
 from boston_breathes.paths import DATA, PROCESSED
 from boston_breathes.weeks import build_weeks
 
+COVID_ONSET = date(2020, 3, 10)  # Massachusetts declared a state of emergency
 COVID_START = date(2020, 3, 16)  # most universities sent students home that week
 COVID_END = date(2020, 8, 15)
 REMOTE_FALL = 2020  # fall term taught mostly online
@@ -205,6 +210,8 @@ def aggregate(per_inst: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame]:
         )
         .with_columns(
             pl.when(pl.col("covid_away")).then(pl.lit("lockdown"))
+            .when((pl.col("week_start") + pl.duration(days=3)).is_between(COVID_ONSET, COVID_START, closed="left"))
+            .then(pl.lit("onset"))
             .when(remote_year).then(pl.lit("remote_year"))
             .otherwise(pl.lit("normal")).alias("covid_period"),
             *[pl.when(remote_year).then(pl.col(c)).alias(c) for c in ("covid_remote_share", "covid_policy_known_share")],

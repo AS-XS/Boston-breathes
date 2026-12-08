@@ -1,5 +1,5 @@
 check,subset,metric,value,n
-campus_share,"Bluebikes, normal",corr_log_ratio_vs_index,0.2618,534
+campus_share,"Bluebikes, normal",corr_log_ratio_vs_index,0.2619,533
 campus_share,"Bluebikes, remote_year",corr_log_ratio_vs_index,0.838,52
 campus_share,"Bluebikes, 2015",corr_log_ratio_vs_index,-0.1731,52
 campus_share,"Bluebikes, 2016",corr_log_ratio_vs_index,-0.1277,52
@@ -14,7 +14,7 @@ campus_share,"Bluebikes, 2025",corr_log_ratio_vs_index,0.9051,52
 campus_share,"Bluebikes, 2026",corr_log_ratio_vs_index,0.8867,34
 campus_share,"Bluebikes, normal years",median_within_year_corr,0.8511,11
 campus_share,"Bluebikes, normal years, housing index",median_within_year_corr,0.8484,11
-campus_share,"MBTA, normal",corr_log_ratio_vs_index,0.1533,539
+campus_share,"MBTA, normal",corr_log_ratio_vs_index,0.1541,538
 campus_share,"MBTA, remote_year",corr_log_ratio_vs_index,-0.1191,52
 campus_share,"MBTA, 2015",corr_log_ratio_vs_index,0.559,52
 campus_share,"MBTA, 2016",corr_log_ratio_vs_index,0.4062,52
@@ -32,7 +32,7 @@ campus_share,"MBTA, normal years, housing index",median_within_year_corr,0.3055,
 break_dips,"Berklee College of Music, spring",median_change_in_campus_share_pct,-9.585,1
 break_dips,"Berklee College of Music, thanksgiving",median_change_in_campus_share_pct,-9.8706,1
 break_dips,"Berklee College of Music, winter",median_change_in_campus_share_pct,-8.3351,4
-break_dips,"Boston University, spring",median_change_in_campus_share_pct,-15.0623,10
+break_dips,"Boston University, spring",median_change_in_campus_share_pct,-15.4846,9
 break_dips,"Boston University, thanksgiving",median_change_in_campus_share_pct,-11.2378,10
 break_dips,"Boston University, winter",median_change_in_campus_share_pct,-26.5987,33
 break_dips,"Bunker Hill Community College, spring",median_change_in_campus_share_pct,-8.8466,5
@@ -53,24 +53,24 @@ break_dips,"Suffolk University, winter",median_change_in_campus_share_pct,14.880
 break_dips,"University of Massachusetts-Boston, spring",median_change_in_campus_share_pct,-18.5691,4
 break_dips,"University of Massachusetts-Boston, thanksgiving",median_change_in_campus_share_pct,-12.4523,4
 break_dips,"University of Massachusetts-Boston, winter",median_change_in_campus_share_pct,-22.0166,17
-break_dips,"Wentworth Institute of Technology, spring",median_change_in_campus_share_pct,-34.4297,6
+break_dips,"Wentworth Institute of Technology, spring",median_change_in_campus_share_pct,-39.375,5
 break_dips,"Wentworth Institute of Technology, thanksgiving",median_change_in_campus_share_pct,-6.9407,6
 break_dips,"Wentworth Institute of Technology, winter",median_change_in_campus_share_pct,-47.1185,21
-break_dips,all universities and breaks,share_of_breaks_with_a_drop,0.7645,293
+break_dips,all universities and breaks,share_of_breaks_with_a_drop,0.7663,291
 street_counts,"campus, bikes",median_sept_vs_june_change_pct,17.5044,66
 street_counts,"campus, vehicles",median_sept_vs_june_change_pct,3.1063,66
 street_counts,"near, bikes",median_sept_vs_june_change_pct,11.1561,66
 street_counts,"near, vehicles",median_sept_vs_june_change_pct,0.9139,61
 street_counts,"away, bikes",median_sept_vs_june_change_pct,1.3363,127
 street_counts,"away, vehicles",median_sept_vs_june_change_pct,-1.2215,120
-summer,Bluebikes,r2_year_and_index,0.7773,534
-summer,Bluebikes,r2_year_index_and_summer,0.8065,534
-summer,Bluebikes,summer_coefficient_log_ratio,0.1333,534
-summer,Bluebikes,index_coefficient_log_ratio,0.2205,534
-summer,MBTA,r2_year_and_index,0.3797,539
-summer,MBTA,r2_year_index_and_summer,0.4297,539
-summer,MBTA,summer_coefficient_log_ratio,0.0656,539
-summer,MBTA,index_coefficient_log_ratio,0.0812,539
+summer,Bluebikes,r2_year_and_index,0.7772,533
+summer,Bluebikes,r2_year_index_and_summer,0.8064,533
+summer,Bluebikes,summer_coefficient_log_ratio,0.1334,533
+summer,Bluebikes,index_coefficient_log_ratio,0.2206,533
+summer,MBTA,r2_year_and_index,0.3808,538
+summer,MBTA,r2_year_index_and_summer,0.4305,538
+summer,MBTA,summer_coefficient_log_ratio,0.0653,538
+summer,MBTA,index_coefficient_log_ratio,0.0808,538
 students_away_bounds,"study area, 2019",max_students_away,190056.0,52
 students_away_bounds,"study area, 2019",max_students_away_pct_of_census,10.3119,52
 students_away_bounds,"study area, 2019",min_students_away,73420.0,52

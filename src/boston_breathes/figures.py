@@ -537,7 +537,8 @@ CEILING = "If only students in closed residence halls leave"
 ESTIMATE = "95% interval of the estimate"
 CENTRAL = "Estimate from travel records"
 NO_ESTIMATE = "none (COVID-19)"
-COVID_LABELS = {"normal": "Normal", "lockdown": "COVID-19 lockdown: students away",
+COVID_LABELS = {"normal": "Normal", "onset": "COVID-19 onset: state of emergency",
+                "lockdown": "COVID-19 lockdown: students away",
                 "remote_year": "COVID-19, 2020–21: remote or hybrid teaching"}
 
 
@@ -1293,7 +1294,8 @@ def zone_note_for(source: str):
 EXPLORER_AXIS = 180  # width of the y-axis labels, the same in every panel so the weeks line up
 EXPLORER_PLOT = WIDTH - EXPLORER_AXIS
 EXPLORER_UNIVERSITIES = 10
-EXPLORER_PERIOD = {"lockdown": "COVID-19 lockdown", "remote_year": "COVID-19: remote or hybrid"}
+EXPLORER_PERIOD = {"onset": "COVID-19 onset", "lockdown": "COVID-19 lockdown",
+                   "remote_year": "COVID-19: remote or hybrid"}
 SELECTED_WEEK = "datum.fy == year && datum.week_index == week"
 
 

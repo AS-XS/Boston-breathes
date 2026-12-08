@@ -1,56 +1,56 @@
 target,family,model,feature,rmse_increase_pct,n
-Bluebikes campus ratio,gradient boosting,index,tmean_c,41.2637,534
-Bluebikes campus ratio,gradient boosting,index,rain_days,-0.5882,534
-Bluebikes campus ratio,gradient boosting,index,heavy_rain_days,-0.4406,534
-Bluebikes campus ratio,gradient boosting,index,snow_days,-0.3252,534
-Bluebikes campus ratio,gradient boosting,index,ice_days,0.1369,534
-Bluebikes campus ratio,gradient boosting,index,hot_days,-0.1013,534
-Bluebikes campus ratio,gradient boosting,index,wind_mean_ms,-0.9048,534
-Bluebikes campus ratio,gradient boosting,index,n_holidays,-0.1414,534
-Bluebikes campus ratio,gradient boosting,index,year_end_week,1.6332,534
-Bluebikes campus ratio,gradient boosting,index,network,36.0194,534
-Bluebikes campus ratio,gradient boosting,index,day_of_year,24.8867,534
-Bluebikes campus ratio,gradient boosting,index,year,262.2644,534
-Bluebikes campus ratio,gradient boosting,index,presence_index,65.7832,534
-MBTA campus ratio,gradient boosting,index,tmean_c,2.6537,538
-MBTA campus ratio,gradient boosting,index,rain_days,0.3289,538
-MBTA campus ratio,gradient boosting,index,heavy_rain_days,-0.0154,538
-MBTA campus ratio,gradient boosting,index,snow_days,-0.129,538
-MBTA campus ratio,gradient boosting,index,ice_days,-0.0049,538
-MBTA campus ratio,gradient boosting,index,hot_days,0.0925,538
-MBTA campus ratio,gradient boosting,index,wind_mean_ms,-1.0229,538
-MBTA campus ratio,gradient boosting,index,n_holidays,1.0883,538
-MBTA campus ratio,gradient boosting,index,year_end_week,0.2652,538
-MBTA campus ratio,gradient boosting,index,network,1.2854,538
-MBTA campus ratio,gradient boosting,index,day_of_year,4.7943,538
-MBTA campus ratio,gradient boosting,index,year,68.3286,538
-MBTA campus ratio,gradient boosting,index,closed_campus,23.0682,538
-MBTA campus ratio,gradient boosting,index,closed_away,40.6095,538
-MBTA campus ratio,gradient boosting,index,presence_index,9.9128,538
-Bluebikes total,gradient boosting,index,tmean_c,221.6374,534
-Bluebikes total,gradient boosting,index,rain_days,4.4559,534
-Bluebikes total,gradient boosting,index,heavy_rain_days,0.8319,534
-Bluebikes total,gradient boosting,index,snow_days,2.5082,534
-Bluebikes total,gradient boosting,index,ice_days,2.2899,534
-Bluebikes total,gradient boosting,index,hot_days,-0.0209,534
-Bluebikes total,gradient boosting,index,wind_mean_ms,0.8895,534
-Bluebikes total,gradient boosting,index,n_holidays,1.212,534
-Bluebikes total,gradient boosting,index,year_end_week,2.0628,534
-Bluebikes total,gradient boosting,index,network,555.5951,534
-Bluebikes total,gradient boosting,index,day_of_year,14.8291,534
-Bluebikes total,gradient boosting,index,year,3.7884,534
-Bluebikes total,gradient boosting,index,presence_index,18.2938,534
-MBTA total,gradient boosting,index,tmean_c,25.0738,538
-MBTA total,gradient boosting,index,rain_days,-0.3901,538
-MBTA total,gradient boosting,index,heavy_rain_days,0.1806,538
-MBTA total,gradient boosting,index,snow_days,-0.1681,538
-MBTA total,gradient boosting,index,ice_days,2.132,538
-MBTA total,gradient boosting,index,hot_days,-0.0202,538
-MBTA total,gradient boosting,index,wind_mean_ms,1.1649,538
-MBTA total,gradient boosting,index,n_holidays,36.8207,538
-MBTA total,gradient boosting,index,year_end_week,22.5717,538
-MBTA total,gradient boosting,index,network,29.2803,538
-MBTA total,gradient boosting,index,day_of_year,24.3781,538
-MBTA total,gradient boosting,index,year,532.3809,538
-MBTA total,gradient boosting,index,closed_all,26.4278,538
-MBTA total,gradient boosting,index,presence_index,40.1507,538
+Bluebikes campus ratio,gradient boosting,index,tmean_c,42.2602,533
+Bluebikes campus ratio,gradient boosting,index,rain_days,0.4062,533
+Bluebikes campus ratio,gradient boosting,index,heavy_rain_days,-0.1362,533
+Bluebikes campus ratio,gradient boosting,index,snow_days,-0.179,533
+Bluebikes campus ratio,gradient boosting,index,ice_days,0.2626,533
+Bluebikes campus ratio,gradient boosting,index,hot_days,-0.1769,533
+Bluebikes campus ratio,gradient boosting,index,wind_mean_ms,-0.2389,533
+Bluebikes campus ratio,gradient boosting,index,n_holidays,-0.1545,533
+Bluebikes campus ratio,gradient boosting,index,year_end_week,1.4991,533
+Bluebikes campus ratio,gradient boosting,index,network,34.3628,533
+Bluebikes campus ratio,gradient boosting,index,day_of_year,23.424,533
+Bluebikes campus ratio,gradient boosting,index,year,257.9239,533
+Bluebikes campus ratio,gradient boosting,index,presence_index,66.0332,533
+MBTA campus ratio,gradient boosting,index,tmean_c,1.8676,537
+MBTA campus ratio,gradient boosting,index,rain_days,0.4967,537
+MBTA campus ratio,gradient boosting,index,heavy_rain_days,0.0924,537
+MBTA campus ratio,gradient boosting,index,snow_days,0.199,537
+MBTA campus ratio,gradient boosting,index,ice_days,-0.0543,537
+MBTA campus ratio,gradient boosting,index,hot_days,0.0254,537
+MBTA campus ratio,gradient boosting,index,wind_mean_ms,-1.1995,537
+MBTA campus ratio,gradient boosting,index,n_holidays,0.653,537
+MBTA campus ratio,gradient boosting,index,year_end_week,0.2177,537
+MBTA campus ratio,gradient boosting,index,network,0.4852,537
+MBTA campus ratio,gradient boosting,index,day_of_year,5.2418,537
+MBTA campus ratio,gradient boosting,index,year,64.5118,537
+MBTA campus ratio,gradient boosting,index,closed_campus,21.2196,537
+MBTA campus ratio,gradient boosting,index,closed_away,42.857,537
+MBTA campus ratio,gradient boosting,index,presence_index,9.3539,537
+Bluebikes total,gradient boosting,index,tmean_c,219.4616,533
+Bluebikes total,gradient boosting,index,rain_days,3.8451,533
+Bluebikes total,gradient boosting,index,heavy_rain_days,1.0553,533
+Bluebikes total,gradient boosting,index,snow_days,2.3027,533
+Bluebikes total,gradient boosting,index,ice_days,2.1451,533
+Bluebikes total,gradient boosting,index,hot_days,-0.0351,533
+Bluebikes total,gradient boosting,index,wind_mean_ms,1.5311,533
+Bluebikes total,gradient boosting,index,n_holidays,1.1902,533
+Bluebikes total,gradient boosting,index,year_end_week,2.4825,533
+Bluebikes total,gradient boosting,index,network,548.0483,533
+Bluebikes total,gradient boosting,index,day_of_year,13.7736,533
+Bluebikes total,gradient boosting,index,year,3.5368,533
+Bluebikes total,gradient boosting,index,presence_index,16.4772,533
+MBTA total,gradient boosting,index,tmean_c,32.4097,537
+MBTA total,gradient boosting,index,rain_days,-0.6536,537
+MBTA total,gradient boosting,index,heavy_rain_days,0.8278,537
+MBTA total,gradient boosting,index,snow_days,0.441,537
+MBTA total,gradient boosting,index,ice_days,3.2118,537
+MBTA total,gradient boosting,index,hot_days,0.0252,537
+MBTA total,gradient boosting,index,wind_mean_ms,2.5392,537
+MBTA total,gradient boosting,index,n_holidays,41.3232,537
+MBTA total,gradient boosting,index,year_end_week,25.7705,537
+MBTA total,gradient boosting,index,network,29.1614,537
+MBTA total,gradient boosting,index,day_of_year,29.1798,537
+MBTA total,gradient boosting,index,year,547.8392,537
+MBTA total,gradient boosting,index,closed_all,30.0039,537
+MBTA total,gradient boosting,index,presence_index,41.939,537

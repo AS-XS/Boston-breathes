@@ -54,7 +54,7 @@ from boston_breathes.weeks import build_weeks
 
 COVID_YEARS = [2020, 2021]
 SIZE_YEARS = {"2016-2019": (2016, 2019), "2020": (2020, 2020), "2021": (2021, 2021), "2026": (2026, 2026)}
-ALL_PERIODS = ("normal", "lockdown", "remote_year")
+ALL_PERIODS = ("normal", "onset", "lockdown", "remote_year")
 BOOTSTRAP = 1000
 BLUEBIKES = "bluebikes_campus_zone"  # the student measure: 1 at campus-zone stations, 0 at away-zone stations
 MIN_WEEKLY_TRIPS = 20  # median member trips a week a station needs in a year
@@ -179,7 +179,7 @@ def main() -> None:
                                        read("population_weekly.csv"), sa.load_halls()), weekly)
     nobody = actual.with_columns(*[pl.lit(0.0).alias(c) for c in pm.REGRESSORS])
     covid_sw = pm.station_weeks(by_station, survey, actual, (min(COVID_YEARS), max(COVID_YEARS)),
-                                periods=("normal", "lockdown", "remote_year"))
+                                periods=ALL_PERIODS)
     slopes = pm.weekly_slopes(covid_sw, pm.MAIN_MEASURE)
     rows = covid_rows(slopes, {ACTUAL: actual, NORMAL: normal, NOBODY: nobody}, beta)
     out = pl.DataFrame(rows).with_columns(pl.col("value").round(4))

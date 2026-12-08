@@ -1,0 +1,25 @@
+target,item,weeks,lag1_correlation,month_mean_share_pct,share_pct,mean_error
+Bluebikes campus ratio,all weeks,533,0.5428,61.5247,100.0,-0.0006
+Bluebikes campus ratio,2015-01,4,,,16.0189,-0.2419
+Bluebikes campus ratio,2017-01,4,,,5.4965,0.0574
+Bluebikes campus ratio,2016-12,5,,,4.5553,0.1062
+Bluebikes campus ratio,2018-12,4,,,3.7686,-0.1171
+Bluebikes campus ratio,2022-09,5,,,3.1805,0.0926
+MBTA campus ratio,all weeks,537,0.3808,46.4473,100.0,0.0004
+MBTA campus ratio,2024-11,4,,,8.5391,-0.0667
+MBTA campus ratio,2022-09,5,,,7.7253,0.0825
+MBTA campus ratio,2024-08,5,,,4.1453,0.0647
+MBTA campus ratio,2023-07,4,,,3.4116,-0.0579
+MBTA campus ratio,2024-02,5,,,3.321,-0.0339
+Bluebikes total,all weeks,533,0.4173,50.7696,100.0,-0.0023
+Bluebikes total,2015-02,4,,,21.2658,-0.4918
+Bluebikes total,2022-09,5,,,7.1236,0.261
+Bluebikes total,2026-01,5,,,3.2147,0.0292
+Bluebikes total,2022-01,4,,,3.0912,-0.1397
+Bluebikes total,2018-01,4,,,2.7429,-0.0662
+MBTA total,all weeks,537,0.4132,50.8817,100.0,-0.0009
+MBTA total,2022-01,4,,,17.265,-0.2418
+MBTA total,2026-01,5,,,4.4488,-0.0668
+MBTA total,2015-02,4,,,4.3117,-0.0446
+MBTA total,2024-01,4,,,3.3677,0.0966
+MBTA total,2024-02,5,,,3.2029,-0.0703
