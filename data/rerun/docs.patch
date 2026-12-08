@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 078f653..0d312f5 100644
+index 078f653..6b7d775 100644
 --- a/README.md
 +++ b/README.md
 @@ -34,7 +34,7 @@ This section gives the [models attempted](#models-attempted), [how their perform
@@ -11,7 +11,7 @@ index 078f653..0d312f5 100644
  | Population model (`population_model.py`) | How many students out of session leave? | Weekly slopes of station entries on the station's share of student riders; weekdays fix the scale, weekends measure leaving; six versions of who leaves | Every student not living with parents leaving predicts later years' weekend travel 18–24% better than nobody leaving, 20% on the 2026 test (closed halls only: 8–13%) |
  | Model families (`travel_models.py`) | Do flexible models or weather features read the signals better? | Eight families, from linear regression to a neural network; six feature sets | On these signals, linear models do as well as any |
  | Combined models (`ensembles.py`) | Do combinations of models predict travel better than the best single one? | Averages; stacking, with weights learned on the training data only; a linear model with trees fitted to what it misses; three more families | Small gains where models disagree; none for the subway signals |
-@@ -75,7 +75,7 @@ All scores are on travel the models were not fitted on.
+@@ -75,11 +75,11 @@ All scores are on travel the models were not fitted on.
  
  ![Travel models: accuracy of each family](figures/f18_travel_models_accuracy.png)
  
@@ -19,6 +19,11 @@ index 078f653..0d312f5 100644
 +* No family is best everywhere, so model complexity helps for some targets, not all. Gradient-boosted trees predict the Bluebikes campus ratio best (6.3% typical error, R² 0.90), but the Bluebikes total worst (18.5%), because trees cannot carry the network's growth into a held-out month; the linear models with week-of-year levels predict the other three targets best. Station closures explain most of what moves the near-campus share of subway entries: with them the models explain about 70% of it (R² 0.73, typical error 3.9%), without them about 30% (6.6%); what is left of the students there is small ([Travel Models in Detail](docs/technical_notes.md#travel-models-in-detail)).
  
  ![Travel models: do combined models predict better?](figures/f20_combined_travel_models.png)
+ 
+-* **Combining models helps a little, and only where they disagree.** A stack of the linear model and the trees, its weights learned on the training weeks alone, has 2–3% less error than the better of the two for Bluebikes, within chance, and 6% less for the subway total (95% interval 1–11%), where the two models with closures miss different weeks; on the subway campus ratio it matches the linear model. Fitting trees to what the linear model misses is a clear gain on the Bluebikes total (typical error 13.1% to 12.1%), and no gain for the subway. On the weekly signals of the population model, combinations of eleven families at best matched plain linear regression for the subway; for Bluebikes, the mean of all eleven held up better on the 2026 test (R² 0.69 and 0.43 on weekdays and weekends, against 0.62 and 0.34 for the family best on the validation years). Choosing a model by cross-validation never beat the better single model on the travel targets ([Combined models](docs/technical_notes.md#combined-models)).
++* **Combining models helps a little, and only where they disagree.** A stack of the linear model and the trees, its weights learned on the training weeks alone, has 2–3% less error than the better of the two for Bluebikes, within chance, and 6% less for the subway total (95% interval 1–11%), where the two models with closures miss different weeks; on the subway campus ratio it matches the linear model. Fitting trees to what the linear model misses is a clear gain on the Bluebikes total (typical error 13.1% to 12.1%), and no gain for the subway. On the weekly signals of the population model, combinations of eleven families at best matched plain linear regression for the subway; for Bluebikes, the mean of all eleven held up better on the 2026 test (R² 0.69 and 0.43 on weekdays and weekends, against 0.62 and 0.34 for the family best on the validation years). Choosing a model by cross-validation did no better than the better single model on the travel targets (at most 0.2% less error) ([Combined models](docs/technical_notes.md#combined-models)).
+ 
+ ![Travel models: more inputs and more models](figures/f22_model_search.png)
  
 @@ -130,7 +130,7 @@ The population is estimated from travel, not counted: the numbers below are what
  
@@ -30,10 +35,29 @@ index 078f653..0d312f5 100644
  5. **Checks the model was not built from.** The absences of COVID-19 show in 2020–2021 travel, and Bluebikes, fitted on its own, also finds most students leaving ([Checks against other evidence](docs/technical_notes.md#checks-against-other-evidence)).
  6. **What if.** With 10% fewer students, the term-time population is about 19,000 lower and the summer one about 6,000; if every spring break fell in the same week, about 149,000 students would be away that week, more than in summer; a remote fall term like 2020's would keep about 51,000 away every fall week ([Scenarios](docs/technical_notes.md#scenarios)).
 diff --git a/docs/technical_notes.md b/docs/technical_notes.md
-index 18b2b95..93fe9e6 100644
+index 18b2b95..9e7f172 100644
 --- a/docs/technical_notes.md
 +++ b/docs/technical_notes.md
-@@ -184,15 +184,15 @@ Effect of the index (from no university in session to all in session), with a 95
+@@ -98,7 +98,7 @@ Every source is processed onto a common **Monday-to-Sunday weekly timeline** cov
+   * Northeastern's own enrollment reports and Common Data Set do not separate campuses, so this is not corrected: regional-campus students are probably 3,000–6,000 of Northeastern's count from 2021, 10–15% of its in-person enrollment but about 2% of the study area's.
+ * **COVID-19 policies.** `data/manual/covid_policy.csv` records, for fall 2020 and spring 2021, whether each larger university taught remotely or in hybrid mode and whether its housing was open, limited or closed, with a source; it covers universities with about 85% of in-person enrollment.
+   * Each row notes whether its source page was read directly and confirms it (21 rows), confirms only the teaching mode or the housing (4), or was only seen through search results (9: Bunker Hill, Emerson, Emmanuel, Lesley, Simmons, and UMass Boston's spring, whose pages are blocked or no longer online).
+-  * The weekly presence table flags the period (`covid_period`: normal, lockdown from 16 March to 15 August 2020, and remote_year for 2020–21) and gives the share of normal enrollment at universities teaching remotely: 34.5% in fall 2020 and 29.5% in spring 2021, the largest being Harvard, UMass Boston, MIT, and Bunker Hill Community College.
++  * The weekly presence table flags the period (`covid_period`: normal; onset, the week of 9 March 2020; lockdown from 16 March to 15 August 2020; and remote_year for 2020–21) and gives the share of normal enrollment at universities teaching remotely: 34.5% in fall 2020 and 29.5% in spring 2021, the largest being Harvard, UMass Boston, MIT, and Bunker Hill Community College.
+   * The presence index itself is not adjusted, so models can use the flag to treat 2020–21 separately or leave it out.
+ 
+ #### Where students live
+@@ -154,7 +154,8 @@ Every source is processed onto a common **Monday-to-Sunday weekly timeline** cov
+ 
+ * **Student presence.** Each week, each institution's in-person enrollment is multiplied by the share of the week its calendar is in session. Institutions without a collected calendar (about 7% of in-person enrollment in fall 2023, mostly smaller colleges) follow the enrollment-weighted average of the collected calendars that week.
+   * The Student Presence Index divides the students in session by the normal in-person enrollment, so it is 0 when every institution is on break and 1 when all are in session.
+-  * Students are treated as away from 16 March to 15 August 2020. In fall 2020 the normal enrollment keeps each institution's fall 2019 number of online-only students, so the extra students who studied remotely count as away (the index peaks at about 0.59 that year).
++  * Students are treated as away from 16 March to 15 August 2020. The week before, when Massachusetts declared a state of emergency (10 March) and universities told students to leave, is the onset: not a normal week, since subway entries fell by a quarter from the week before (against a rise of 9% in the same week of 2019, with the same calendar), but students are not yet treated as away. Every model leaves it out with the COVID-19 weeks; it was counted as normal until the travel models' largest misses pointed to it, so leaving it out is not an independent test.
++  * In fall 2020 the normal enrollment keeps each institution's fall 2019 number of online-only students, so the extra students who studied remotely count as away (the index peaks at about 0.59 that year).
+   * Enrollment for spring 2015 and for weeks after fall 2023 uses the nearest published fall and is flagged.
+   * Summer terms are smaller and optional, so summer is not counted as in session; a separate summer-break share (the share of students whose university is between spring exams and fall classes) tells summer apart from other breaks.
+   * A second index weighs each institution by its beds in university housing (IPEDS capacity) instead of its enrollment, because students in university housing are the most likely to leave on breaks while commuter colleges have few or no beds; it comes with the number of beds whose institution is out of session that week (in 2019, up to 79,191 in summer and about 26,000–28,000 in the March spring-break weeks). The two indices move almost together (correlation 0.98); they differ most around spring breaks.
+@@ -184,15 +185,15 @@ Effect of the index (from no university in session to all in session), with a 95
  | Target | Linear, smooth season | Linear, week of year | Subway without closures: smooth season; week of year |
  |---|---|---|---|
  | Bluebikes campus ratio | +18% (+14% to +23%) | +15% (+4% to +27%) | |
@@ -55,7 +79,7 @@ index 18b2b95..93fe9e6 100644
  * **The summer-break share adds nothing** once the index is in (smooth-season family: held-out error changes by less than 1%).
  * **Reading the effects.** The effect is the change from every university out of session to every one in session, with standard errors that allow for neighbouring weeks being alike (Newey-West, 4 weeks). It covers everything that comes with term time: students, but also staff and campus events, and in summer partly school children, whose vacation overlaps. For the totals it is therefore an upper bound for students alone. The campus ratio is the cleaner measure, because it compares campus areas with the rest of the study area in the same week.
  
-@@ -200,50 +200,50 @@ Effect of the index (from no university in session to all in session), with a 95
+@@ -200,50 +201,50 @@ Effect of the index (from no university in session to all in session), with a 95
  
  * **Campuses compared within the same week.** In the study-area models, students leave at the same time of year every year, so the index cannot be fully told apart from everything else that happens then. Universities do not break at the same time, though: spring breaks fall in different weeks, terms start before or after Labor Day, and some have a February break or a January term. `campus_panel.csv` pools the campuses and compares them week by week: the logarithm of activity at each campus is fitted with a level for every week, shared by all campuses (which removes weather, season, holidays, visitors and school vacations), a level for each campus in each year (size and new stations), and the share of the week its own university is in session.
    * *Units.* Bluebikes trips at the stations of each campus, and entries at each gated station in a campus zone, linked to the nearest campus's university.
@@ -123,7 +147,7 @@ index 18b2b95..93fe9e6 100644
  
  #### Population model
  
-@@ -467,9 +467,9 @@ By university, all universities with assumed calendars (95% intervals; "verified
+@@ -467,9 +468,9 @@ By university, all universities with assumed calendars (95% intervals; "verified
  * **Student riders at MBTA stations.** Across 67 study-area gated stations, entries fell a median 5.8% from full in-session weeks to full summer weeks in 2022–2025 (station-weeks with a closed day left out), and they fell more where the passenger survey finds more student riders.
    * The correlation with home-to-school trips is −0.50, with the station's semester-pass share −0.48 (−0.44 by rank, −0.40 without the three highest), and with riders aged 18–25 −0.42. JFK/UMass, Community College, and Ruggles lose 28–31% of entries in summer.
    * Middle- and high-school fares correlate too (−0.35), since school children are also away in summer. Some stations gain in summer for other reasons (e.g. Kenmore with Fenway Park, Aquarium with visitors).
@@ -135,7 +159,7 @@ index 18b2b95..93fe9e6 100644
    * Two colleges show no winter drop: Bunker Hill Community College (+9%), a commuter college whose nearby Charlestown stations mostly serve other riders, and Suffolk (+15%), whose campus is downtown next to Government Center and Boston Common, where stations also serve commuters and visitors.
    * Tufts is left out of this check: its campus stations inside the study area are at its Chinatown health-sciences campus, which follows other calendars than the main-campus calendar collected (with it included, its share rose during breaks).
  * **Street counts.** At locations counted on weekdays in both June and September of the same year, bicycle counts rose a median 17.5% at campus locations, 11% nearby and 1% elsewhere, while motor-vehicle counts barely changed (+3%, +1%, −1%).
-@@ -505,7 +505,7 @@ All models work on the logarithm of weekly activity, so effects are percentages.
+@@ -505,7 +506,7 @@ All models work on the logarithm of weekly activity, so effects are percentages.
  | Predicts | One of the four targets | One of the four targets | One of the four targets | Activity at one campus (Bluebikes) or campus station (MBTA) |
  | Named inputs | 16: 8 weather, 2 holiday, network size, 4 season terms, the index | 12: 8 weather, 2 holiday, network size, the index | 13: 7 weather, 2 holiday, network size, day of the year, year, the index | 1 (the share of the week the campus's own university is in session), plus stations in use for Bluebikes |
  | Also estimated | A level for each of the 12 years: 28 coefficients | 12 year levels and 52 week-of-year levels: 76 columns, 75 of them independent | 300 trees of at most 15 leaves, each leaf at least 10 weeks; learning rate 0.05, L2 penalty 1.0; fixed settings, not tuned | A level for each week and each campus-year |
@@ -144,7 +168,7 @@ index 18b2b95..93fe9e6 100644
  | Tested | Each month held out in turn, with the week on either side | Same | Same | Standard errors clustered by month; other universities' calendars as a placebo |
  
  A third smooth-season model also adds the summer-break share (17 named inputs); it does not improve on the model with the index. The subway models also take the closure shares (2 more named inputs for the campus ratio, 1 for the total).
-@@ -523,63 +523,63 @@ A third smooth-season model also adds the summer-break share (17 named inputs);
+@@ -523,63 +524,63 @@ A third smooth-season model also adds the summer-break share (17 named inputs);
  
  | Target | Linear, smooth season | Linear, week of year | Gradient boosting |
  |---|---|---|---|
@@ -238,3 +262,42 @@ index 18b2b95..93fe9e6 100644
  * With closures, the models explain 61–72% of the week-to-week variance of the MBTA campus share; without them, no model explained more than about a third.
  
  ### Combined models
+@@ -596,22 +597,22 @@ Typical error on held-out months; in brackets, the change in RMSE against the be
+ 
+ | Model | Bluebikes campus ratio | MBTA campus ratio | Bluebikes total | MBTA total |
+ |---|---|---|---|---|
+-| Linear, week of year | 9.6% (+50.5; +32.4 to +70.9) | **4.0%** | **13.1%** | **6.5%** |
+-| Gradient boosting | **6.3%** | 4.7% (+17.5; −9.8 to +48.9) | 18.3% (+36.7; +17.6 to +52.9) | 7.0% (+6.5; −3.6 to +19.1) |
+-| Random forest | 7.3% (+15.6; +9.0 to +22.9) | 4.7% (+17.4; −5.9 to +44.3) | 23.9% (+74.3; +51.7 to +96.0) | 8.7% (+32.0; +17.1 to +50.5) |
+-| Average | 6.7% (+7.1; −0.9 to +15.2) | 4.0% (−0.6; −11.9 to +12.5) | 13.6% (+3.7; −8.6 to +15.4) | 6.1% (−6.8; −12.6 to −1.4) |
+-| Stacked | 6.1% (−2.3; −6.3 to +1.4) | 4.0% (+0.9; −8.3 to +12.2) | 12.7% (−2.6; −8.8 to +3.2) | 6.1% (−6.0; −11.0 to −1.4) |
+-| Stacked, with the forest | 6.2% (−1.5; −5.6 to +2.5) | 4.0% (+0.8; −8.5 to +12.1) | 12.7% (−2.6; −8.8 to +3.3) | 6.1% (−5.9; −11.0 to −1.2) |
+-| Hybrid | 6.3% (+1.1; −9.4 to +13.7) | 4.0% (+0.1; −4.3 to +5.5) | 12.1% (−7.0; −13.5 to −1.5) | 6.6% (+0.7; −3.7 to +4.7) |
+-| Chosen by cross-validation | 6.3% (+0.0; +0.0 to +0.0) | 4.3% (+7.3; +0.0 to +22.2) | 13.1% (+0.0; +0.0 to +0.0) | 6.8% (+4.0; +0.2 to +9.4) |
+-
+-The subway columns are with closures ([Station closures](#station-closures)). Without them, gradient boosting was the better single model for the MBTA campus ratio (6.3%), the random forest did best (6.0%; −4.9%), and no combination clearly beat the linear model on the MBTA total (stacked: 7.4%, −2.8%, −7.4 to +1.2).
+-
+-* **Stacking learns which model to trust for each target**: on average 0.78 on the trees for the Bluebikes campus ratio, 0.76 on the linear model for the Bluebikes total, and 0.68 and 0.60 on the linear model for the subway targets (`ensemble_targets_weights.csv`). It beat the better single model on three targets: by 2–3% for Bluebikes, within chance, and by 6.0% for the MBTA total (95% interval 1.4–11.0%), where the linear model and the trees, both with closures, miss different weeks. On the MBTA campus ratio it matched the linear model (+0.9%).
+-* **The plain average needs both models to be good**: it is 7% worse than the trees on the Bluebikes campus ratio, where the linear model is far behind, and the best combination for the MBTA total (−6.8%, −12.6% to −1.4%), where the two are close.
+-* **The hybrid's clear gain is on the Bluebikes total** (13.1% to 12.1%; −7.0%, −13.5% to −1.5%; in weeks not fully in session 12.9% to 11.1%): the linear model carries the network's growth and the year levels, and the trees add what the season and weather do beyond them. On the subway targets it matches the linear model (+0.1% and +0.7%).
+-* **The random forest alone** is the worst model for both totals, for the same reason as gradient boosting; without closures it was the best for the MBTA campus ratio.
+-* **Choosing by cross-validation** picked the better model in every month for the Bluebikes targets, and too often the wrong one for the MBTA targets (+7.3% and +4.0%): when two models are close, the choice is noisy.
++| Linear, week of year | 9.6% (+48.7; +30.4 to +69.4) | **3.9%** | **13.1%** | **6.2%** |
++| Gradient boosting | **6.3%** | 4.6% (+16.3; −11.1 to +47.9) | 18.5% (+37.5; +18.2 to +53.8) | 6.8% (+8.1; −2.9 to +21.5) |
++| Random forest | 7.3% (+14.5; +7.7 to +22.4) | 4.7% (+18.9; −5.1 to +46.7) | 23.9% (+74.1; +51.4 to +96.0) | 8.6% (+35.8; +20.2 to +55.6) |
++| Average | 6.7% (+5.9; −2.5 to +14.2) | 3.9% (−1.3; −12.6 to +12.2) | 13.7% (+4.1; −8.3 to +16.1) | 5.8% (−6.4; −12.5 to −0.7) |
++| Stacked | 6.2% (−2.6; −6.7 to +1.4) | 4.0% (+0.6; −8.1 to +11.5) | 12.8% (−2.3; −8.3 to +3.5) | 5.8% (−6.0; −11.2 to −1.2) |
++| Stacked, with the forest | 6.2% (−1.9; −6.1 to +2.5) | 4.0% (+0.8; −8.1 to +11.8) | 12.8% (−2.3; −8.3 to +3.6) | 5.9% (−5.9; −11.1 to −1.1) |
++| Hybrid | 6.3% (−1.2; −11.3 to +11.7) | 3.9% (−0.4; −5.3 to +5.3) | 12.1% (−7.1; −13.7 to −1.7) | 6.3% (+0.5; −5.5 to +5.0) |
++| Chosen by cross-validation | 6.3% (+0.0; +0.0 to +0.0) | 4.2% (+7.2; −0.2 to +22.2) | 13.2% (+0.2; +0.0 to +0.8) | 6.2% (−0.2; −0.5 to +0.0) |
++
++The subway columns are with closures ([Station closures](#station-closures)). In the run before the subway models took closures, which also counted the onset week of the pandemic as normal, gradient boosting was the better single model for the MBTA campus ratio (6.3%), the random forest did best (6.0%; −4.9%), and no combination clearly beat the linear model on the MBTA total (stacked: 7.4%, −2.8%, −7.4 to +1.2).
++
++* **Stacking learns which model to trust for each target**: on average 0.77 on the trees for the Bluebikes campus ratio, 0.76 on the linear model for the Bluebikes total, and 0.69 and 0.60 on the linear model for the subway targets (`ensemble_targets_weights.csv`). It beat the better single model on three targets: by 2–3% for Bluebikes, within chance, and by 6.0% for the MBTA total (95% interval 1.2–11.2%), where the linear model and the trees, both with closures, miss different weeks. On the MBTA campus ratio it matched the linear model (+0.6%).
++* **The plain average needs both models to be good**: it is 6% worse than the trees on the Bluebikes campus ratio, where the linear model is far behind, and the best combination for the MBTA total (−6.4%, −12.5% to −0.7%), where the two are close.
++* **The hybrid's clear gain is on the Bluebikes total** (13.1% to 12.1%; −7.1%, −13.7% to −1.7%; in weeks not fully in session 12.9% to 11.1%): the linear model carries the network's growth and the year levels, and the trees add what the season and weather do beyond them. On the subway targets it matches the linear model (−0.4% and +0.5%).
++* **The random forest alone** is the worst model for both totals, for the same reason as gradient boosting; in the run without closures it was the best for the MBTA campus ratio.
++* **Choosing by cross-validation** picked the better model in every month for the Bluebikes campus ratio and in almost every month for the Bluebikes total (+0.2%), did as well as the better model for the MBTA total (−0.2%), and too often picked the wrong one for the MBTA campus ratio (+7.2%): when two models are close, the choice is noisy.
+ 
+ **Weekly signals** of the population model (subway and Bluebikes, weekdays and weekends; each validation year predicted from the years before it, and January–September 2026 from 2022–2025; the four feature sets with student inputs). Three more families: additive splines (cubic splines of each input, then ridge), extra trees (300 trees, at least 5 weeks a leaf) and a Gaussian process (a radial kernel plus white noise). Combinations, over the eight families of [Exploring models and signals](#exploring-models-and-signals) and over all eleven: the mean, a stack fitted on the training years' out-of-fold predictions (5 folds of calendar months), and the family with the smallest out-of-fold error. R² on the validation years (mean) and on the 2026 test, each with the feature set (and, for the best single model, the family) that did best on the validation years (`ensemble_signals_accuracy.csv`):
+ 
