@@ -312,8 +312,9 @@ def target_rows(target: str, runs: dict[str, pl.DataFrame]) -> list[dict]:
     return rows
 
 
-def signal_rows(signal: str, inputs: str) -> list[dict]:
-    """Every model's scores on one weekly signal of the population model, with one set of inputs."""
+def signal_rows(signal: str, inputs: str, split: int) -> list[dict]:
+    """Every model's scores on one weekly signal of the population model, with one set of inputs, for one of
+    travel_models.py's evaluations (a validation year, or the test)."""
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
     universities = weekly_table()
     columns = university_columns(universities)
@@ -333,7 +334,7 @@ def signal_rows(signal: str, inputs: str) -> list[dict]:
     cols = sets[inputs]
     with threadpool_limits(limits=1):
         df = tm.target_data(table, signal, cols)
-        for evaluation, train, test in tm.splits(df):
+        for evaluation, train, test in tm.splits(df)[split:split + 1]:
             months = train["week_start"].dt.strftime("%Y-%m").to_numpy()
             x, y = train.select(cols).to_numpy(), train[signal].to_numpy()
             x_test = test.select(cols).to_numpy()
@@ -382,14 +383,16 @@ def task(kind: str, *args: str) -> object:
 
 def main() -> None:
     months = {target: mc.prepare(weekly_table(), target)["block"].unique().sort().to_list() for target in mc.TARGETS}
-    tasks = [("signal", signal, inputs) for signal in SIGNALS for inputs in SIGNAL_INPUTS]  # the long ones first
+    evaluations = range(len(tm.VALIDATION_YEARS) + 1)
+    tasks = [("signal", signal, inputs, k) for signal in SIGNALS for inputs in SIGNAL_INPUTS for k in evaluations]
     tasks += [("month", target, inputs, month)
               for target in mc.TARGETS for inputs in INPUTS for month in months[target]]
     data = [*TABLE_FILES, "presence_signals_weekly.csv"]
     run_version = checkpoint.version([checkpoint, mc, en, tm, sys.modules[__name__]], [PROCESSED / f for f in data])
     results = checkpoint.run("model_search", run_version, task, tasks)
     runs = {(target, inputs): target_predictions(target, inputs, results) for target in mc.TARGETS for inputs in INPUTS}
-    signal_results = [results[("signal", signal, inputs)] for signal in SIGNALS for inputs in SIGNAL_INPUTS]
+    signal_results = [results[("signal", signal, inputs, k)]
+                      for signal in SIGNALS for inputs in SIGNAL_INPUTS for k in evaluations]
     rows, weights = [], []
     for target in mc.TARGETS:
         rows += target_rows(target, {inputs: runs[(target, inputs)][0] for inputs in INPUTS})
