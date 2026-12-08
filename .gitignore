@@ -10,3 +10,5 @@ __pycache__/
 # Data: raw downloads and intermediate files are rebuilt by `make data`
 data/raw/
 data/interim/
+# A copy of data/processed that a long rerun works on (its finished outputs are added by hand)
+data/rerun/

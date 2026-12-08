@@ -1,5 +1,6 @@
 """Project paths and study period shared by every pipeline step."""
 
+import os
 from datetime import date
 from pathlib import Path
 
@@ -7,7 +8,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 INTERIM = DATA / "interim"
-PROCESSED = DATA / "processed"
+# The processed tables; BOSTON_BREATHES_PROCESSED names another folder of data/ to read and write instead, so that a
+# long rerun can work on a copy without touching the committed tables.
+PROCESSED = DATA / os.environ.get("BOSTON_BREATHES_PROCESSED", "processed")
 
 # Bluebikes monthly trip files are available from January 2015 onward.
 STUDY_START = date(2015, 1, 1)

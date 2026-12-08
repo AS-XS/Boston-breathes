@@ -21,7 +21,8 @@ from types import ModuleType
 
 from boston_breathes.paths import INTERIM
 
-CHECKPOINTS = INTERIM / "checkpoints"
+# Where results are saved; BOSTON_BREATHES_CHECKPOINTS names another folder, e.g. one that is committed as it fills.
+CHECKPOINTS = Path(os.environ.get("BOSTON_BREATHES_CHECKPOINTS", INTERIM / "checkpoints"))
 
 
 def version(modules: list[ModuleType], files: list[Path]) -> str:
