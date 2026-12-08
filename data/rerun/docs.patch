@@ -1,0 +1,240 @@
+diff --git a/README.md b/README.md
+index 078f653..0d312f5 100644
+--- a/README.md
++++ b/README.md
+@@ -34,7 +34,7 @@ This section gives the [models attempted](#models-attempted), [how their perform
+ | Model | Question | Method | Main result |
+ |---|---|---|---|
+ | Travel models (`model_comparison.py`) | Does the index improve predictions of weekly travel? | Linear regression with a smooth seasonal curve or week-of-year levels; gradient-boosted trees; each with and without the index | The best model includes the index for three of the four targets; for the subway campus ratio, once closures are in, the index adds nothing |
+-| Pooled campus model (`campus_panel.py`) | Does each campus follow its own university's calendar? | Fixed-effects regression: a level for every week and for every campus-year | Bluebikes +21%, subway +11% when the own university is in session (verified calendars); other universities' calendars at most +6% |
++| Pooled campus model (`campus_panel.py`) | Does each campus follow its own university's calendar? | Fixed-effects regression: a level for every week and for every campus-year | Bluebikes +21%, subway +11% when the own university is in session (verified calendars); other universities' calendars at most +7% |
+ | Population model (`population_model.py`) | How many students out of session leave? | Weekly slopes of station entries on the station's share of student riders; weekdays fix the scale, weekends measure leaving; six versions of who leaves | Every student not living with parents leaving predicts later years' weekend travel 18–24% better than nobody leaving, 20% on the 2026 test (closed halls only: 8–13%) |
+ | Model families (`travel_models.py`) | Do flexible models or weather features read the signals better? | Eight families, from linear regression to a neural network; six feature sets | On these signals, linear models do as well as any |
+ | Combined models (`ensembles.py`) | Do combinations of models predict travel better than the best single one? | Averages; stacking, with weights learned on the training data only; a linear model with trees fitted to what it misses; three more families | Small gains where models disagree; none for the subway signals |
+@@ -75,7 +75,7 @@ All scores are on travel the models were not fitted on.
+ 
+ ![Travel models: accuracy of each family](figures/f18_travel_models_accuracy.png)
+ 
+-* No family is best everywhere, so model complexity helps for some targets, not all. Gradient-boosted trees predict the Bluebikes campus ratio best (6.3% typical error, R² 0.91), but the Bluebikes total worst (18.3%), because trees cannot carry the network's growth into a held-out month; the linear models with week-of-year levels predict the other three targets best. Station closures explain most of what moves the near-campus share of subway entries: with them the models explain about 70% of it (R² 0.72, typical error 4.0%), without them about 30% (6.6%); what is left of the students there is small ([Travel Models in Detail](docs/technical_notes.md#travel-models-in-detail)).
++* No family is best everywhere, so model complexity helps for some targets, not all. Gradient-boosted trees predict the Bluebikes campus ratio best (6.3% typical error, R² 0.90), but the Bluebikes total worst (18.5%), because trees cannot carry the network's growth into a held-out month; the linear models with week-of-year levels predict the other three targets best. Station closures explain most of what moves the near-campus share of subway entries: with them the models explain about 70% of it (R² 0.73, typical error 3.9%), without them about 30% (6.6%); what is left of the students there is small ([Travel Models in Detail](docs/technical_notes.md#travel-models-in-detail)).
+ 
+ ![Travel models: do combined models predict better?](figures/f20_combined_travel_models.png)
+ 
+@@ -130,7 +130,7 @@ The population is estimated from travel, not counted: the numbers below are what
+ 
+ 1. **When students are here.** The Student Presence Index gives the share of the area's students in session each week (figures B5 and B6).
+ 2. **How many could leave.** Between the students whose residence halls close and every resident college student not living with their parents: 73,000–190,000 in summer 2019 (4.0–10.3% of residents) (figure B7, light band).
+-3. **Travel follows the students.** The near-campus share of Bluebikes trips moves with the index (median correlation within a year 0.85) and dropped in 76% of 293 university breaks; in September, weekday bicycle counts near campuses are 17.5% above June, against 1% elsewhere, while car counts barely change. The effect is largest at residential campuses (Northeastern +46%, MIT +34%) and absent downtown ([Pooled campus model](docs/technical_notes.md#pooled-campus-model)).
++3. **Travel follows the students.** The near-campus share of Bluebikes trips moves with the index (median correlation within a year 0.85) and dropped in 77% of 291 university breaks; in September, weekday bicycle counts near campuses are 17.5% above June, against 1% elsewhere, while car counts barely change. The effect is largest at residential campuses (Northeastern +46%, MIT +34%) and absent downtown ([Pooled campus model](docs/technical_notes.md#pooled-campus-model)).
+ 4. **How many actually leave.** About 66% of students out of session leave in summer (95% interval 52–82%) and 72% on other breaks (41% to all). In 2019: about 151,000 students away in mid-July (120,000–188,000), 61,000 in a spring-break week, 117,000 at Thanksgiving and 164,000 in the week after Christmas, the year's low point; 67,000 on average (3.6% of residents) (figure B7, dark band; [Population model](docs/technical_notes.md#population-model)).
+ 5. **Checks the model was not built from.** The absences of COVID-19 show in 2020–2021 travel, and Bluebikes, fitted on its own, also finds most students leaving ([Checks against other evidence](docs/technical_notes.md#checks-against-other-evidence)).
+ 6. **What if.** With 10% fewer students, the term-time population is about 19,000 lower and the summer one about 6,000; if every spring break fell in the same week, about 149,000 students would be away that week, more than in summer; a remote fall term like 2020's would keep about 51,000 away every fall week ([Scenarios](docs/technical_notes.md#scenarios)).
+diff --git a/docs/technical_notes.md b/docs/technical_notes.md
+index 18b2b95..93fe9e6 100644
+--- a/docs/technical_notes.md
++++ b/docs/technical_notes.md
+@@ -184,15 +184,15 @@ Effect of the index (from no university in session to all in session), with a 95
+ | Target | Linear, smooth season | Linear, week of year | Subway without closures: smooth season; week of year |
+ |---|---|---|---|
+ | Bluebikes campus ratio | +18% (+14% to +23%) | +15% (+4% to +27%) | |
+-| MBTA campus ratio | +5% (+3% to +6%) | +0% (−2% to +3%) | +5% (+3% to +7%); −3% (−10% to +5%) |
++| MBTA campus ratio | +5% (+3% to +6%) | +1% (−2% to +3%) | +5% (+3% to +7%); −3% (−10% to +5%) |
+ | Bluebikes total | +29% (+22% to +36%) | +32% (+18% to +47%) | |
+-| MBTA total | +17% (+12% to +21%) | +24% (+16% to +33%) | +16% (+11% to +20%); +17% (+9% to +27%) |
++| MBTA total | +16% (+12% to +20%) | +25% (+17% to +33%) | +16% (+11% to +20%); +17% (+9% to +27%) |
+ 
+-* **For three of the four targets, the best model includes the index.** Without it, the best family's held-out error is 4.1% higher for the Bluebikes campus ratio, 1.9% for the Bluebikes total and 4.7% for the MBTA total. For the MBTA campus ratio the week-of-year family does as well without it (0.2% lower error); before the subway models took closures, the index lowered the error of its best family, then gradient boosting, by 1.6%. In the stack of the [model search](#model-search), the calendars clearly help the Bluebikes campus ratio and the MBTA total ([Best-model checks](#best-model-checks)).
+-* **Most of the index's gain is the regular academic calendar.** Against the smooth cycle the index lowers error by 7.9% for the Bluebikes targets and 9.6% for the MBTA total, mostly from the calendar's sharp edges, which repeat every year. Against a baseline that already knows the typical week of the year, what remains is the year-to-year shifts: 0.7% and 1.8% for Bluebikes, 4.5% for the MBTA total (1.9% without closures, which hid part of it).
++* **For three of the four targets, the best model includes the index.** Without it, the best family's held-out error is 5.1% higher for the Bluebikes campus ratio, 1.9% for the Bluebikes total and 5.7% for the MBTA total. For the MBTA campus ratio the week-of-year family does as well without it (0.2% lower error). In the stack of the [model search](#model-search), the calendars clearly help the Bluebikes campus ratio and the MBTA total ([Best-model checks](#best-model-checks)).
++* **Most of the index's gain is the regular academic calendar.** Against the smooth cycle the index lowers error by 8.0% and 7.8% for the Bluebikes targets and 9.1% for the MBTA total, mostly from the calendar's sharp edges, which repeat every year. Against a baseline that already knows the typical week of the year, what remains is the year-to-year shifts: 0.7% and 1.8% for Bluebikes, 5.4% for the MBTA total.
+ * **The effect sizes hold, except for the MBTA campus ratio.** For Bluebikes and the MBTA total, the two linear families agree on the effect (Bluebikes campus ratio +18% and +15%); the week-of-year intervals are wider because fewer weeks inform them. With closures, the week-of-year model puts the MBTA total's effect higher than the smooth one (+24% against +17%; +17% and +16% without closures), since closures had taken travel away from weeks with more students than usual ([Station closures](#station-closures)). The MBTA campus ratio's +5% does not survive the week-of-year baseline (+0%, interval −2% to +3%; −3% without closures). With closures the families explain much more of it (held-out R² 0.62–0.72, against 0.26–0.32 without), but what they explain is closures, not students: campus-zone gated stations also serve commuters and events, and the street-level Green Line stops at Boston University and Northeastern have no gates.
+-* **Trees fit the Bluebikes campus ratio best and the totals worst.** Gradient boosting has the lowest error for the Bluebikes campus ratio (0.061, against 0.089 for the best linear model), finding interactions such as weather by season. It is the worst family for the totals, probably because trees cannot carry the growth of the networks into a held-out month the way a linear term in network size can. For the MBTA campus ratio, it was best without closures (0.062) and is worst with them (0.046, against 0.039 for the week-of-year model).
+-* **The trees lean on the index once they have it.** Shuffling the index across weeks raises their held-out error by 66% for the Bluebikes campus ratio, 18% and 40% for the totals, and 10% for the MBTA campus ratio. That is far more than the index adds (at most 5.4%), because with the index the trees stop learning the calendar from the date: the comparison with and without the index is the measure of what it adds.
++* **Trees fit the Bluebikes campus ratio best and the totals worst.** Gradient boosting has the lowest error for the Bluebikes campus ratio (typical error 6.3%, against 9.3% for the best linear model). Given a trend within the year, the linear models come as close as 6.1–6.5% ([The remaining misses](#the-remaining-misses)), so much of the trees' lead is that they follow the ratio's drift within a year, splitting on the year and the day of the year. It is the worst family for the totals, probably because trees cannot carry the growth of the networks into a held-out month the way a linear term in network size can. For the MBTA campus ratio, it was best without closures (0.062) and is worst with them (0.046, against 0.039 for the week-of-year model).
++* **The trees lean on the index once they have it.** Shuffling the index across weeks raises their held-out error by 66% for the Bluebikes campus ratio, 16% and 42% for the totals, and 9% for the MBTA campus ratio. That is far more than the index adds (at most 6.2%), because with the index the trees stop learning the calendar from the date: the comparison with and without the index is the measure of what it adds.
+ * **The summer-break share adds nothing** once the index is in (smooth-season family: held-out error changes by less than 1%).
+ * **Reading the effects.** The effect is the change from every university out of session to every one in session, with standard errors that allow for neighbouring weeks being alike (Newey-West, 4 weeks). It covers everything that comes with term time: students, but also staff and campus events, and in summer partly school children, whose vacation overlaps. For the totals it is therefore an upper bound for students alone. The campus ratio is the cleaner measure, because it compares campus areas with the rest of the study area in the same week.
+ 
+@@ -200,50 +200,50 @@ Effect of the index (from no university in session to all in session), with a 95
+ 
+ * **Campuses compared within the same week.** In the study-area models, students leave at the same time of year every year, so the index cannot be fully told apart from everything else that happens then. Universities do not break at the same time, though: spring breaks fall in different weeks, terms start before or after Labor Day, and some have a February break or a January term. `campus_panel.csv` pools the campuses and compares them week by week: the logarithm of activity at each campus is fitted with a level for every week, shared by all campuses (which removes weather, season, holidays, visitors and school vacations), a level for each campus in each year (size and new stations), and the share of the week its own university is in session.
+   * *Units.* Bluebikes trips at the stations of each campus, and entries at each gated station in a campus zone, linked to the nearest campus's university.
+-  * *All universities, assumed calendars.* Every campus with travel data (19 Bluebikes campuses, 8,988 campus-weeks; 15 subway stations near 9 universities, 7,047 station-weeks), each with the calendar the Student Presence Index assumes for its university: its own collected calendar, in verified years and in years estimated from its other years (keeping their offset from Labor Day or Martin Luther King Jr. Day), or, without a collected calendar, the typical calendar, the enrollment-weighted average of the collected ones. Tufts' Bluebikes stations and the Tufts Medical Center station are at its health-sciences campus, whose medical and dental schools follow other calendars than the main-campus calendar collected, so they are given the typical calendar and reported apart from Medford/Tufts.
+-  * *Verified calendars only.* Universities with their own calendar, in academic years without estimated term or break dates, with at least a year of such weeks; Bluebikes campuses with a median of at least 100 trips a week; without Tufts' health-sciences campus (8 Bluebikes campuses, 2,480 campus-weeks; 9 subway stations of 5 universities, 2,107 station-weeks).
++  * *All universities, assumed calendars.* Every campus with travel data (19 Bluebikes campuses, 8,972 campus-weeks; 15 subway stations near 9 universities, 7,033 station-weeks), each with the calendar the Student Presence Index assumes for its university: its own collected calendar, in verified years and in years estimated from its other years (keeping their offset from Labor Day or Martin Luther King Jr. Day), or, without a collected calendar, the typical calendar, the enrollment-weighted average of the collected ones. Tufts' Bluebikes stations and the Tufts Medical Center station are at its health-sciences campus, whose medical and dental schools follow other calendars than the main-campus calendar collected, so they are given the typical calendar and reported apart from Medford/Tufts.
++  * *Verified calendars only.* Universities with their own calendar, in academic years without estimated term or break dates, with at least a year of such weeks; Bluebikes campuses with a median of at least 100 trips a week; without Tufts' health-sciences campus (8 Bluebikes campuses, 2,476 campus-weeks; 9 subway stations of 5 universities, 2,105 station-weeks).
+   * *Closures.* MBTA station-weeks with a closed day ([MBTA entries](#mbta-street-counts-and-campus-zones)) are left out, since the fall in entries is the closure, not students: 8% of the station-weeks in the all-universities version. This also drops Longwood, gated in 2026, whose few recorded entries (about one a day) are not real traffic, and Hynes Convention Center (Berklee) from the verified version, which no longer has a year of verified weeks.
+   * *Uncertainty.* Standard errors are clustered by calendar month, so neighbouring weeks and nearby campuses count as alike.
+   * *Placebo.* Each campus is also given another calendar, for every rotation of the list of calendars (the typical calendar counts as one). If activity follows each university's own students, the wrong calendars should give smaller effects.
+ 
+ | Source | Version | Effect of the own calendar (0 → 1), 95% interval | With a seasonal cycle for each campus | Other calendars (placebo) |
+ |---|---|---|---|---|
+-| Bluebikes | all universities, assumed calendars | +14% (+10% to +18%) | +16% (+13% to +20%) | median 0%, at most +2% (14 rotations) |
+-| Bluebikes | verified calendars only | +21% (+14% to +28%) | +26% (+21% to +33%) | median −4%, at most +6% (7 rotations) |
+-| MBTA | all universities, assumed calendars | +7% (+5% to +10%) | +6% (+4% to +8%) | median 0%, at most +1% (7 rotations) |
+-| MBTA | verified calendars only | +11% (+3% to +19%) | +9% (+2% to +15%) | median +1%, at most +6% (4 rotations) |
++| Bluebikes | all universities, assumed calendars | +14% (+11% to +18%) | +17% (+13% to +21%) | median 0%, at most +2% (14 rotations) |
++| Bluebikes | verified calendars only | +21% (+15% to +28%) | +27% (+21% to +33%) | median −4%, at most +7% (7 rotations) |
++| MBTA | all universities, assumed calendars | +7% (+5% to +10%) | +6% (+4% to +9%) | median 0%, at most +1% (7 rotations) |
++| MBTA | verified calendars only | +11% (+3% to +19%) | +8% (+2% to +15%) | median +1%, at most +6% (4 rotations) |
+ 
+ By university, all universities with assumed calendars (95% intervals; "verified" is the share of the university's weeks with verified dates):
+ 
+ | University | Calendar | Bluebikes | Bluebikes, own seasonal cycle | MBTA |
+ |---|---|---|---|---|
+-| Northeastern University | own, 100% verified | +46% (+37% to +55%) | +56% (+39% to +75%) |  |
++| Northeastern University | own, 100% verified | +46% (+38% to +55%) | +57% (+40% to +76%) |  |
+ | Lesley University | own, 1% verified | +42% (+34% to +50%) | +27% (+19% to +35%) |  |
+-| Massachusetts Institute of Technology | own, 85% verified | +34% (+25% to +43%) | +23% (+17% to +30%) |  |
+-| Wentworth Institute of Technology | own, 62% verified | +23% (+14% to +32%) | +47% (+34% to +62%) |  |
++| Massachusetts Institute of Technology | own, 85% verified | +34% (+25% to +44%) | +23% (+17% to +30%) |  |
++| Wentworth Institute of Technology | own, 62% verified | +23% (+15% to +32%) | +49% (+35% to +64%) |  |
+ | Massachusetts College of Art and Design | own, 1% verified | +21% (+14% to +27%) | +24% (+15% to +35%) |  |
+ | Boston University | own, 100% verified | +19% (+15% to +24%) | +26% (+20% to +32%) | −4% (−9% to +1%) |
+ | Roxbury Community College | typical (assumed) | +16% (+9% to +23%) | +19% (+6% to +35%) | +18% (+13% to +22%) |
+-| Harvard University | own, 39% verified | +13% (+8% to +18%) | +13% (+8% to +18%) | +5% (+2% to +9%) |
++| Harvard University | own, 39% verified | +13% (+9% to +18%) | +13% (+8% to +18%) | +5% (+2% to +9%) |
+ | University of Massachusetts-Boston | own, 44% verified | +11% (−1% to +25%) | +37% (+16% to +62%) |  |
+ | Emmanuel College | own, 1% verified | +4% (−2% to +10%) | +10% (+1% to +20%) |  |
+-| Berklee College of Music | own, 13% verified | 0% (−5% to +6%) | −3% (−10% to +5%) | +15% (+12% to +18%) |
+-| Bunker Hill Community College | own, 62% verified | −1% (−6% to +4%) | −6% (−11% to −1%) | +47% (+42% to +52%) |
+-| Simmons University | own, 1% verified | −3% (−7% to +2%) | −6% (−11% to +1%) |  |
++| Berklee College of Music | own, 13% verified | 0% (−4% to +6%) | −3% (−10% to +5%) | +15% (+12% to +18%) |
++| Bunker Hill Community College | own, 62% verified | −1% (−5% to +4%) | −6% (−11% to −1%) | +47% (+42% to +52%) |
++| Simmons University | own, 1% verified | −3% (−7% to +2%) | −5% (−11% to +1%) |  |
+ | Tufts University, health-sciences campus | typical (assumed) | −5% (−10% to 0%) | −16% (−21% to −10%) | +7% (+4% to +11%) |
+ | Hult International Business School | typical (assumed) | −6% (−11% to −1%) | 0% (−7% to +7%) |  |
+ | Suffolk University | own, 42% verified | −8% (−12% to −5%) | −10% (−15% to −6%) | −1% (−3% to +2%) |
+-| Emerson College | own, 1% verified | −11% (−15% to −7%) | −7% (−13% to −1%) | +11% (+8% to +15%) |
++| Emerson College | own, 1% verified | −11% (−15% to −7%) | −7% (−14% to −1%) | +11% (+8% to +15%) |
+ | Cambridge College | typical (assumed) | −13% (−18% to −7%) | −14% (−23% to −5%) |  |
+-| MGH Institute of Health Professions | typical (assumed) | −14% (−20% to −7%) | −16% (−27% to −5%) |  |
++| MGH Institute of Health Professions | typical (assumed) | −13% (−20% to −7%) | −16% (−27% to −4%) |  |
+ | Quincy College | typical (assumed) |  |  | +2% (−2% to +6%) |
+ | Tufts University | own, 100% verified |  |  | −11% (−28% to +10%) |
+ 
+ * **Activity follows each university's own calendar.** Every campus gets the same weather, season and holidays in a given week, yet trips at a campus are higher when its own university is in session, and no other calendar gives a comparable effect. With every campus and assumed calendars the effect is smaller (+14% for Bluebikes, +7% for the subway) than with verified calendars only (+21%, +11%): assumed dates blur the timing, and the added campuses include several where few riders are students. The placebo is clearer with more campuses: no other calendar reaches +2%.
+ * **Where it is strong.** At residential campuses whose students ride near their stations: Northeastern, MIT, Wentworth, Boston University and Harvard for Bluebikes, and the Community College station for the subway. Some colleges known only from estimated calendars show it too (Lesley +42%, MassArt +21%), so their estimated calendars fit; Roxbury Community College shows it on the typical calendar (+16%, and +18% at Roxbury Crossing), although its stations may also serve Northeastern and Wentworth students. A campus's stations can serve neighbouring universities' students, so a university's effect is not only its own students.
+ * **Where it is absent or negative.** At downtown campuses whose stations mostly serve commuters and visitors (Suffolk, Emerson for Bluebikes, Suffolk's five subway stations, Boston University's Kenmore and Longwood) and at graduate, health-professions and adult-learning institutions on the assumed typical calendar (MGH Institute of Health Professions, Cambridge College, Hult, Tufts' health-sciences campus), whose programmes often run through the summer, so the typical calendar probably does not fit them. Summer seasonality does not explain the negative effects: with a seasonal cycle for each campus, most stay negative.
+-* **The pooled effects are steadier than the per-university ones.** With each campus's own seasonal cycle, some universities move a lot (Wentworth +23% to +47%, MIT +34% to +23%, UMass Boston +11% to +37%), while the pooled effects move by 1–6 points.
+-* **Precise, but a small part of the noise.** After the week and campus-year levels, the own calendar explains 1–7% of the remaining week-to-week variation at a Bluebikes campus and about 0.5% at a subway station: single stations vary a lot from week to week (events, partial closures, local weather). The effect is precise because there are thousands of campus-weeks, not because it explains much of that noise.
++* **The pooled effects are steadier than the per-university ones.** With each campus's own seasonal cycle, some universities move a lot (Wentworth +23% to +49%, MIT +34% to +23%, UMass Boston +11% to +37%), while the pooled effects move by 1–6 points.
++* **Precise, but a small part of the noise.** After the week and campus-year levels, the own calendar explains 1–8% of the remaining week-to-week variation at a Bluebikes campus and 0.4–0.5% at a subway station: single stations vary a lot from week to week (events, partial closures, local weather). The effect is precise because there are thousands of campus-weeks, not because it explains much of that noise.
+ 
+ #### Population model
+ 
+@@ -467,9 +467,9 @@ By university, all universities with assumed calendars (95% intervals; "verified
+ * **Student riders at MBTA stations.** Across 67 study-area gated stations, entries fell a median 5.8% from full in-session weeks to full summer weeks in 2022–2025 (station-weeks with a closed day left out), and they fell more where the passenger survey finds more student riders.
+   * The correlation with home-to-school trips is −0.50, with the station's semester-pass share −0.48 (−0.44 by rank, −0.40 without the three highest), and with riders aged 18–25 −0.42. JFK/UMass, Community College, and Ruggles lose 28–31% of entries in summer.
+   * Middle- and high-school fares correlate too (−0.35), since school children are also away in summer. Some stations gain in summer for other reasons (e.g. Kenmore with Fenway Park, Aquarium with visitors).
+-* **Breaks.** In 76% of 293 break weeks, a university's campus share of study-area Bluebikes trips fell compared with full in-session weeks around it.
++* **Breaks.** In 77% of 291 break weeks, a university's campus share of study-area Bluebikes trips fell compared with full in-session weeks around it.
+   * Only academic years with no estimated term or break date are used, since an estimated break week would test the estimate rather than the index; this leaves out the universities with only a 2026–27 calendar, whose breaks are still ahead.
+-  * Median drops: Northeastern −54% (winter) and −40% (spring); Wentworth −47% and −34%; Boston University −27% and −15%; UMass Boston −22% and −19%; Harvard −18% and −20%; MIT −12% and −21%; Berklee about −10% (few verified weeks); Thanksgiving dips are smaller.
++  * Median drops: Northeastern −54% (winter) and −40% (spring); Wentworth −47% and −39%; Boston University −27% and −15%; UMass Boston −22% and −19%; Harvard −18% and −20%; MIT −12% and −21%; Berklee about −10% (few verified weeks); Thanksgiving dips are smaller.
+   * Two colleges show no winter drop: Bunker Hill Community College (+9%), a commuter college whose nearby Charlestown stations mostly serve other riders, and Suffolk (+15%), whose campus is downtown next to Government Center and Boston Common, where stations also serve commuters and visitors.
+   * Tufts is left out of this check: its campus stations inside the study area are at its Chinatown health-sciences campus, which follows other calendars than the main-campus calendar collected (with it included, its share rose during breaks).
+ * **Street counts.** At locations counted on weekdays in both June and September of the same year, bicycle counts rose a median 17.5% at campus locations, 11% nearby and 1% elsewhere, while motor-vehicle counts barely changed (+3%, +1%, −1%).
+@@ -505,7 +505,7 @@ All models work on the logarithm of weekly activity, so effects are percentages.
+ | Predicts | One of the four targets | One of the four targets | One of the four targets | Activity at one campus (Bluebikes) or campus station (MBTA) |
+ | Named inputs | 16: 8 weather, 2 holiday, network size, 4 season terms, the index | 12: 8 weather, 2 holiday, network size, the index | 13: 7 weather, 2 holiday, network size, day of the year, year, the index | 1 (the share of the week the campus's own university is in session), plus stations in use for Bluebikes |
+ | Also estimated | A level for each of the 12 years: 28 coefficients | 12 year levels and 52 week-of-year levels: 76 columns, 75 of them independent | 300 trees of at most 15 leaves, each leaf at least 10 weeks; learning rate 0.05, L2 penalty 1.0; fixed settings, not tuned | A level for each week and each campus-year |
+-| Data | 534 weeks (Bluebikes), 538 (MBTA), outside the COVID-19 period | Same | Same | 8,988 campus-weeks (Bluebikes), 7,047 station-weeks (MBTA); 2,480 and 2,107 with verified calendars only |
++| Data | 533 weeks (Bluebikes), 537 (MBTA), outside the COVID-19 period | Same | Same | 8,972 campus-weeks (Bluebikes), 7,033 station-weeks (MBTA); 2,476 and 2,105 with verified calendars only |
+ | Tested | Each month held out in turn, with the week on either side | Same | Same | Standard errors clustered by month; other universities' calendars as a placebo |
+ 
+ A third smooth-season model also adds the summer-break share (17 named inputs); it does not improve on the model with the index. The subway models also take the closure shares (2 more named inputs for the campus ratio, 1 for the total).
+@@ -523,63 +523,63 @@ A third smooth-season model also adds the summer-break share (17 named inputs);
+ 
+ | Target | Linear, smooth season | Linear, week of year | Gradient boosting |
+ |---|---|---|---|
+-| Bluebikes campus ratio | 0.80, 9.3% | 0.79, 9.6% | 0.91, 6.3% |
+-| MBTA campus ratio | 0.70, 4.2% | 0.72, 4.0% | 0.61, 4.7% |
+-| Bluebikes total | 0.98, 13.6% | 0.98, 13.1% | 0.97, 18.3% |
+-| MBTA total | 0.96, 7.1% | 0.96, 6.5% | 0.96, 7.0% |
++| Bluebikes campus ratio | 0.80, 9.3% | 0.79, 9.6% | 0.90, 6.3% |
++| MBTA campus ratio | 0.70, 4.1% | 0.73, 3.9% | 0.63, 4.6% |
++| Bluebikes total | 0.98, 13.7% | 0.98, 13.1% | 0.97, 18.5% |
++| MBTA total | 0.96, 6.9% | 0.97, 6.2% | 0.96, 6.7% |
+ 
+ The subway rows are with closures; without them they were 0.27, 6.6%; 0.26, 6.6%; 0.32, 6.3% (campus ratio) and 0.94, 8.2%; 0.95, 7.6%; 0.94, 8.4% (total).
+ 
+-By kind of week (typical error; 231 fully in-session weeks, 164 summer weeks and 139 break weeks for Bluebikes):
++By kind of week (typical error; 231 fully in-session weeks, 164 summer weeks and 138 break weeks for Bluebikes):
+ 
+ | Target | Model | Fully in session | Summer | Breaks |
+ |---|---|---|---|---|
+ | Bluebikes campus ratio | linear, smooth season | 9.2% | 8.4% | 10.4% |
+ | Bluebikes campus ratio | linear, week of year | 9.5% | 8.6% | 10.7% |
+-| Bluebikes campus ratio | gradient boosting | 5.7% | 4.3% | 8.7% |
+-| MBTA campus ratio | linear, smooth season | 3.9% | 4.1% | 4.6% |
+-| MBTA campus ratio | linear, week of year | 3.8% | 4.0% | 4.3% |
+-| MBTA campus ratio | gradient boosting | 4.4% | 5.6% | 4.1% |
+-| Bluebikes total | linear, smooth season | 13.2% | 11.6% | 16.4% |
+-| Bluebikes total | linear, week of year | 13.3% | 11.4% | 14.5% |
+-| Bluebikes total | gradient boosting | 21.3% | 8.5% | 21.9% |
+-| MBTA total | linear, smooth season | 6.1% | 5.4% | 9.9% |
+-| MBTA total | linear, week of year | 6.0% | 5.0% | 8.7% |
+-| MBTA total | gradient boosting | 6.7% | 5.1% | 9.1% |
++| Bluebikes campus ratio | gradient boosting | 5.7% | 4.2% | 9.0% |
++| MBTA campus ratio | linear, smooth season | 3.9% | 4.2% | 4.5% |
++| MBTA campus ratio | linear, week of year | 3.8% | 4.0% | 4.2% |
++| MBTA campus ratio | gradient boosting | 4.4% | 5.4% | 3.8% |
++| Bluebikes total | linear, smooth season | 13.2% | 11.6% | 16.5% |
++| Bluebikes total | linear, week of year | 13.3% | 11.4% | 14.6% |
++| Bluebikes total | gradient boosting | 21.5% | 8.5% | 22.0% |
++| MBTA total | linear, smooth season | 6.1% | 5.4% | 9.3% |
++| MBTA total | linear, week of year | 5.9% | 5.0% | 7.9% |
++| MBTA total | gradient boosting | 6.6% | 5.1% | 8.6% |
+ 
+ **What the inputs do** (linear, smooth season, with the index; the change in the target for each input, in bold where the 95% interval excludes zero; the temperature row combines temperature and its square, and its interval allows for the two being estimated together; network size as an elasticity, the percentage change in activity for a 1% change in stations):
+ 
+ | Input | Bluebikes campus ratio | MBTA campus ratio | Bluebikes total | MBTA total |
+ |---|---|---|---|---|
+-| Mean temperature 0 → 20 °C | **+11.5%** | −2.2% | **+88.6%** | +3.9% |
++| Mean temperature 0 → 20 °C | **+11.5%** | −2.0% | **+88.8%** | +4.5% |
+ | Each rain day | −0.3% | −0.2% | **−3.5%** | −0.2% |
+ | Each heavy-rain day (on top) | +0.2% | +0.1% | **−2.2%** | −0.4% |
+-| Each snow day | −1.3% | +0.0% | −4.0% | −0.9% |
++| Each snow day | −1.3% | +0.1% | −4.0% | −0.9% |
+ | Each holiday | +0.2% | **+1.3%** | **−5.4%** | **−8.1%** |
+-| Christmas–New Year week | **−10.1%** | +0.0% | **−34.3%** | **−18.5%** |
+-| Student Presence Index 0 → 1 | **+18.1%** | **+4.7%** | **+28.7%** | **+16.7%** |
+-| Network size (elasticity) | **0.61** | **−0.56** | **1.08** | **0.86** |
+-| 10 points more of the station-days closed: at campus stations, or at all study-area stations | | **−6.9%** | | **−8.9%** |
++| Christmas–New Year week | **−10.1%** | 0.0% | **−34.3%** | **−18.6%** |
++| Student Presence Index 0 → 1 | **+18.2%** | **+4.5%** | **+28.5%** | **+16.2%** |
++| Network size (elasticity) | **0.62** | **−0.56** | **1.08** | **0.84** |
++| 10 points more of the station-days closed: at campus stations, or at all study-area stations | | **−6.9%** | | **−9.0%** |
+ | 10 points more of the station-days closed at away stations | | **+9.6%** | | |
+ 
+ * *Bluebikes total* behaves as a bike-share system should: going from 0 °C to 20 °C almost doubles trips (+89%), with no further gain above about 24 °C; each rain day costs 3.5%, each holiday 5%, and the Christmas–New Year weeks 34%. Trips grow slightly faster than the network (elasticity 1.08).
+-* *MBTA total* barely reacts to weather (0 °C to 20 °C: +4%, interval −2% to +10%): holidays (−8% each), the Christmas–New Year weeks (−18.5%) and closures matter most; each 10 points more of the station-days closed (weighted by the stations' usual entries) lower entries by 8.9%, about in proportion. With closures in, entries grow more slowly than the network (elasticity 0.86); without them it was 1.6, the network term standing in for closures.
+-* *The campus ratios* cancel most of the weather, as intended. The Bluebikes campus share rises a little in warm weather (+12% from 0 °C to 20 °C) and falls in the Christmas–New Year weeks (−10%); after the year levels, the index is its strongest input. The MBTA campus share follows closures most: 10 points more of the campus station-days closed lower it by 6.9%, of the away station-days raise it by 9.6%; apart from them, the index (+4.7%) and holidays.
++* *MBTA total* barely reacts to weather (0 °C to 20 °C: +4.5%, interval −1% to +11%): holidays (−8% each), the Christmas–New Year weeks (−18.6%) and closures matter most; each 10 points more of the station-days closed (weighted by the stations' usual entries) lower entries by 9.0%, about in proportion. With closures in, entries grow more slowly than the network (elasticity 0.84).
++* *The campus ratios* cancel most of the weather, as intended. The Bluebikes campus share rises a little in warm weather (+12% from 0 °C to 20 °C) and falls in the Christmas–New Year weeks (−10%); after the year levels, the index is its strongest input. The MBTA campus share follows closures most: 10 points more of the campus station-days closed lower it by 6.9%, of the away station-days raise it by 9.6%; apart from them, the index (+4.5%) and holidays.
+ 
+ **What the trees rely on** (permutation importance on held-out months: the increase in error when one input is shuffled across weeks):
+ 
+ | Target | Inputs whose shuffling raises held-out error most |
+ |---|---|
+-| Bluebikes campus ratio | year (+262%), presence_index (+66%), tmean_c (+41%), network (+36%), day_of_year (+25%) |
+-| MBTA campus ratio | year (+68%), closed_away (+41%), closed_campus (+23%), presence_index (+10%), day_of_year (+5%) |
+-| Bluebikes total | network (+556%), tmean_c (+222%), presence_index (+18%), day_of_year (+15%), rain_days (+4%) |
+-| MBTA total | year (+532%), presence_index (+40%), n_holidays (+37%), network (+29%), closed_all (+26%) |
++| Bluebikes campus ratio | year (+258%), presence_index (+66%), tmean_c (+42%), network (+34%), day_of_year (+23%) |
++| MBTA campus ratio | year (+65%), closed_away (+43%), closed_campus (+21%), presence_index (+9%), day_of_year (+5%) |
++| Bluebikes total | network (+548%), tmean_c (+219%), presence_index (+16%), day_of_year (+14%), rain_days (+4%) |
++| MBTA total | year (+548%), presence_index (+42%), n_holidays (+41%), tmean_c (+32%), closed_all (+30%) |
+ 
+-The year and network size come first because they set the level of activity, which changes far more between years than within them. After them, temperature and the index matter most for the Bluebikes targets, the index and holidays for the MBTA total, and closures for the MBTA campus ratio. Once the trees have the index they lean on it instead of learning the calendar from the date, so shuffling it costs more than the index adds (at most 5.4% lower error than the trees without it).
++The year and network size come first because they set the level of activity, which changes far more between years than within them. After them, temperature and the index matter most for the Bluebikes targets, the index and holidays for the MBTA total, and closures for the MBTA campus ratio. Once the trees have the index they lean on it instead of learning the calendar from the date, so shuffling it costs more than the index adds (at most 6.2% lower error than the trees without it).
+ 
+ **Where they go wrong.**
+-* Breaks are the hardest weeks for every target: for the Bluebikes campus share, the typical error is 10.4% in breaks against 8.4% in summer with the smooth-season model, and 8.7% against 4.3% with the trees. Breaks are short, often start or end in the middle of a week, and differ between universities, which the study-area index averages.
+-* The trees fit the Bluebikes campus ratio best, especially in summer, but the Bluebikes total worst (21% typical error in session weeks): trees cannot carry the network's growth into a held-out month the way a linear term in network size can.
++* Breaks are the hardest weeks for every target: for the Bluebikes campus share, the typical error is 10.4% in breaks against 8.4% in summer with the smooth-season model, and 9.0% against 4.2% with the trees. Breaks are short, often start or end in the middle of a week, and differ between universities, which the study-area index averages.
++* The trees fit the Bluebikes campus ratio best, especially in summer, but the Bluebikes total worst (21.5% typical error in session weeks): trees cannot carry the network's growth into a held-out month the way a linear term in network size can.
+ * With closures, the models explain 61–72% of the week-to-week variance of the MBTA campus share; without them, no model explained more than about a third.
+ 
+ ### Combined models
