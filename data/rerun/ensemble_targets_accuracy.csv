@@ -1,0 +1,65 @@
+target,model,kind,subset,weeks,mae,rmse,r2,typical_error_pct,best_single,rmse_change_pct,rmse_change_pct_low,rmse_change_pct_high
+Bluebikes campus ratio,"linear, week of year",single,all weeks,533,0.07,0.0914,0.7883,9.5695,gradient boosting,48.6858,30.3736,69.3758
+Bluebikes campus ratio,"linear, week of year",single,not fully in session,302,0.0738,0.0919,0.825,9.6222,gradient boosting,,,
+Bluebikes campus ratio,gradient boosting,single,all weeks,533,0.0449,0.0615,0.9042,6.3393,gradient boosting,0.0,0.0,0.0
+Bluebikes campus ratio,gradient boosting,single,not fully in session,302,0.0474,0.0659,0.9099,6.8168,gradient boosting,,,
+Bluebikes campus ratio,random forest,single,all weeks,533,0.0519,0.0704,0.8744,7.2918,gradient boosting,14.5082,7.6503,22.3817
+Bluebikes campus ratio,random forest,single,not fully in session,302,0.0551,0.0764,0.879,7.9384,gradient boosting,,,
+Bluebikes campus ratio,average,combined,all weeks,533,0.049,0.0651,0.8925,6.7288,gradient boosting,5.9486,-2.4518,14.1971
+Bluebikes campus ratio,average,combined,not fully in session,302,0.0517,0.0677,0.905,7.0044,gradient boosting,,,
+Bluebikes campus ratio,stacked,combined,all weeks,533,0.0443,0.0598,0.9092,6.1676,gradient boosting,-2.6298,-6.7375,1.3792
+Bluebikes campus ratio,stacked,combined,not fully in session,302,0.0461,0.0636,0.9161,6.5679,gradient boosting,,,
+Bluebikes campus ratio,"stacked, with the forest",combined,all weeks,533,0.0446,0.0603,0.9078,6.2173,gradient boosting,-1.8677,-6.094,2.4922
+Bluebikes campus ratio,"stacked, with the forest",combined,not fully in session,302,0.0462,0.0638,0.9157,6.5856,gradient boosting,,,
+Bluebikes campus ratio,hybrid,combined,all weeks,533,0.0442,0.0608,0.9065,6.2634,gradient boosting,-1.1609,-11.2746,11.7343
+Bluebikes campus ratio,hybrid,combined,not fully in session,302,0.0454,0.0646,0.9134,6.6753,gradient boosting,,,
+Bluebikes campus ratio,chosen by cross-validation,combined,all weeks,533,0.0449,0.0615,0.9042,6.3393,gradient boosting,0.0,0.0,0.0
+Bluebikes campus ratio,chosen by cross-validation,combined,not fully in session,302,0.0474,0.0659,0.9099,6.8168,gradient boosting,,,
+MBTA campus ratio,"linear, week of year",single,all weeks,537,0.0291,0.0387,0.7284,3.9448,"linear, week of year",0.0,0.0,0.0
+MBTA campus ratio,"linear, week of year",single,not fully in session,304,0.0307,0.0397,0.6824,4.0543,"linear, week of year",,,
+MBTA campus ratio,gradient boosting,single,all weeks,537,0.0291,0.045,0.6323,4.6044,"linear, week of year",16.3493,-11.1193,47.8768
+MBTA campus ratio,gradient boosting,single,not fully in session,304,0.0303,0.0463,0.5683,4.7423,"linear, week of year",,,
+MBTA campus ratio,random forest,single,all weeks,537,0.0307,0.046,0.6163,4.7059,"linear, week of year",18.8548,-5.0757,46.6732
+MBTA campus ratio,random forest,single,not fully in session,304,0.0308,0.0474,0.5482,4.8539,"linear, week of year",,,
+MBTA campus ratio,average,combined,all weeks,537,0.0273,0.0382,0.7354,3.8923,"linear, week of year",-1.3068,-12.6143,12.1978
+MBTA campus ratio,average,combined,not fully in session,304,0.0284,0.0387,0.6985,3.9478,"linear, week of year",,,
+MBTA campus ratio,stacked,combined,all weeks,537,0.028,0.0389,0.7249,3.9704,"linear, week of year",0.6371,-8.1338,11.4935
+MBTA campus ratio,stacked,combined,not fully in session,304,0.0293,0.039,0.6946,3.9737,"linear, week of year",,,
+MBTA campus ratio,"stacked, with the forest",combined,all weeks,537,0.0281,0.039,0.7238,3.9781,"linear, week of year",0.8264,-8.1156,11.8283
+MBTA campus ratio,"stacked, with the forest",combined,not fully in session,304,0.0292,0.039,0.6938,3.9792,"linear, week of year",,,
+MBTA campus ratio,hybrid,combined,all weeks,537,0.0289,0.0385,0.7306,3.9285,"linear, week of year",-0.406,-5.3343,5.2648
+MBTA campus ratio,hybrid,combined,not fully in session,304,0.0298,0.0392,0.6915,3.9946,"linear, week of year",,,
+MBTA campus ratio,chosen by cross-validation,combined,all weeks,537,0.0294,0.0415,0.6878,4.2353,"linear, week of year",7.2134,-0.1524,22.1581
+MBTA campus ratio,chosen by cross-validation,combined,not fully in session,304,0.0308,0.0398,0.6821,4.056,"linear, week of year",,,
+Bluebikes total,"linear, week of year",single,all weeks,533,0.0923,0.1233,0.9846,13.1195,"linear, week of year",0.0,0.0,0.0
+Bluebikes total,"linear, week of year",single,not fully in session,302,0.0958,0.1217,0.9843,12.9461,"linear, week of year",,,
+Bluebikes total,gradient boosting,single,all weeks,533,0.114,0.1695,0.9709,18.4687,"linear, week of year",37.4812,18.2425,53.7805
+Bluebikes total,gradient boosting,single,not fully in session,302,0.1036,0.147,0.9771,15.8298,"linear, week of year",,,
+Bluebikes total,random forest,single,all weeks,533,0.1367,0.2147,0.9533,23.9435,"linear, week of year",74.1285,51.3731,95.9564
+Bluebikes total,random forest,single,not fully in session,302,0.1272,0.2034,0.9562,22.5619,"linear, week of year",,,
+Bluebikes total,average,combined,all weeks,533,0.0885,0.1284,0.9833,13.6968,"linear, week of year",4.1297,-8.3362,16.0623
+Bluebikes total,average,combined,not fully in session,302,0.0851,0.1133,0.9864,12.0002,"linear, week of year",,,
+Bluebikes total,stacked,combined,all weeks,533,0.0864,0.1204,0.9853,12.7937,"linear, week of year",-2.3393,-8.2916,3.5318
+Bluebikes total,stacked,combined,not fully in session,302,0.0869,0.1127,0.9866,11.9256,"linear, week of year",,,
+Bluebikes total,"stacked, with the forest",combined,all weeks,533,0.0864,0.1204,0.9853,12.796,"linear, week of year",-2.3229,-8.2688,3.5597
+Bluebikes total,"stacked, with the forest",combined,not fully in session,302,0.0869,0.1127,0.9866,11.9268,"linear, week of year",,,
+Bluebikes total,hybrid,combined,all weeks,533,0.0804,0.1145,0.9867,12.127,"linear, week of year",-7.1488,-13.6967,-1.6702
+Bluebikes total,hybrid,combined,not fully in session,302,0.0791,0.1054,0.9882,11.1139,"linear, week of year",,,
+Bluebikes total,chosen by cross-validation,combined,all weeks,533,0.0926,0.1235,0.9845,13.1504,"linear, week of year",0.2218,0.0,0.7675
+Bluebikes total,chosen by cross-validation,combined,not fully in session,302,0.0958,0.1217,0.9843,12.9461,"linear, week of year",,,
+MBTA total,"linear, week of year",single,all weeks,537,0.0434,0.0604,0.9655,6.2306,"linear, week of year",0.0,0.0,0.0
+MBTA total,"linear, week of year",single,not fully in session,304,0.0448,0.0626,0.9653,6.4601,"linear, week of year",,,
+MBTA total,gradient boosting,single,all weeks,537,0.0424,0.0653,0.9597,6.7523,"linear, week of year",8.105,-2.8592,21.4865
+MBTA total,gradient boosting,single,not fully in session,304,0.0428,0.0665,0.9608,6.8723,"linear, week of year",,,
+MBTA total,random forest,single,all weeks,537,0.0527,0.0821,0.9365,8.5517,"linear, week of year",35.761,20.2094,55.5995
+MBTA total,random forest,single,not fully in session,304,0.0579,0.092,0.9249,9.6378,"linear, week of year",,,
+MBTA total,average,combined,all weeks,537,0.0381,0.0566,0.9698,5.8198,"linear, week of year",-6.4104,-12.5127,-0.7023
+MBTA total,average,combined,not fully in session,304,0.0377,0.0563,0.9719,5.7921,"linear, week of year",,,
+MBTA total,stacked,combined,all weeks,537,0.0386,0.0568,0.9696,5.8445,"linear, week of year",-6.0241,-11.1654,-1.23
+MBTA total,stacked,combined,not fully in session,304,0.0383,0.0568,0.9714,5.8415,"linear, week of year",,,
+MBTA total,"stacked, with the forest",combined,all weeks,537,0.0387,0.0569,0.9695,5.8511,"linear, week of year",-5.9213,-11.0581,-1.113
+MBTA total,"stacked, with the forest",combined,not fully in session,304,0.0384,0.0569,0.9713,5.8549,"linear, week of year",,,
+MBTA total,hybrid,combined,all weeks,537,0.0421,0.0607,0.9652,6.2632,"linear, week of year",0.5072,-5.4652,5.0137
+MBTA total,hybrid,combined,not fully in session,304,0.0434,0.0624,0.9655,6.4382,"linear, week of year",,,
+MBTA total,chosen by cross-validation,combined,all weeks,537,0.0433,0.0603,0.9656,6.2202,"linear, week of year",-0.1618,-0.4662,0.0
+MBTA total,chosen by cross-validation,combined,not fully in session,304,0.0446,0.0625,0.9653,6.4535,"linear, week of year",,,
