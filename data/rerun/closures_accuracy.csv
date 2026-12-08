@@ -1,0 +1,49 @@
+target,model,kind_of_week,weeks,typical_error_without_pct,typical_error_with_pct,change_pct,change_pct_low,change_pct_high
+MBTA campus ratio,"linear, smooth season",all weeks,537,6.5378,4.126,-36.1576,-45.4709,-22.3611
+MBTA campus ratio,"linear, smooth season",fully in session,233,6.4651,3.8753,-39.3096,-48.14,-24.9747
+MBTA campus ratio,"linear, smooth season",partly in session,143,6.7233,4.4948,-32.4299,-45.0973,-10.467
+MBTA campus ratio,"linear, smooth season",out of session,161,6.4754,4.1371,-35.3917,-51.2082,-12.8869
+MBTA campus ratio,"linear, smooth season",before the pandemic,269,3.7447,2.9106,-21.9568,-30.0325,-13.4064
+MBTA campus ratio,"linear, smooth season",after the pandemic,268,8.5162,5.0735,-39.447,-49.9768,-23.2728
+MBTA campus ratio,"linear, week of year",all weeks,537,6.541,3.9448,-38.9363,-47.8011,-27.2251
+MBTA campus ratio,"linear, week of year",fully in session,233,6.4734,3.7975,-40.5784,-49.3027,-27.2095
+MBTA campus ratio,"linear, week of year",partly in session,143,6.8254,4.1762,-38.0339,-48.7106,-20.7257
+MBTA campus ratio,"linear, week of year",out of session,161,6.3792,3.943,-37.4625,-52.5232,-17.5382
+MBTA campus ratio,"linear, week of year",before the pandemic,269,3.9831,2.9589,-25.3441,-33.4956,-17.2246
+MBTA campus ratio,"linear, week of year",after the pandemic,268,8.4047,4.7414,-42.5976,-52.7721,-27.9109
+MBTA campus ratio,gradient boosting,all weeks,537,6.2987,4.6044,-26.3046,-40.7069,-11.1836
+MBTA campus ratio,gradient boosting,fully in session,233,6.4901,4.4184,-31.242,-44.2094,-21.4543
+MBTA campus ratio,gradient boosting,partly in session,143,6.1941,3.7531,-38.6935,-50.0771,-22.0808
+MBTA campus ratio,gradient boosting,out of session,161,6.1076,5.4814,-9.9839,-39.2353,17.183
+MBTA campus ratio,gradient boosting,before the pandemic,269,3.0427,2.5709,-15.3092,-20.5118,-9.6016
+MBTA campus ratio,gradient boosting,after the pandemic,268,8.4461,6.0166,-27.9434,-45.2785,-10.1704
+MBTA campus ratio,"stacked, all",all weeks,537,6.0021,3.7974,-36.0589,-44.0822,-25.3748
+MBTA campus ratio,"stacked, all",fully in session,233,5.9695,3.8066,-35.5665,-43.685,-23.1978
+MBTA campus ratio,"stacked, all",partly in session,143,6.2862,3.8585,-37.9007,-48.0397,-18.0451
+MBTA campus ratio,"stacked, all",out of session,161,5.788,3.7288,-34.9356,-48.3578,-16.9582
+MBTA campus ratio,"stacked, all",before the pandemic,269,2.8046,2.5544,-8.8114,-21.1122,5.6527
+MBTA campus ratio,"stacked, all",after the pandemic,268,8.0817,4.7401,-40.4095,-48.8545,-28.9925
+MBTA total,"linear, smooth season",all weeks,537,8.0365,6.8966,-13.7214,-21.3447,-4.5316
+MBTA total,"linear, smooth season",fully in session,233,7.5589,6.1191,-18.4945,-27.8111,-7.8164
+MBTA total,"linear, smooth season",partly in session,143,7.7429,7.76,0.2137,-9.8995,11.5048
+MBTA total,"linear, smooth season",out of session,161,8.9228,7.1502,-19.1975,-31.0448,-6.4116
+MBTA total,"linear, smooth season",before the pandemic,269,6.4631,5.9735,-7.36,-14.3709,0.8443
+MBTA total,"linear, smooth season",after the pandemic,268,9.3782,7.7225,-17.0159,-28.7155,-3.5465
+MBTA total,"linear, week of year",all weeks,537,7.461,6.2306,-16.004,-25.0363,-5.616
+MBTA total,"linear, week of year",fully in session,233,7.3015,5.919,-18.4014,-27.1174,-8.7059
+MBTA total,"linear, week of year",partly in session,143,6.509,6.3944,-1.7083,-18.3348,11.9643
+MBTA total,"linear, week of year",out of session,161,8.4307,6.518,-21.9872,-33.4529,-9.1319
+MBTA total,"linear, week of year",before the pandemic,269,5.8228,5.2352,-9.8388,-18.1662,0.8279
+MBTA total,"linear, week of year",after the pandemic,268,8.8302,7.1013,-18.9246,-32.6743,-4.6571
+MBTA total,gradient boosting,all weeks,537,8.2401,6.7523,-17.4801,-25.2162,-10.3928
+MBTA total,gradient boosting,fully in session,233,7.7307,6.5927,-14.2614,-23.8529,-6.577
+MBTA total,gradient boosting,partly in session,143,6.7225,5.7278,-14.393,-25.1828,-4.8907
+MBTA total,gradient boosting,out of session,161,10.0252,7.7603,-21.772,-34.1929,-8.5672
+MBTA total,gradient boosting,before the pandemic,269,5.6917,5.1818,-8.7357,-14.0317,-4.1912
+MBTA total,gradient boosting,after the pandemic,268,10.2304,8.0489,-20.5213,-30.3934,-11.0445
+MBTA total,"stacked, all",all weeks,537,6.9938,5.3431,-23.0001,-33.3381,-12.1046
+MBTA total,"stacked, all",fully in session,233,6.6356,4.8597,-26.1401,-35.2379,-15.8776
+MBTA total,"stacked, all",partly in session,143,5.8163,5.1978,-10.3689,-28.6855,2.2841
+MBTA total,"stacked, all",out of session,161,8.3489,6.0925,-26.2447,-40.5961,-9.1252
+MBTA total,"stacked, all",before the pandemic,269,4.9264,3.916,-20.1211,-26.906,-11.0183
+MBTA total,"stacked, all",after the pandemic,268,8.6191,6.4849,-24.0025,-38.1487,-10.0621
