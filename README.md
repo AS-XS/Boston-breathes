@@ -15,7 +15,7 @@ where P<sub>seasonal</sub>(t) is the resident population present in week t, P<su
 ## Goals
 
 1. **Estimate the seasonal population** week by week since 2015.
-2. **Check it against travel records**, after accounting for weather, season, year, holidays and network size, separating students from other riders by campus areas, riders' ages and each university's own calendar.
+2. **Check it against travel records**, after accounting for weather, season, year, holidays, network size and subway station closures, separating students from other riders by campus areas, riders' ages and each university's own calendar.
 3. **Show it interactively**: move through any academic year and watch the population rise and fall (`figures/e_year_explorer.html`).
 
 ---
@@ -114,7 +114,7 @@ The population estimate takes the shares of students out of session who leave, f
 ### Why these features and models
 
 * **The Student Presence Index** is enrollment times the share of each week the university is in session, from the calendars of 22 universities (93% of in-person students). Universities break at different times and their dates move between years, which is what lets the index be told apart from the seasons.
-* **Controls** remove what moves travel apart from students: weather (temperature, rain, snow, heat), holidays and the Christmas–New Year week, network size, year levels and season. Without the Christmas–New Year flag the index took credit for the citywide slowdown (total Bluebikes trips +47% instead of +29%).
+* **Controls** remove what moves travel apart from students: weather (temperature, rain, snow, heat), holidays and the Christmas–New Year week, network size, subway station closures, year levels and season. Without the Christmas–New Year flag the index took credit for the citywide slowdown (total Bluebikes trips +47% instead of +29%).
 * **Comparisons within the same week** (campus areas against the rest, stations against each other) cancel the weather and citywide events that hit every station alike.
 * **Weekdays against weekends:** on weekdays every student out of session stops going to class; on weekends only those who left are missing. That difference is what identifies leaving.
 * **The Semester Pass share of riders** (sold through universities) was chosen among three survey measures of student riders on the validation years: it gave the largest gain (20% on average, against 14% and 11%).

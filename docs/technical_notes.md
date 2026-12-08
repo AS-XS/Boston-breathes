@@ -8,7 +8,7 @@ The [README](../README.md) summarizes the project, its models and results. This 
 
 The main cleaning steps (details under [Processing decisions](#processing-decisions)): standardizing university names across datasets and years; filling missing enrollment and housing years; putting every source on one Monday-to-Sunday weekly timeline; following Bluebikes stations as the network grew and assigning them to municipalities and campus zones; finding MBTA closure days; and flagging the COVID-19 period.
 
-The main derived feature is the **Student Presence Index**, from enrollment and the academic calendars. Other features: the shares of students on summer break and otherwise out of session, the range of students away (from where students live and residence hall closures), weather, holidays, network size, campus zones, the share of Bluebikes trips by riders of college age (2015 – April 2020), year and season.
+The main derived feature is the **Student Presence Index**, from enrollment and the academic calendars. Other features: the shares of students on summer break and otherwise out of session, the range of students away (from where students live and residence hall closures), weather, holidays, network size, the share of subway station-days closed, campus zones, the share of Bluebikes trips by riders of college age (2015 – April 2020), year and season.
 
 ---
 
@@ -166,8 +166,9 @@ Every source is processed onto a common **Monday-to-Sunday weekly timeline** cov
 
 #### Modeling table
 
-* **One row per week, nothing fitted.** `modeling_weekly.csv` joins the weekly tables on the week's Monday: the calendar (ISO week, month, academic year, holidays, and the weeks from December 24 to January 1), weather, Bluebikes and MBTA in total and by campus zone, the two student indices with the summer-break share, and the Census population with the range of students away. Every model reads the same 627 weeks (2014-12-29 to 2026-12-28) and 55 columns.
+* **One row per week, nothing fitted.** `modeling_weekly.csv` joins the weekly tables on the week's Monday: the calendar (ISO week, month, academic year, holidays, and the weeks from December 24 to January 1), weather, Bluebikes and MBTA in total and by campus zone, the two student indices with the summer-break share, and the Census population with the range of students away. Every model reads the same 627 weeks (2014-12-29 to 2026-12-28) and 58 columns.
   * Network size is a column for both sources: the average number of Bluebikes stations in use per day, and the number of study-area gated MBTA stations with entries that week (60–71; stations close for repairs, and the Green Line Extension opened in 2022).
+  * A station shut for part of a week still has entries, so the table also has the share of study-area station-days closed (`mbta.py`'s flag), in all and at campus and away stations, each station weighted by its median weekly entries over the year before, so that a closure counts by the entries it loses ([Station closures](#station-closures)).
   * A week without data from a source keeps nulls, and `*_complete` flags mark weeks with all seven days of that source; 608 weeks have complete weather, Bluebikes and MBTA data. The share of trips by college-age riders is null after April 2020, when birth years stop.
   * Street counts are single days rather than a weekly series, so they stay out of the table.
 
@@ -507,12 +508,13 @@ All models work on the logarithm of weekly activity, so effects are percentages.
 | Data | 534 weeks (Bluebikes), 538 (MBTA), outside the COVID-19 period | Same | Same | 8,988 campus-weeks (Bluebikes), 7,047 station-weeks (MBTA); 2,480 and 2,107 with verified calendars only |
 | Tested | Each month held out in turn, with the week on either side | Same | Same | Standard errors clustered by month; other universities' calendars as a placebo |
 
-A third smooth-season model also adds the summer-break share (17 named inputs); it does not improve on the model with the index.
+A third smooth-season model also adds the summer-break share (17 named inputs); it does not improve on the model with the index. The subway models also take the closure shares (2 more named inputs for the campus ratio, 1 for the total).
 
 **The inputs.**
 * *Weather (8)*: weekly mean temperature and its square (so the effect of warmth can level off), days with rain (1 mm or more), days with heavy rain (10 mm or more), days with snow (1 cm or more), days below freezing all day, hot days (a maximum of 30 °C or more), and mean wind speed. The trees use temperature without its square.
 * *Holidays (2)*: the number of federal and Massachusetts holidays in the week, and whether the week has a day from December 24 to January 1.
 * *Network size (1)*: the logarithm of Bluebikes stations in use per day (for the campus ratio, campus-zone over away-zone stations), or of MBTA gated stations with entries that week.
+* *Closures (subway only; 2 for the campus ratio, 1 for the total)*: the share of station-days closed at campus and at away stations, or at all study-area stations, each station weighted by its median weekly entries over the year before. `mbta.py` flags a station-day as closed when its entries are below half of its usual level for that kind of day, after the whole system's change that day, or are missing; so the input is read from the entries themselves, stands for a schedule of closures, and also covers days when the gates were left open ([Station closures](#station-closures)).
 * *Season*: two pairs of sine and cosine terms of the day of the year (a smooth annual cycle), or a level for each week of the year; the trees get the day of the year as a number.
 * *Year*: a level for each calendar year in the linear models (network growth, COVID-19 recovery); a number for the trees.
 * *Students (1)*: the Student Presence Index.
