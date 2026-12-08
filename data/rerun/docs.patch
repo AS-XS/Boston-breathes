@@ -1,8 +1,8 @@
 diff --git a/README.md b/README.md
-index ad0689b..1b0bfdd 100644
+index ad0689b..054d713 100644
 --- a/README.md
 +++ b/README.md
-@@ -33,12 +33,12 @@ This section gives the [models attempted](#models-attempted), [how their perform
+@@ -33,13 +33,13 @@ This section gives the [models attempted](#models-attempted), [how their perform
  
  | Model | Question | Method | Main result |
  |---|---|---|---|
@@ -13,11 +13,13 @@ index ad0689b..1b0bfdd 100644
  | Model families (`travel_models.py`) | Do flexible models or weather features read the signals better? | Eight families, from linear regression to a neural network; six feature sets | On these signals, linear models do as well as any |
  | Combined models (`ensembles.py`) | Do combinations of models predict travel better than the best single one? | Averages; stacking, with weights learned on the training data only; a linear model with trees fitted to what it misses; three more families | Small gains where models disagree; none for the subway signals |
 -| Model search (`model_search.py`) | How far do more inputs and more flexible models go? | 24 more inputs (calendar detail, last week's weather, the ten largest universities' calendars); tuned trees, neural networks, a Gaussian process, a support vector machine, ridge with trees or a network fitted to what it misses; stacks and means fixed in advance | A stack of eleven models with the extra inputs: 13% and 18.5% less error for the Bluebikes targets; about 5%, within chance, for the MBTA; nothing beats linear regression on the subway signals |
+-| Best-model checks (`stack_checks.py`) | Does the best model still need the student calendars, where are its errors, and how wide must honest intervals be? | The stack refitted with the index and weather only, and with weather alone (no student calendars); errors by kind of week and period; intervals from the other months' errors | Beyond the average year, the calendars clearly help only the Bluebikes campus ratio (7.7% more error without them); the subway's worst misses are weeks of station closures; 80% intervals hold in every kind of week and period only when built from errors of the same kind and period |
 +| Model search (`model_search.py`) | How far do more inputs and more flexible models go? | 24 more inputs (calendar detail, last week's weather, the ten largest universities' calendars); tuned trees, neural networks, a Gaussian process, a support vector machine, ridge with trees or a network fitted to what it misses; stacks and means fixed in advance | Combinations of eleven models with the extra inputs: 13% and 18.5% less error for the Bluebikes targets; with closures, 13% for the subway total and 6.5%, within chance, for the subway campus ratio; nothing beats linear regression on the subway signals |
- | Best-model checks (`stack_checks.py`) | Does the best model still need the student calendars, where are its errors, and how wide must honest intervals be? | The stack refitted with the index and weather only, and with weather alone (no student calendars); errors by kind of week and period; intervals from the other months' errors | Beyond the average year, the calendars clearly help only the Bluebikes campus ratio (7.7% more error without them); the subway's worst misses are weeks of station closures; 80% intervals hold in every kind of week and period only when built from errors of the same kind and period |
++| Best-model checks (`stack_checks.py`) | Does the best model still need the student calendars, where are its errors, and how wide must honest intervals be? | The stack refitted with the index and weather only, and with weather alone (no student calendars); errors by kind of week and period; intervals from the other months' errors | Beyond the average year, the calendars clearly help the Bluebikes campus ratio and the subway total (7.7% and 6.0% more error without them); told about closures, the subway models miss closure weeks far less (a third of the campus ratio's squared error, from two-thirds); 80% intervals hold in every kind of week and period only when built from errors of the same kind and period |
  | Implied student effect (`stack_effects.py`) | How large a student effect does the best model imply? | The stack's predictions with the index set from 0 to 1 (its partial dependence), refitted on drawn months | About the linear models': Bluebikes campus ratio +13% (linear +15%), totals +32% and +16% (+32%, +17%); the models disagree most on the totals |
  | Station closures (`closures_check.py`) | Do subway station closures explain the misses? | The share of station-days closed (campus and away) added to the comparison's families and the stack | About a quarter less error on the subway campus ratio for every model tested, 9–15% on the total; the week-of-year student effect on the subway total rises from +17.5% to +23.5% |
-@@ -75,15 +75,15 @@ All scores are on travel the models were not fitted on.
+ | Joint model (`joint_population.py`) | Do the subway and Bluebikes agree? | Shared shares away fitted on both signals; weather removed by each family | Summer share 0.83 (0.69–0.99), breaks 0.91 (0.52–1.28) |
+@@ -75,29 +75,29 @@ All scores are on travel the models were not fitted on.
  
  ![Travel models: accuracy of each family](figures/f18_travel_models_accuracy.png)
  
@@ -36,8 +38,25 @@ index ad0689b..1b0bfdd 100644
  * **On the population model's weekly signals, more flexible models add nothing for the subway**: plain linear regression on its own inputs stayed best on the validation years (R² 0.48 on weekdays, 0.34 on weekends), though some models with more inputs did better on the 2026 weekday test (up to 0.59 against 0.55). For Bluebikes, the inputs matter more than the model: on weekdays, 0.70 on the validation years at best and 0.69 for linear regression with the same weather and calendar inputs, against 0.62 with the population model's own. None of this changes the population estimate, which reads the shares away from straight-line slopes of these signals ([Model search](docs/technical_notes.md#model-search)).
  
  ![Travel models: what the student calendars add to the best model](figures/f23_stack_checks.png)
+ 
+-* **Beyond the average year, the student calendars clearly help the best model only for the Bluebikes campus ratio.** Refitted without any input from the calendars, keeping the season, the stack has 7.7% more error on the Bluebikes campus ratio (95% interval 2–15%), 13% more in weeks partly in session and 17% more after the pandemic; on the other three targets, 0.5–2.5% more, within chance. The academic calendar repeats every year, so the week of the year carries most of it, as in the comparison, where the index improved the week-of-year model by under 2%. That is why the population model reads students from comparisons within the same week: stations with more student riders against the rest, and weekdays against weekends. The index carries what the calendars add: the calendar detail and the ten universities' calendars add nothing beyond it.
++* **Beyond the average year, the student calendars clearly help the best model for the Bluebikes campus ratio and the subway total.** Refitted without any input from the calendars, keeping the season, the stack has 7.7% more error on the Bluebikes campus ratio (95% interval 2–15%), 13% more in weeks partly in session and 17% more after the pandemic, and 6.0% more on the subway total (1–12%), about half of its gain over the comparison's model; on the other two targets, 0.9–1.5% more, within chance. Before the subway models took closures, the subway total's was 2.5%, within chance. The academic calendar repeats every year, so the week of the year carries most of it, as in the comparison, where the index improved the week-of-year model by at most 4.5%. That is why the population model reads students from comparisons within the same week: stations with more student riders against the rest, and weekdays against weekends. The index carries what the calendars add: the calendar detail and the ten universities' calendars add nothing beyond it.
+ * **The subway's worst misses are weeks of station closures for track work**, which no travel model is told about: the tenth of weeks with the most closed station-days hold 63% of the stack's squared error on the subway campus ratio and 35% on the subway total. Given the share of station-days closed, every model's error falls by about a quarter on the subway campus ratio (the stack's from 6.0% to 4.4%) and by 9–15% on the subway total, more than all the extra inputs and models together; the week-of-year model's student effect on the subway total rises from +17.5% to +23.5%, because the Orange Line's 30-day shutdown of 2022 ran into the start of term. The population model already leaves out station-weeks with a closed day ([Station closures](docs/technical_notes.md#station-closures)).
+ 
+ ![Travel models: do the best model's intervals hold in every kind of week?](figures/f24_stack_intervals.png)
+ 
+-* **Honest intervals for weekly travel need errors from the same kind of week and period.** Intervals built from the other months' held-out errors contain 80% of all weeks, as they claim, but only 68–72% of the subway's weeks after the pandemic and about 73% of the Bluebikes weeks partly in session. Built from the errors of weeks of the same kind (in session, partly, out of session) and period (before or after the pandemic), they contain 79–83% of the weeks of every kind and period (95–96% for 95% intervals), for intervals at most a fifth wider (the prediction within about 7% for the Bluebikes campus ratio, 12% for the Bluebikes total). The grouping by period was chosen after a first run, so this is not an independent test ([Best-model checks](docs/technical_notes.md#best-model-checks)).
++* **Honest intervals for weekly travel need errors from the same kind of week and period.** Intervals built from the other months' held-out errors contain 80% of all weeks, as they claim, but only 71–75% of the subway's weeks after the pandemic (68–72% before the models took closures), 72% of the Bluebikes campus ratio's weeks before the pandemic, and 73–74% of the weeks partly in session for three of the four targets. Built from the errors of weeks of the same kind (in session, partly, out of session) and period (before or after the pandemic), they contain 80–83% of the weeks of every kind and period (95–96% for 95% intervals), for intervals at most a fifth wider (the prediction within about 4.5% for the subway campus ratio, 6% for the subway total, 7% for the Bluebikes campus ratio and 12% for the Bluebikes total). The grouping by period was chosen after a first run, so this is not an independent test ([Best-model checks](docs/technical_notes.md#best-model-checks)).
+ 
+ ![Travel models: the student effect each model implies](figures/f25_stack_effects.png)
+ 
+-* **The best model implies about the same student effect as the linear models.** With every university in session against none, the stack predicts 12.8% more Bluebikes travel at campus stations relative to the rest (refits on drawn months vary it by about ±3 points), and 31.6% more Bluebikes trips and 15.9% more subway entries in all, against 15.1%, 31.6% and 17.5% for the comparison's week-of-year model; the subway campus ratio moves little in either. The models disagree most on the totals, where the trees, which can only repeat values they have seen, imply as little as 4.5% ([The student effect the best model implies](docs/technical_notes.md#the-student-effect-the-best-model-implies)).
++* **The best model implies a student effect close to the linear models'.** With every university in session against none, the stack predicts 12.8% more Bluebikes travel at campus stations relative to the rest (refits on drawn months vary it by about ±3 points), and 31.6% more Bluebikes trips and 19.3% more subway entries in all (15.9% before the subway models took closures), against 15.1%, 31.6% and 24.2% (17.5%) for the comparison's week-of-year model; the subway campus ratio moves little in either. The models disagree most on the totals, where the trees, which can only repeat values they have seen, imply as little as 4.2% ([The student effect the best model implies](docs/technical_notes.md#the-student-effect-the-best-model-implies)).
+ 
+ ### The final model
+ 
 diff --git a/docs/technical_notes.md b/docs/technical_notes.md
-index 216e542..a6ed281 100644
+index 216e542..df50f5d 100644
 --- a/docs/technical_notes.md
 +++ b/docs/technical_notes.md
 @@ -175,24 +175,24 @@ Every source is processed onto a common **Monday-to-Sunday weekly timeline** cov
@@ -329,7 +348,7 @@ index 216e542..a6ed281 100644
  
  Kinds of week are set by the Student Presence Index: fully in session at 0.9 or more, out of session at 0.1 or less, partly in session between; the periods are before March 2020 and after the COVID-19 weeks. Intervals are from resampling months, the same draws for every comparison (`stack_checks_accuracy.csv`).
  
-@@ -721,76 +727,77 @@ Typical error of the comparison's better model with the index → the stack with
+@@ -721,96 +727,100 @@ Typical error of the comparison's better model with the index → the stack with
  
  | Weeks | Bluebikes campus ratio | MBTA campus ratio | Bluebikes total | MBTA total |
  |---|---|---|---|---|
@@ -434,12 +453,6 @@ index 216e542..a6ed281 100644
 -| Same kind of week | 95% | 93–98%; 11.6% | 90–100%; 15.8% | 95–96%; 23.1% | 91–99%; 16.0% |
 -| Same period | 95% | 93–97%; 11.5% | 94–96%; 13.4% | 94–96%; 22.3% | 93–96%; 15.0% |
 -| Same kind and period | 95% | 95–96%; 12.2% | 95–96%; 14.0% | 96–96%; 25.1% | 95–96%; 17.2% |
--
--* **Over all weeks, every interval contains about as many weeks as it claims** (80–81% and 95%), since each is built from the other months' errors.
--* **Within kinds of week and periods, only errors of the same kind and period hold**: from all months, the subway's 80% intervals contain 68–72% of the weeks after the pandemic and 88–92% before it, and the Bluebikes intervals about 73% of the weeks partly in session. Grouped by both, every kind of week and period is within 79–83% at 80% and 95–96% at 95%, for intervals at most a fifth wider.
--* **The errors have long tails, the subway campus ratio's most**: its 95% intervals are 2.6 times as wide as its 80% intervals (14.0% against 5.4%), the other targets' about twice, against 1.5 times for normally distributed errors. The weeks of station closures are those missed by far more than the rest.
--
--**What it changes.** The stack's gain over the comparison's models comes mostly from weather and from combining flexible models, not from the student calendars, which beyond the average year clearly help only the Bluebikes campus ratio. That is no evidence against the students: the academic calendar repeats every year, so a level for each week of the year carries most of it, and in a single series of travel only its shifts from year to year are left to tell students from the season. The population model leans instead on comparisons within the same week, stations with more student riders against the rest and weekdays against weekends, and it leaves out station-weeks with a closed day ([Why these features and models](../README.md#why-these-features-and-models)). Intervals for weekly travel should be built from errors of the same kind of week and period.
 +| All other months | 80% | 72–89%; 6.1% | 71–89%; 4.3% | 73–83%; 11.2% | 75–85%; 5.6% |
 +| Same kind of week | 80% | 72–88%; 6.4% | 71–89%; 4.2% | 80–82%; 11.3% | 76–84%; 5.7% |
 +| Same period | 80% | 74–84%; 6.5% | 74–82%; 4.4% | 72–84%; 11.4% | 78–81%; 5.7% |
@@ -448,17 +461,57 @@ index 216e542..a6ed281 100644
 +| Same kind of week | 95% | 93–98%; 11.6% | 91–99%; 7.9% | 95–96%; 23.1% | 93–97%; 12.4% |
 +| Same period | 95% | 93–97%; 11.5% | 92–97%; 7.3% | 94–96%; 22.3% | 94–96%; 11.9% |
 +| Same kind and period | 95% | 95–96%; 12.2% | 95–96%; 7.7% | 96–96%; 25.1% | 95–96%; 14.8% |
-+
+ 
+-* **Over all weeks, every interval contains about as many weeks as it claims** (80–81% and 95%), since each is built from the other months' errors.
+-* **Within kinds of week and periods, only errors of the same kind and period hold**: from all months, the subway's 80% intervals contain 68–72% of the weeks after the pandemic and 88–92% before it, and the Bluebikes intervals about 73% of the weeks partly in session. Grouped by both, every kind of week and period is within 79–83% at 80% and 95–96% at 95%, for intervals at most a fifth wider.
+-* **The errors have long tails, the subway campus ratio's most**: its 95% intervals are 2.6 times as wide as its 80% intervals (14.0% against 5.4%), the other targets' about twice, against 1.5 times for normally distributed errors. The weeks of station closures are those missed by far more than the rest.
 +* **Over all weeks, every interval contains about as many weeks as it claims** (80–81% and 95–96%), since each is built from the other months' errors.
 +* **Within kinds of week and periods, only errors of the same kind and period hold**: from all months, the 80% intervals contain 71% of the subway campus ratio's weeks after the pandemic and 75% of the subway total's (68–72% without the closures), 72% of the Bluebikes campus ratio's weeks before the pandemic, and 73–74% of the weeks partly in session for every target but the subway total. Grouped by both, every kind of week and period is within 80–83% at 80% and 95–96% at 95%, for intervals at most a fifth wider.
 +* **The errors have long tails**: the 95% intervals are 1.7 (the subway campus ratio) to 2.5 times (the subway total) as wide as the 80% intervals, against 1.5 times for normally distributed errors. The closures shortened the subway campus ratio's tail most: without them its 95% intervals were 2.6 times as wide as its 80% intervals (14.0% against 5.4%; now 7.7% against 4.5%), since the closure weeks were those it missed by far more than the rest.
-+
+ 
+-**What it changes.** The stack's gain over the comparison's models comes mostly from weather and from combining flexible models, not from the student calendars, which beyond the average year clearly help only the Bluebikes campus ratio. That is no evidence against the students: the academic calendar repeats every year, so a level for each week of the year carries most of it, and in a single series of travel only its shifts from year to year are left to tell students from the season. The population model leans instead on comparisons within the same week, stations with more student riders against the rest and weekdays against weekends, and it leaves out station-weeks with a closed day ([Why these features and models](../README.md#why-these-features-and-models)). Intervals for weekly travel should be built from errors of the same kind of week and period.
 +**What it changes.** The stack's gain over the comparison's models comes mostly from weather and from combining flexible models; beyond the average year, the student calendars clearly help only the Bluebikes campus ratio and, once the subway models take closures, the subway total, where they carry about half of the stack's gain. Where they do not, that is no evidence against the students: the academic calendar repeats every year, so a level for each week of the year carries most of it, and in a single series of travel only its shifts from year to year are left to tell students from the season. The population model leans instead on comparisons within the same week, stations with more student riders against the rest and weekdays against weekends, and it leaves out station-weeks with a closed day ([Why these features and models](../README.md#why-these-features-and-models)). Intervals for weekly travel should be built from errors of the same kind of week and period.
  
  ### The student effect the best model implies
  
+-`stack_effects.py` asks how large an effect of the students the best model implies, and whether it agrees with the linear models' coefficients. The stack of all eleven, with the index and the weather detail (as accurate as with all inputs in the [best-model checks](#best-model-checks), with the index as its only input from the calendars), is fitted on every week; every week is then predicted again with the index set to 0, 0.25, 0.5, 0.75 and 1, everything else as observed. The change in the mean prediction from an index of 0 is the effect the model implies (its partial dependence on the index); for a linear model it is the index's coefficient. The stack's interval is the middle 95% of 100 refits on calendar months drawn with replacement. It takes about 1 hour on 4 cores.
++`stack_effects.py` asks how large an effect of the students the best model implies, and whether it agrees with the linear models' coefficients. The stack of all eleven, with the index and the weather detail (as accurate as with all inputs in the [best-model checks](#best-model-checks), with the index as its only input from the calendars), is fitted on every week; every week is then predicted again with the index set to 0, 0.25, 0.5, 0.75 and 1, everything else as observed. The change in the mean prediction from an index of 0 is the effect the model implies (its partial dependence on the index); for a linear model it is the index's coefficient. The stack's interval is the middle 95% of 100 refits on calendar months drawn with replacement. It takes about 45 minutes on 4 cores.
+ 
+-Change in weekly travel from an index of 0 to 1 (`stack_effects.csv`; the comparison's linear models with Newey-West intervals, from `model_comparison.csv`):
++Change in weekly travel from an index of 0 to 1 (`stack_effects.csv`; the comparison's linear models with Newey-West intervals, from `model_comparison.csv`; the subway models take closures, and the effects without them follow the table):
+ 
+ | | Bluebikes campus ratio | MBTA campus ratio | Bluebikes total | MBTA total |
+ |---|---|---|---|---|
+-| Comparison: linear, smooth season | +18.1% (+13.6 to +22.8) | +5.3% (+3.4 to +7.3) | +28.7% (+21.9 to +35.9) | +15.7% (+11.4 to +20.0) |
+-| Comparison: linear, week of year | +15.1% (+4.2 to +27.1) | −2.6% (−9.6 to +4.9) | +31.6% (+18.3 to +46.5) | +17.5% (+9.0 to +26.7) |
+-| *Stacked, all eleven* | +12.8% (+9.3 to +15.1) | +2.5% (+0.8 to +3.6) | +31.6% (+18.6 to +37.0) | +15.9% (+8.6 to +18.2) |
+-| Linear and ridge, alone or with trees or a network on what ridge misses | +14.1 to +17.0% | −3.3 to +1.0% | +36.2 to +37.9% | +17.5 to +19.0% |
+-| Gradient boosting and forests | +11.2 to +12.6% | +2.5 to +2.6% | +7.4 to +15.3% | +4.5 to +11.3% |
+-| Network, Gaussian process, support vector machine | +10.1 to +12.7% | +1.4 to +3.2% | +23.4 to +28.0% | +14.1 to +18.9% |
+-
+-* **The stack implies about the effect of the linear models**: the same as the week-of-year model for the Bluebikes total (+31.6%), close to it for the MBTA total (+15.9% against +17.5%), and a little below both linear models for the Bluebikes campus ratio (+12.8% against +15.1% and +18.1%). The linear coefficients are not an artefact of a straight line.
+-* **For the MBTA campus ratio every model implies a small effect** (−3.3% to +3.2%), as in the comparison, where its effect did not survive the week-of-year baseline.
+-* **The models disagree most on the totals**: the trees and forests imply +4.5% to +15.3%, the search's linear models and ridge +17.5% to +37.9%. An index of 1 in August or of 0 in October is never observed, so every model must extrapolate there, and trees can only repeat values they have seen; they probably give the day of the year what the linear models give the index. The stack's log effect is the mean of its members', weighted by how well they predict held-out weeks, not by how well they read the effect.
+-* **The refits on drawn months are centred below the fit on every week** (median +11.0% against +12.8% for the Bluebikes campus ratio, +28.6% against +31.6% and +14.0% against +15.9% for the totals; `stack_effects_draws.csv`): a refit sees fewer distinct months, and its flexible members probably smooth more. The interval, the middle 95% of the refits, therefore leans low; their spread (standard deviation 1.5, 4.8 and 2.6 points) is the better guide. It is narrower than the week-of-year model's interval because it counts only which months are fitted, not the choice of model, on which the models disagree by more (+4.5% to +19.0% on the MBTA total).
++| Comparison: linear, smooth season | +18.1% (+13.6 to +22.8) | +4.7% (+3.0 to +6.4) | +28.7% (+21.9 to +35.9) | +16.7% (+12.4 to +21.1) |
++| Comparison: linear, week of year | +15.1% (+4.2 to +27.1) | +0.5% (−2.3 to +3.3) | +31.6% (+18.3 to +46.5) | +24.2% (+16.0 to +32.9) |
++| *Stacked, all eleven* | +12.8% (+9.3 to +15.1) | +1.8% (+0.7 to +3.5) | +31.6% (+18.6 to +37.0) | +19.3% (+11.8 to +22.2) |
++| Linear and ridge, alone or with trees or a network on what ridge misses | +14.1 to +17.0% | +0.3 to +1.2% | +36.2 to +37.9% | +23.5 to +25.6% |
++| Gradient boosting and forests | +11.2 to +12.6% | +2.3 to +2.7% | +7.4 to +15.3% | +4.2 to +10.1% |
++| Network, Gaussian process, support vector machine | +10.1 to +12.7% | +2.8 to +4.5% | +23.4 to +28.0% | +15.5 to +20.3% |
++
++Without closures, the subway columns were: MBTA campus ratio +5.3% (+3.4 to +7.3) and −2.6% (−9.6 to +4.9) for the comparison's linear models, +2.5% (+0.8 to +3.6) for the stack, and −3.3 to +1.0%, +2.5 to +2.6% and +1.4 to +3.2% for the three groups; MBTA total +15.7% (+11.4 to +20.0) and +17.5% (+9.0 to +26.7), +15.9% (+8.6 to +18.2), and +17.5 to +19.0%, +4.5 to +11.3% and +14.1 to +18.9%.
++
++* **The stack implies about the effect of the linear models**: the same as the week-of-year model for the Bluebikes total (+31.6%), between the two linear models for the MBTA total (+19.3% against +16.7% and +24.2%; without closures +15.9% against +15.7% and +17.5%), and a little below both for the Bluebikes campus ratio (+12.8% against +15.1% and +18.1%). The linear coefficients are not an artefact of a straight line.
++* **With closures, every model but the trees implies a larger effect on the subway total**: the linear models and ridge +23.5% to +25.6% (+17.5% to +19.0% without), the stack +19.3% (+15.9%), the network, the Gaussian process and the support vector machine +15.5% to +20.3% (+14.1% to +18.9%). Closures fell in weeks with more students than usual, so without them the models gave the students part of the closures' loss ([Station closures](#station-closures)).
++* **For the MBTA campus ratio every model implies a small effect** (+0.3% to +4.5%; −3.3% to +3.2% without closures), as in the comparison, where its effect did not survive the week-of-year baseline.
++* **The models disagree most on the totals**: the trees and forests imply +4.2% to +15.3%, the search's linear models and ridge +23.5% to +37.9%. An index of 1 in August or of 0 in October is never observed, so every model must extrapolate there, and trees can only repeat values they have seen; they probably give the day of the year what the linear models give the index. The stack's log effect is the mean of its members', weighted by how well they predict held-out weeks, not by how well they read the effect.
++* **The refits on drawn months are centred below the fit on every week for three of the four targets** (median +11.0% against +12.8% for the Bluebikes campus ratio, +28.6% against +31.6% and +16.6% against +19.3% for the totals; `stack_effects_draws.csv`; for the subway campus ratio, +2.3% against +1.8%): a refit sees fewer distinct months, and its flexible members probably smooth more. The interval, the middle 95% of the refits, therefore leans low; their spread (standard deviation 1.5, 4.8 and 2.7 points) is the better guide. It is narrower than the week-of-year model's interval because it counts only which months are fitted, not the choice of model, on which the models disagree by more (+4.2% to +25.6% on the MBTA total).
+ 
+ ### Station closures
+ 
 diff --git a/src/boston_breathes/figures.py b/src/boston_breathes/figures.py
-index 24f488b..05b3bc3 100644
+index 24f488b..2f7ce76 100644
 --- a/src/boston_breathes/figures.py
 +++ b/src/boston_breathes/figures.py
 @@ -2385,9 +2385,9 @@ SECTION_F = {
@@ -485,3 +538,13 @@ index 24f488b..05b3bc3 100644
                        "Kinds of week by the Student Presence Index: fully in session at 0.9 or more, out of session "
                        "at 0.1 or less. The table gives the change in error against all inputs with its 95% interval "
                        "from resampling months."],
+@@ -2477,7 +2477,8 @@ SECTION_F = {
+             "notes": ["Each model's mean prediction over every week with the Student Presence Index set to 1, "
+                       "against 0, everything else as observed (its partial dependence on the index); for the "
+                       "comparison's linear models, the index's coefficient, the same quantity. The search's models "
+-                      "are fitted on every week with the index and the weather detail.",
++                      "are fitted on every week with the index and the weather detail; the subway's models take "
++                      "closures.",
+                       "An index of 1 in August or 0 in October is never observed, so the flexible models must "
+                       "extrapolate there; the trees, which cannot, imply much smaller effects on the totals than "
+                       "the linear models. The stack's interval is the middle 95% of 100 refits on calendar months "
