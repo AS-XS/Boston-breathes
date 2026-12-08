@@ -1,0 +1,1105 @@
+target,model,inputs,kind_of_week,weeks,reference_model,rmse,typical_error_pct,change_pct,change_pct_low,change_pct_high,change_against_all_pct,change_against_all_pct_low,change_against_all_pct_high
+Bluebikes campus ratio,reference,,all weeks,534,gradient boosting,0.0607,6.2627,0.0,0.0,0.0,,,
+Bluebikes campus ratio,linear,all,all weeks,534,gradient boosting,0.0932,9.7677,53.4237,34.6154,75.0967,,,
+Bluebikes campus ratio,ridge,all,all weeks,534,gradient boosting,0.0939,9.8395,54.5005,35.2848,75.4559,,,
+Bluebikes campus ratio,gradient boosting,all,all weeks,534,gradient boosting,0.0632,6.5224,4.0175,0.3715,8.2606,,,
+Bluebikes campus ratio,"gradient boosting, tuned",all,all weeks,534,gradient boosting,0.0604,6.2302,-0.5045,-4.1866,3.9113,,,
+Bluebikes campus ratio,random forest,all,all weeks,534,gradient boosting,0.0695,7.2017,14.4834,8.2376,21.145,,,
+Bluebikes campus ratio,extra trees,all,all weeks,534,gradient boosting,0.0625,6.4545,2.9689,-2.372,8.5918,,,
+Bluebikes campus ratio,neural network,all,all weeks,534,gradient boosting,0.0539,5.5341,-11.3272,-18.8018,-4.3938,,,
+Bluebikes campus ratio,Gaussian process,all,all weeks,534,gradient boosting,0.0617,6.369,1.6453,-6.6644,10.5835,,,
+Bluebikes campus ratio,support vector machine,all,all weeks,534,gradient boosting,0.0645,6.6661,6.238,-2.9467,16.1816,,,
+Bluebikes campus ratio,"ridge, then trees",all,all weeks,534,gradient boosting,0.0675,6.984,11.137,0.3619,21.5164,,,
+Bluebikes campus ratio,"ridge, then neural network",all,all weeks,534,gradient boosting,0.0589,6.0706,-2.9793,-11.7441,5.8665,,,
+Bluebikes campus ratio,"stacked, all",all,all weeks,534,gradient boosting,0.0528,5.4253,-13.0247,-18.8818,-7.4183,,,
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",all,all weeks,534,gradient boosting,0.0531,5.4547,-12.5661,-19.014,-6.668,,,
+Bluebikes campus ratio,mean of all,all,all weeks,534,gradient boosting,0.0566,5.8251,-6.7936,-13.6267,-0.5078,,,
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",all,all weeks,534,gradient boosting,0.0584,6.0117,-3.893,-11.6931,3.1624,,,
+Bluebikes campus ratio,linear,the index and the weather detail,all weeks,534,gradient boosting,0.0915,9.58,50.6062,32.4678,69.9989,-1.8364,-5.2485,1.6209
+Bluebikes campus ratio,ridge,the index and the weather detail,all weeks,534,gradient boosting,0.0912,9.5527,50.196,32.5474,69.2834,-2.7861,-5.3817,0.0333
+Bluebikes campus ratio,gradient boosting,the index and the weather detail,all weeks,534,gradient boosting,0.0629,6.4874,3.4773,0.9073,6.0118,-0.5193,-4.2138,2.8011
+Bluebikes campus ratio,"gradient boosting, tuned",the index and the weather detail,all weeks,534,gradient boosting,0.0598,6.1617,-1.5659,-4.6427,2.0587,-1.0668,-4.502,2.1261
+Bluebikes campus ratio,random forest,the index and the weather detail,all weeks,534,gradient boosting,0.0707,7.321,16.3142,9.153,23.8454,1.5991,-0.2452,3.4764
+Bluebikes campus ratio,extra trees,the index and the weather detail,all weeks,534,gradient boosting,0.0641,6.6153,5.4526,-0.2171,12.1279,2.4121,-1.401,6.5191
+Bluebikes campus ratio,neural network,the index and the weather detail,all weeks,534,gradient boosting,0.057,5.8676,-6.1329,-14.6659,1.9346,5.8578,1.6816,10.9031
+Bluebikes campus ratio,Gaussian process,the index and the weather detail,all weeks,534,gradient boosting,0.0654,6.7616,7.711,-2.5059,19.268,5.9675,1.4451,10.1874
+Bluebikes campus ratio,support vector machine,the index and the weather detail,all weeks,534,gradient boosting,0.0634,6.5476,4.4082,-3.7844,12.6947,-1.7224,-7.5374,4.698
+Bluebikes campus ratio,"ridge, then trees",the index and the weather detail,all weeks,534,gradient boosting,0.0652,6.7376,7.34,-2.0557,17.3648,-3.4164,-10.9261,3.6151
+Bluebikes campus ratio,"ridge, then neural network",the index and the weather detail,all weeks,534,gradient boosting,0.058,5.9753,-4.459,-13.6876,4.0571,-1.5251,-8.6125,4.519
+Bluebikes campus ratio,"stacked, all",the index and the weather detail,all weeks,534,gradient boosting,0.0536,5.5073,-11.7446,-19.089,-5.0454,1.4718,-3.0222,5.5934
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,all weeks,534,gradient boosting,0.0548,5.6312,-9.8135,-17.4731,-3.1394,3.1482,-0.4233,6.482
+Bluebikes campus ratio,mean of all,the index and the weather detail,all weeks,534,gradient boosting,0.0571,5.871,-6.08,-12.9165,0.1595,0.7656,-2.2725,3.5466
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,all weeks,534,gradient boosting,0.0583,6.0071,-3.9654,-11.8818,3.1189,-0.0753,-2.8648,2.8478
+Bluebikes campus ratio,linear,the weather detail alone,all weeks,534,gradient boosting,0.0924,9.6851,52.1851,34.4563,70.6499,-0.8074,-5.2517,3.4996
+Bluebikes campus ratio,ridge,the weather detail alone,all weeks,534,gradient boosting,0.0922,9.6551,51.7347,34.0031,69.7221,-1.7901,-5.1725,1.6197
+Bluebikes campus ratio,gradient boosting,the weather detail alone,all weeks,534,gradient boosting,0.066,6.8207,8.6222,2.8415,15.652,4.4268,-1.9135,11.9568
+Bluebikes campus ratio,"gradient boosting, tuned",the weather detail alone,all weeks,534,gradient boosting,0.0623,6.4235,2.4893,-2.6872,9.1463,3.009,-1.7435,8.6616
+Bluebikes campus ratio,random forest,the weather detail alone,all weeks,534,gradient boosting,0.0796,8.2853,31.04,20.4979,43.6729,14.462,5.8774,24.9478
+Bluebikes campus ratio,extra trees,the weather detail alone,all weeks,534,gradient boosting,0.0806,8.3981,32.7535,21.1427,47.6376,28.9257,19.1095,42.3034
+Bluebikes campus ratio,neural network,the weather detail alone,all weeks,534,gradient boosting,0.0607,6.2596,-0.0478,-7.9389,9.0057,12.7202,5.9371,21.4245
+Bluebikes campus ratio,Gaussian process,the weather detail alone,all weeks,534,gradient boosting,0.0708,7.3411,16.6228,5.9923,28.7504,14.7351,8.8932,21.4738
+Bluebikes campus ratio,support vector machine,the weather detail alone,all weeks,534,gradient boosting,0.0695,7.1968,14.4071,5.3229,24.5248,7.6894,-0.3322,16.7348
+Bluebikes campus ratio,"ridge, then trees",the weather detail alone,all weeks,534,gradient boosting,0.0692,7.1639,13.9023,3.2772,26.9865,2.4882,-6.3978,12.8611
+Bluebikes campus ratio,"ridge, then neural network",the weather detail alone,all weeks,534,gradient boosting,0.0618,6.3712,1.6792,-7.4967,10.62,4.8015,-2.0062,11.9386
+Bluebikes campus ratio,"stacked, all",the weather detail alone,all weeks,534,gradient boosting,0.0569,5.8531,-6.3587,-13.5228,0.3393,7.6642,2.2665,14.5155
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,all weeks,534,gradient boosting,0.0576,5.9288,-5.1814,-12.0194,1.3989,8.4459,3.8028,14.1422
+Bluebikes campus ratio,mean of all,the weather detail alone,all weeks,534,gradient boosting,0.0606,6.2524,-0.1601,-7.6429,6.686,7.117,2.5816,12.9338
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,all weeks,534,gradient boosting,0.0609,6.2795,0.2601,-7.3403,7.5556,4.3213,0.7004,8.8491
+Bluebikes campus ratio,reference,,fully in session,231,gradient boosting,0.0558,5.7342,0.0,0.0,0.0,,,
+Bluebikes campus ratio,linear,all,fully in session,231,gradient boosting,0.0927,9.7176,66.324,33.6006,98.2616,,,
+Bluebikes campus ratio,ridge,all,fully in session,231,gradient boosting,0.0931,9.7599,67.0145,34.2356,98.5678,,,
+Bluebikes campus ratio,gradient boosting,all,fully in session,231,gradient boosting,0.058,5.9756,4.0892,-0.6642,8.8979,,,
+Bluebikes campus ratio,"gradient boosting, tuned",all,fully in session,231,gradient boosting,0.0553,5.6864,-0.8113,-6.9182,5.7673,,,
+Bluebikes campus ratio,random forest,all,fully in session,231,gradient boosting,0.064,6.6138,14.8578,5.8191,24.434,,,
+Bluebikes campus ratio,extra trees,all,fully in session,231,gradient boosting,0.0573,5.8992,2.796,-5.2147,10.7409,,,
+Bluebikes campus ratio,neural network,all,fully in session,231,gradient boosting,0.0524,5.3798,-6.0224,-17.7481,5.4344,,,
+Bluebikes campus ratio,Gaussian process,all,fully in session,231,gradient boosting,0.0559,5.7543,0.3409,-11.2832,13.2263,,,
+Bluebikes campus ratio,support vector machine,all,fully in session,231,gradient boosting,0.0583,6.0085,4.6458,-7.4453,19.0386,,,
+Bluebikes campus ratio,"ridge, then trees",all,fully in session,231,gradient boosting,0.0654,6.7623,17.3533,-0.2444,33.6757,,,
+Bluebikes campus ratio,"ridge, then neural network",all,fully in session,231,gradient boosting,0.0558,5.7418,0.1287,-13.0123,11.0551,,,
+Bluebikes campus ratio,"stacked, all",all,fully in session,231,gradient boosting,0.0503,5.1586,-9.7898,-18.3838,-1.4427,,,
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",all,fully in session,231,gradient boosting,0.0509,5.2177,-8.7835,-18.5594,1.3041,,,
+Bluebikes campus ratio,mean of all,all,fully in session,231,gradient boosting,0.0539,5.5401,-3.2963,-13.2259,6.0058,,,
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",all,fully in session,231,gradient boosting,0.0563,5.7876,0.9043,-10.9207,11.8655,,,
+Bluebikes campus ratio,linear,the index and the weather detail,fully in session,231,gradient boosting,0.0906,9.4819,62.4669,32.5606,92.2037,-2.3191,-5.1329,1.1316
+Bluebikes campus ratio,ridge,the index and the weather detail,fully in session,231,gradient boosting,0.0902,9.4387,61.7594,31.7588,90.8101,-3.1465,-5.5141,-0.1179
+Bluebikes campus ratio,gradient boosting,the index and the weather detail,fully in session,231,gradient boosting,0.058,5.9754,4.0858,-1.1411,9.036,-0.0032,-3.681,3.41
+Bluebikes campus ratio,"gradient boosting, tuned",the index and the weather detail,fully in session,231,gradient boosting,0.0543,5.5851,-2.531,-8.1393,3.2463,-1.7338,-5.8927,2.0711
+Bluebikes campus ratio,random forest,the index and the weather detail,fully in session,231,gradient boosting,0.0635,6.559,13.935,4.9161,23.9992,-0.8034,-3.0501,1.2905
+Bluebikes campus ratio,extra trees,the index and the weather detail,fully in session,231,gradient boosting,0.0566,5.8229,1.503,-7.4838,10.3862,-1.2578,-4.5238,1.893
+Bluebikes campus ratio,neural network,the index and the weather detail,fully in session,231,gradient boosting,0.0561,5.7655,0.5305,-11.8521,13.1165,6.9728,1.3812,13.5452
+Bluebikes campus ratio,Gaussian process,the index and the weather detail,fully in session,231,gradient boosting,0.059,6.08,5.8548,-6.4538,18.8865,5.4952,0.2427,10.4734
+Bluebikes campus ratio,support vector machine,the index and the weather detail,fully in session,231,gradient boosting,0.0572,5.8876,2.599,-9.0414,16.882,-1.9559,-8.2708,4.5111
+Bluebikes campus ratio,"ridge, then trees",the index and the weather detail,fully in session,231,gradient boosting,0.0605,6.2329,8.4387,-4.6902,23.0011,-7.5964,-18.3753,2.6516
+Bluebikes campus ratio,"ridge, then neural network",the index and the weather detail,fully in session,231,gradient boosting,0.0555,5.7034,-0.5232,-12.8425,12.2041,-0.6511,-10.5582,9.4155
+Bluebikes campus ratio,"stacked, all",the index and the weather detail,fully in session,231,gradient boosting,0.0503,5.1591,-9.7825,-20.1453,0.4007,0.0081,-7.6294,6.3928
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,fully in session,231,gradient boosting,0.0523,5.368,-6.2223,-17.0053,4.318,2.8078,-1.8242,7.627
+Bluebikes campus ratio,mean of all,the index and the weather detail,fully in session,231,gradient boosting,0.0534,5.4825,-4.2744,-13.8427,5.8013,-1.0114,-5.3082,2.764
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,fully in session,231,gradient boosting,0.0559,5.7545,0.3429,-10.9441,11.4741,-0.5564,-4.1394,3.2096
+Bluebikes campus ratio,linear,the weather detail alone,fully in session,231,gradient boosting,0.0903,9.4472,61.8986,32.125,90.9251,-2.6607,-6.3012,1.5256
+Bluebikes campus ratio,ridge,the weather detail alone,fully in session,231,gradient boosting,0.0899,9.403,61.1741,31.4393,89.8858,-3.4969,-6.6053,0.1397
+Bluebikes campus ratio,gradient boosting,the weather detail alone,fully in session,231,gradient boosting,0.0615,6.3479,10.3792,0.4732,22.0872,6.0429,-2.5219,16.71
+Bluebikes campus ratio,"gradient boosting, tuned",the weather detail alone,fully in session,231,gradient boosting,0.059,6.0767,5.7992,-3.0097,15.9922,6.6646,-0.6742,14.897
+Bluebikes campus ratio,random forest,the weather detail alone,fully in session,231,gradient boosting,0.0708,7.3364,26.9724,13.4525,43.2865,10.5475,1.0547,23.3277
+Bluebikes campus ratio,extra trees,the weather detail alone,fully in session,231,gradient boosting,0.0726,7.5335,30.2617,14.3768,49.7202,26.7186,13.6138,43.5474
+Bluebikes campus ratio,neural network,the weather detail alone,fully in session,231,gradient boosting,0.059,6.0724,5.7264,-6.1922,18.4252,12.5017,4.4687,22.6955
+Bluebikes campus ratio,Gaussian process,the weather detail alone,fully in session,231,gradient boosting,0.0653,6.7452,17.0667,3.731,31.9512,16.669,9.426,24.9566
+Bluebikes campus ratio,support vector machine,the weather detail alone,fully in session,231,gradient boosting,0.0643,6.6387,15.2754,1.6518,32.023,10.1577,-0.2472,21.2832
+Bluebikes campus ratio,"ridge, then trees",the weather detail alone,fully in session,231,gradient boosting,0.0638,6.5827,14.3337,0.1529,30.877,-2.5731,-13.7932,10.2086
+Bluebikes campus ratio,"ridge, then neural network",the weather detail alone,fully in session,231,gradient boosting,0.0573,5.8956,2.7347,-10.0743,17.2657,2.6026,-7.606,14.1514
+Bluebikes campus ratio,"stacked, all",the weather detail alone,fully in session,231,gradient boosting,0.0537,5.521,-3.6212,-14.7697,8.0014,6.8381,-1.2988,16.0944
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,fully in session,231,gradient boosting,0.0558,5.7434,0.1558,-11.1164,11.8658,9.8,3.3392,17.7025
+Bluebikes campus ratio,mean of all,the weather detail alone,fully in session,231,gradient boosting,0.0572,5.8878,2.6028,-8.9509,16.3601,6.1002,-0.854,14.3374
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,fully in session,231,gradient boosting,0.0594,6.123,6.5828,-5.3734,19.7715,5.6275,0.9656,11.4674
+Bluebikes campus ratio,reference,,partly in session,142,gradient boosting,0.0718,7.4432,0.0,0.0,0.0,,,
+Bluebikes campus ratio,linear,all,partly in session,142,gradient boosting,0.0976,10.2572,36.0112,13.3717,68.0254,,,
+Bluebikes campus ratio,ridge,all,partly in session,142,gradient boosting,0.0991,10.4214,38.0841,14.7257,67.3105,,,
+Bluebikes campus ratio,gradient boosting,all,partly in session,142,gradient boosting,0.074,7.6826,3.1007,-5.5101,14.5477,,,
+Bluebikes campus ratio,"gradient boosting, tuned",all,partly in session,142,gradient boosting,0.0686,7.105,-4.3913,-11.0868,4.4,,,
+Bluebikes campus ratio,random forest,all,partly in session,142,gradient boosting,0.0807,8.4039,12.3991,3.596,22.5075,,,
+Bluebikes campus ratio,extra trees,all,partly in session,142,gradient boosting,0.072,7.4609,0.2293,-8.449,9.4667,,,
+Bluebikes campus ratio,neural network,all,partly in session,142,gradient boosting,0.0618,6.3763,-13.9,-26.2903,-1.5663,,,
+Bluebikes campus ratio,Gaussian process,all,partly in session,142,gradient boosting,0.0751,7.8003,4.6216,-10.4244,21.9509,,,
+Bluebikes campus ratio,support vector machine,all,partly in session,142,gradient boosting,0.078,8.1143,8.6726,-8.0227,26.8969,,,
+Bluebikes campus ratio,"ridge, then trees",all,partly in session,142,gradient boosting,0.0786,8.1753,9.4588,-4.9989,30.6003,,,
+Bluebikes campus ratio,"ridge, then neural network",all,partly in session,142,gradient boosting,0.0703,7.2797,-2.1214,-17.0922,17.2037,,,
+Bluebikes campus ratio,"stacked, all",all,partly in session,142,gradient boosting,0.0592,6.1039,-17.4717,-27.0886,-8.7238,,,
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",all,partly in session,142,gradient boosting,0.0606,6.2482,-15.5784,-25.946,-5.8766,,,
+Bluebikes campus ratio,mean of all,all,partly in session,142,gradient boosting,0.064,6.6122,-10.8154,-20.4486,-1.7223,,,
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",all,partly in session,142,gradient boosting,0.0645,6.6613,-10.1741,-21.7579,0.3785,,,
+Bluebikes campus ratio,linear,the index and the weather detail,partly in session,142,gradient boosting,0.0976,10.2475,35.8889,13.225,61.2082,-0.0899,-11.3423,9.6123
+Bluebikes campus ratio,ridge,the index and the weather detail,partly in session,142,gradient boosting,0.0966,10.1461,34.6079,12.191,58.9278,-2.5175,-10.9659,4.7296
+Bluebikes campus ratio,gradient boosting,the index and the weather detail,partly in session,142,gradient boosting,0.0727,7.5411,1.2691,-3.0145,7.5407,-1.7766,-10.1568,6.0152
+Bluebikes campus ratio,"gradient boosting, tuned",the index and the weather detail,partly in session,142,gradient boosting,0.069,7.1445,-3.8776,-8.5745,2.533,0.5374,-5.6486,6.6278
+Bluebikes campus ratio,random forest,the index and the weather detail,partly in session,142,gradient boosting,0.0836,8.7149,16.3898,7.0341,27.2463,3.5504,-0.0284,7.903
+Bluebikes campus ratio,extra trees,the index and the weather detail,partly in session,142,gradient boosting,0.076,7.8972,5.8735,-2.2978,15.7214,5.6314,0.3106,11.973
+Bluebikes campus ratio,neural network,the index and the weather detail,partly in session,142,gradient boosting,0.0668,6.9119,-6.9053,-21.1843,8.2767,8.1239,0.209,16.6365
+Bluebikes campus ratio,Gaussian process,the index and the weather detail,partly in session,142,gradient boosting,0.0799,8.3209,11.3326,-8.2486,34.7726,6.4146,-2.626,14.319
+Bluebikes campus ratio,support vector machine,the index and the weather detail,partly in session,142,gradient boosting,0.0778,8.0952,8.4276,-5.7611,24.6356,-0.2255,-11.046,12.4838
+Bluebikes campus ratio,"ridge, then trees",the index and the weather detail,partly in session,142,gradient boosting,0.0765,7.9554,6.624,-8.0938,25.3193,-2.5898,-14.0388,7.3826
+Bluebikes campus ratio,"ridge, then neural network",the index and the weather detail,partly in session,142,gradient boosting,0.0694,7.1914,-3.268,-19.0008,11.3607,-1.1715,-13.6625,9.6048
+Bluebikes campus ratio,"stacked, all",the index and the weather detail,partly in session,142,gradient boosting,0.0633,6.5342,-11.835,-23.7249,-1.5319,6.83,-0.504,12.7081
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,partly in session,142,gradient boosting,0.0639,6.6028,-10.9385,-23.3547,0.1617,5.4961,-1.554,11.141
+Bluebikes campus ratio,mean of all,the index and the weather detail,partly in session,142,gradient boosting,0.0665,6.8725,-7.4183,-18.3771,2.0834,3.8091,-3.2965,9.033
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,partly in session,142,gradient boosting,0.066,6.8181,-8.1273,-19.618,2.092,2.2787,-5.0893,8.2904
+Bluebikes campus ratio,linear,the weather detail alone,partly in session,142,gradient boosting,0.1007,10.5969,40.296,16.3903,65.0929,3.1503,-9.3383,14.4118
+Bluebikes campus ratio,ridge,the weather detail alone,partly in session,142,gradient boosting,0.0998,10.4996,39.0708,15.1603,62.8437,0.7145,-9.0978,9.4063
+Bluebikes campus ratio,gradient boosting,the weather detail alone,partly in session,142,gradient boosting,0.0745,7.7303,3.7177,-3.4898,14.1069,0.5984,-9.1863,11.0575
+Bluebikes campus ratio,"gradient boosting, tuned",the weather detail alone,partly in session,142,gradient boosting,0.0699,7.2401,-2.6353,-10.0591,8.1605,1.8367,-5.7398,11.9412
+Bluebikes campus ratio,random forest,the weather detail alone,partly in session,142,gradient boosting,0.0869,9.0807,21.0692,11.1022,33.6823,7.7137,-0.1606,18.3194
+Bluebikes campus ratio,extra trees,the weather detail alone,partly in session,142,gradient boosting,0.0862,9.0037,20.0846,8.6139,37.011,19.8099,10.1152,34.4699
+Bluebikes campus ratio,neural network,the weather detail alone,partly in session,142,gradient boosting,0.0712,7.3835,-0.7746,-13.4582,16.7117,15.2443,5.3355,28.5932
+Bluebikes campus ratio,Gaussian process,the weather detail alone,partly in session,142,gradient boosting,0.0852,8.8965,18.7142,0.6273,43.2371,13.4701,3.0418,25.4678
+Bluebikes campus ratio,support vector machine,the weather detail alone,partly in session,142,gradient boosting,0.0803,8.3636,11.881,-3.2082,31.1996,2.9523,-9.7028,19.1914
+Bluebikes campus ratio,"ridge, then trees",the weather detail alone,partly in session,142,gradient boosting,0.0845,8.8181,17.7113,0.0451,44.4328,7.5394,-5.4443,20.8554
+Bluebikes campus ratio,"ridge, then neural network",the weather detail alone,partly in session,142,gradient boosting,0.0765,7.9535,6.5995,-10.3137,23.7982,8.9099,-3.9759,20.7855
+Bluebikes campus ratio,"stacked, all",the weather detail alone,partly in session,142,gradient boosting,0.0672,6.9468,-6.45,-17.4014,5.9865,13.3551,5.0597,24.5332
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,partly in session,142,gradient boosting,0.0657,6.7942,-8.4394,-18.9066,2.5397,8.4563,1.1609,16.923
+Bluebikes campus ratio,mean of all,the weather detail alone,partly in session,142,gradient boosting,0.0686,7.0978,-4.4845,-15.1959,5.9035,7.0987,-0.1532,14.3745
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,partly in session,142,gradient boosting,0.0674,6.9744,-6.0905,-17.0074,4.3758,4.5462,-3.3861,12.5242
+Bluebikes campus ratio,reference,,out of session,161,gradient boosting,0.0568,5.8496,0.0,0.0,0.0,,,
+Bluebikes campus ratio,linear,all,out of session,161,gradient boosting,0.0898,9.3921,57.9064,26.8986,96.7592,,,
+Bluebikes campus ratio,ridge,all,out of session,161,gradient boosting,0.09,9.4194,58.345,27.3789,97.2563,,,
+Bluebikes campus ratio,gradient boosting,all,out of session,161,gradient boosting,0.0598,6.1627,5.1956,-1.216,11.6815,,,
+Bluebikes campus ratio,"gradient boosting, tuned",all,out of session,161,gradient boosting,0.0598,6.1581,5.1198,-2.3089,13.1478,,,
+Bluebikes campus ratio,random forest,all,out of session,161,gradient boosting,0.0664,6.8682,16.8465,4.4327,31.8917,,,
+Bluebikes campus ratio,extra trees,all,out of session,161,gradient boosting,0.0608,6.2676,6.9334,-4.4085,18.2534,,,
+Bluebikes campus ratio,neural network,all,out of session,161,gradient boosting,0.0481,4.9273,-15.3951,-25.8072,-5.4362,,,
+Bluebikes campus ratio,Gaussian process,all,out of session,161,gradient boosting,0.0564,5.7988,-0.8441,-13.7212,14.3964,,,
+Bluebikes campus ratio,support vector machine,all,out of session,161,gradient boosting,0.0597,6.1478,4.9477,-8.5235,20.6315,,,
+Bluebikes campus ratio,"ridge, then trees",all,out of session,161,gradient boosting,0.0594,6.1183,4.4589,-11.9512,21.5896,,,
+Bluebikes campus ratio,"ridge, then neural network",all,out of session,161,gradient boosting,0.0519,5.3262,-8.7198,-20.7209,5.6631,,,
+Bluebikes campus ratio,"stacked, all",all,out of session,161,gradient boosting,0.0503,5.1604,-11.491,-20.0655,-3.0673,,,
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",all,out of session,161,gradient boosting,0.049,5.0258,-13.7438,-23.0967,-4.9575,,,
+Bluebikes campus ratio,mean of all,all,out of session,161,gradient boosting,0.0533,5.4785,-6.1783,-16.6992,5.2329,,,
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",all,out of session,161,gradient boosting,0.0556,5.7203,-2.1495,-12.878,10.5595,,,
+Bluebikes campus ratio,linear,the index and the weather detail,out of session,161,gradient boosting,0.0871,9.1033,53.2572,22.9557,91.1688,-2.9443,-5.8327,0.0139
+Bluebikes campus ratio,ridge,the index and the weather detail,out of session,161,gradient boosting,0.0877,9.1713,54.3521,24.0266,92.1959,-2.5217,-5.555,0.4843
+Bluebikes campus ratio,gradient boosting,the index and the weather detail,out of session,161,gradient boosting,0.0601,6.1922,5.6844,-0.5666,11.3195,0.4647,-3.7299,4.1336
+Bluebikes campus ratio,"gradient boosting, tuned",the index and the weather detail,out of session,161,gradient boosting,0.0585,6.0226,2.8731,-4.2397,11.136,-2.1373,-6.1549,2.9199
+Bluebikes campus ratio,random forest,the index and the weather detail,out of session,161,gradient boosting,0.0679,7.0245,19.4167,4.9447,37.3086,2.1996,-1.3636,5.2665
+Bluebikes campus ratio,extra trees,the index and the weather detail,out of session,161,gradient boosting,0.0626,6.4595,10.1062,-2.8546,25.5749,2.9671,-5.0846,12.1582
+Bluebikes campus ratio,neural network,the index and the weather detail,out of session,161,gradient boosting,0.0483,4.9513,-14.9927,-23.5838,-4.7034,0.4757,-6.4448,10.1046
+Bluebikes campus ratio,Gaussian process,the index and the weather detail,out of session,161,gradient boosting,0.0597,6.1532,5.0378,-8.223,21.5187,5.932,0.4109,11.1709
+Bluebikes campus ratio,support vector machine,the index and the weather detail,out of session,161,gradient boosting,0.0575,5.9139,1.068,-12.3436,15.9567,-3.6968,-12.2549,4.8944
+Bluebikes campus ratio,"ridge, then trees",the index and the weather detail,out of session,161,gradient boosting,0.0607,6.2607,6.8184,-10.6201,21.6806,2.2588,-9.5573,13.785
+Bluebikes campus ratio,"ridge, then neural network",the index and the weather detail,out of session,161,gradient boosting,0.05,5.1308,-11.9855,-22.0926,0.3865,-3.5776,-11.3578,4.5188
+Bluebikes campus ratio,"stacked, all",the index and the weather detail,out of session,161,gradient boosting,0.0487,4.9869,-14.3955,-21.2957,-7.6276,-3.2816,-8.1254,2.5497
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,gradient boosting,0.0493,5.0483,-13.3663,-21.2469,-4.2827,0.4376,-4.7109,7.7167
+Bluebikes campus ratio,mean of all,the index and the weather detail,out of session,161,gradient boosting,0.053,5.4454,-6.7293,-16.2005,3.4537,-0.5874,-3.5263,2.9724
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,gradient boosting,0.0544,5.5901,-4.3187,-14.7275,9.3609,-2.2169,-5.095,1.5558
+Bluebikes campus ratio,linear,the weather detail alone,out of session,161,gradient boosting,0.0878,9.1745,54.4036,24.3612,92.2045,-2.2183,-5.3546,1.1712
+Bluebikes campus ratio,ridge,the weather detail alone,out of session,161,gradient boosting,0.0883,9.2318,55.3278,25.8927,92.3376,-1.9055,-4.7744,1.5106
+Bluebikes campus ratio,gradient boosting,the weather detail alone,out of session,161,gradient boosting,0.0641,6.625,12.8384,0.8344,27.0748,7.2653,-4.3889,23.106
+Bluebikes campus ratio,"gradient boosting, tuned",the weather detail alone,out of session,161,gradient boosting,0.0596,6.1417,4.8478,-3.6665,15.7456,-0.2588,-6.4646,7.969
+Bluebikes campus ratio,random forest,the weather detail alone,out of session,161,gradient boosting,0.0846,8.8302,48.8484,21.1373,81.7113,27.388,8.3576,48.4573
+Bluebikes campus ratio,extra trees,the weather detail alone,out of session,161,gradient boosting,0.0863,9.011,51.7683,26.8267,82.974,41.9279,21.4758,66.2497
+Bluebikes campus ratio,neural network,the weather detail alone,out of session,161,gradient boosting,0.0526,5.3988,-7.5076,-18.0702,5.2795,9.3227,-1.8981,24.6789
+Bluebikes campus ratio,Gaussian process,the weather detail alone,out of session,161,gradient boosting,0.0642,6.6338,12.9841,-4.0911,32.8483,13.946,4.5623,23.5605
+Bluebikes campus ratio,support vector machine,the weather detail alone,out of session,161,gradient boosting,0.0663,6.859,16.6952,-0.2673,36.9688,11.1936,0.3695,22.1068
+Bluebikes campus ratio,"ridge, then trees",the weather detail alone,out of session,161,gradient boosting,0.0612,6.3133,7.689,-9.1938,22.8106,3.0922,-12.1724,15.9643
+Bluebikes campus ratio,"ridge, then neural network",the weather detail alone,out of session,161,gradient boosting,0.0527,5.4132,-7.2672,-17.971,4.9995,1.5913,-8.8924,12.6742
+Bluebikes campus ratio,"stacked, all",the weather detail alone,out of session,161,gradient boosting,0.0511,5.2412,-10.1405,-18.4323,-0.2192,1.5258,-6.4573,11.3175
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,out of session,161,gradient boosting,0.0521,5.3512,-8.303,-17.9898,3.5635,6.3077,-2.3238,18.3901
+Bluebikes campus ratio,mean of all,the weather detail alone,out of session,161,gradient boosting,0.0579,5.9642,1.9031,-8.9623,15.6441,8.6136,0.7698,18.349
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,out of session,161,gradient boosting,0.0568,5.844,-0.0928,-11.8097,15.1951,2.1018,-2.715,8.5751
+Bluebikes campus ratio,reference,,before the pandemic,269,gradient boosting,0.0735,7.624,0.0,0.0,0.0,,,
+Bluebikes campus ratio,linear,all,before the pandemic,269,gradient boosting,0.1022,10.7649,39.1507,15.7187,65.4865,,,
+Bluebikes campus ratio,ridge,all,before the pandemic,269,gradient boosting,0.1036,10.917,41.019,15.9704,65.564,,,
+Bluebikes campus ratio,gradient boosting,all,before the pandemic,269,gradient boosting,0.0772,8.0299,5.1234,0.4897,10.399,,,
+Bluebikes campus ratio,"gradient boosting, tuned",all,before the pandemic,269,gradient boosting,0.0725,7.5181,-1.3408,-5.3436,3.8708,,,
+Bluebikes campus ratio,random forest,all,before the pandemic,269,gradient boosting,0.0834,8.6964,13.4939,5.5714,21.9153,,,
+Bluebikes campus ratio,extra trees,all,before the pandemic,269,gradient boosting,0.0755,7.8446,2.7865,-3.4892,9.4501,,,
+Bluebikes campus ratio,neural network,all,before the pandemic,269,gradient boosting,0.0643,6.6376,-12.5323,-22.3816,-3.6122,,,
+Bluebikes campus ratio,Gaussian process,all,before the pandemic,269,gradient boosting,0.0723,7.503,-1.5315,-11.9546,9.1665,,,
+Bluebikes campus ratio,support vector machine,all,before the pandemic,269,gradient boosting,0.0759,7.883,3.2705,-8.2761,15.2867,,,
+Bluebikes campus ratio,"ridge, then trees",all,before the pandemic,269,gradient boosting,0.0772,8.0219,5.0219,-9.3065,17.5085,,,
+Bluebikes campus ratio,"ridge, then neural network",all,before the pandemic,269,gradient boosting,0.0677,7.0016,-7.8938,-18.9666,1.8091,,,
+Bluebikes campus ratio,"stacked, all",all,before the pandemic,269,gradient boosting,0.0628,6.4764,-14.5911,-22.5539,-7.7682,,,
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",all,before the pandemic,269,gradient boosting,0.0632,6.5232,-13.9934,-22.3749,-6.5936,,,
+Bluebikes campus ratio,mean of all,all,before the pandemic,269,gradient boosting,0.0666,6.8889,-9.328,-18.4429,-1.066,,,
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",all,before the pandemic,269,gradient boosting,0.0679,7.0257,-7.588,-18.0656,1.5869,,,
+Bluebikes campus ratio,linear,the index and the weather detail,before the pandemic,269,gradient boosting,0.0988,10.3898,34.5341,12.3846,57.1704,-3.3177,-8.7567,1.884
+Bluebikes campus ratio,ridge,the index and the weather detail,before the pandemic,269,gradient boosting,0.0995,10.4655,35.4675,12.9766,57.588,-3.9367,-7.6152,-0.066
+Bluebikes campus ratio,gradient boosting,the index and the weather detail,before the pandemic,269,gradient boosting,0.0761,7.9038,3.5328,0.1601,6.556,-1.513,-6.3621,2.7507
+Bluebikes campus ratio,"gradient boosting, tuned",the index and the weather detail,before the pandemic,269,gradient boosting,0.0711,7.3685,-3.2356,-6.9019,0.9176,-1.9206,-6.3209,2.1314
+Bluebikes campus ratio,random forest,the index and the weather detail,before the pandemic,269,gradient boosting,0.0838,8.7375,14.008,5.3337,23.1634,0.4529,-1.9374,2.7366
+Bluebikes campus ratio,extra trees,the index and the weather detail,before the pandemic,269,gradient boosting,0.0767,7.9723,4.3968,-2.7235,12.784,1.5667,-3.5823,7.1503
+Bluebikes campus ratio,neural network,the index and the weather detail,before the pandemic,269,gradient boosting,0.0665,6.8791,-9.4538,-20.185,0.5187,3.5196,-1.1494,9.072
+Bluebikes campus ratio,Gaussian process,the index and the weather detail,before the pandemic,269,gradient boosting,0.077,8.0089,4.8581,-8.598,19.381,6.489,0.5574,11.6015
+Bluebikes campus ratio,support vector machine,the index and the weather detail,before the pandemic,269,gradient boosting,0.0744,7.7194,1.2054,-9.3814,11.0824,-1.9997,-8.4998,6.4297
+Bluebikes campus ratio,"ridge, then trees",the index and the weather detail,before the pandemic,269,gradient boosting,0.0757,7.8597,2.9763,-9.4717,15.1797,-1.9478,-13.0646,8.5024
+Bluebikes campus ratio,"ridge, then neural network",the index and the weather detail,before the pandemic,269,gradient boosting,0.0682,7.061,-7.1385,-19.2302,3.4478,0.82,-8.5437,8.6703
+Bluebikes campus ratio,"stacked, all",the index and the weather detail,before the pandemic,269,gradient boosting,0.063,6.5035,-14.2448,-23.817,-6.06,0.4054,-5.9607,5.3806
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,gradient boosting,0.0641,6.6161,-12.8071,-22.5592,-4.5362,1.3794,-3.1392,5.197
+Bluebikes campus ratio,mean of all,the index and the weather detail,before the pandemic,269,gradient boosting,0.0665,6.8784,-9.4623,-18.2246,-1.329,-0.1482,-4.4477,3.1817
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,gradient boosting,0.067,6.9243,-8.8779,-18.4673,0.1646,-1.3959,-5.0433,2.0391
+Bluebikes campus ratio,linear,the weather detail alone,before the pandemic,269,gradient boosting,0.0989,10.3926,34.5687,11.9511,56.0956,-3.2928,-10.224,3.1774
+Bluebikes campus ratio,ridge,the weather detail alone,before the pandemic,269,gradient boosting,0.0995,10.4653,35.4654,12.4498,57.1366,-3.9382,-8.9648,0.6172
+Bluebikes campus ratio,gradient boosting,the weather detail alone,before the pandemic,269,gradient boosting,0.0735,7.6276,0.045,-4.323,3.9621,-4.8309,-10.7696,0.3083
+Bluebikes campus ratio,"gradient boosting, tuned",the weather detail alone,before the pandemic,269,gradient boosting,0.0715,7.4082,-2.7317,-7.5418,3.9793,-1.4098,-6.6671,4.6332
+Bluebikes campus ratio,random forest,the weather detail alone,before the pandemic,269,gradient boosting,0.08,8.3327,8.9328,-0.5181,17.8687,-4.0188,-10.1258,0.872
+Bluebikes campus ratio,extra trees,the weather detail alone,before the pandemic,269,gradient boosting,0.0789,8.2053,7.3313,-0.9176,17.5494,4.4216,-2.6021,12.4591
+Bluebikes campus ratio,neural network,the weather detail alone,before the pandemic,269,gradient boosting,0.0683,7.0686,-7.0421,-16.6482,2.8112,6.2769,-0.8564,15.8066
+Bluebikes campus ratio,Gaussian process,the weather detail alone,before the pandemic,269,gradient boosting,0.0803,8.366,9.3504,-4.1011,24.6269,11.0512,3.9067,18.7585
+Bluebikes campus ratio,support vector machine,the weather detail alone,before the pandemic,269,gradient boosting,0.0781,8.1203,6.2616,-4.8194,18.8585,2.8964,-6.664,14.424
+Bluebikes campus ratio,"ridge, then trees",the weather detail alone,before the pandemic,269,gradient boosting,0.0796,8.2837,8.3168,-5.607,25.8311,3.1373,-9.7196,18.628
+Bluebikes campus ratio,"ridge, then neural network",the weather detail alone,before the pandemic,269,gradient boosting,0.0719,7.4599,-2.0779,-13.6038,9.1014,6.3143,-2.674,15.9095
+Bluebikes campus ratio,"stacked, all",the weather detail alone,before the pandemic,269,gradient boosting,0.065,6.7166,-11.5248,-20.18,-4.1495,3.5901,-2.9993,11.3492
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,gradient boosting,0.0653,6.7474,-11.1317,-19.8149,-4.0223,3.3273,-1.6134,9.3909
+Bluebikes campus ratio,mean of all,the weather detail alone,before the pandemic,269,gradient boosting,0.0666,6.8824,-9.4108,-17.9558,-1.8789,-0.0913,-4.9917,4.8943
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,gradient boosting,0.0685,7.093,-6.7324,-15.8783,1.5677,0.9258,-3.0961,6.1058
+Bluebikes campus ratio,reference,,after the pandemic,265,gradient boosting,0.0442,4.5214,0.0,0.0,0.0,,,
+Bluebikes campus ratio,linear,all,after the pandemic,265,gradient boosting,0.083,8.6558,87.7253,58.8271,121.2036,,,
+Bluebikes campus ratio,ridge,all,after the pandemic,265,gradient boosting,0.0828,8.6294,87.1755,57.6572,120.0405,,,
+Bluebikes campus ratio,gradient boosting,all,after the pandemic,265,gradient boosting,0.0446,4.5609,0.8538,-4.8742,7.8228,,,
+Bluebikes campus ratio,"gradient boosting, tuned",all,after the pandemic,265,gradient boosting,0.045,4.6047,1.8025,-5.6096,10.7257,,,
+Bluebikes campus ratio,random forest,all,after the pandemic,265,gradient boosting,0.0518,5.32,17.2117,7.6706,27.3755,,,
+Bluebikes campus ratio,extra trees,all,after the pandemic,265,gradient boosting,0.0458,4.6823,3.4785,-6.1215,14.7251,,,
+Bluebikes campus ratio,neural network,all,after the pandemic,265,gradient boosting,0.0407,4.1507,-8.0341,-18.5829,2.8459,,,
+Bluebikes campus ratio,Gaussian process,all,after the pandemic,265,gradient boosting,0.0487,4.9874,10.0601,-3.668,25.75,,,
+Bluebikes campus ratio,support vector machine,all,after the pandemic,265,gradient boosting,0.0505,5.1772,14.1436,-1.595,32.096,,,
+Bluebikes campus ratio,"ridge, then trees",all,after the pandemic,265,gradient boosting,0.056,5.7633,26.7102,10.6238,46.3943,,,
+Bluebikes campus ratio,"ridge, then neural network",all,after the pandemic,265,gradient boosting,0.0485,4.9672,9.6247,-5.5401,26.7596,,,
+Bluebikes campus ratio,"stacked, all",all,after the pandemic,265,gradient boosting,0.0403,4.1164,-8.7785,-17.8212,0.7854,,,
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",all,after the pandemic,265,gradient boosting,0.0404,4.1207,-8.6849,-18.0973,1.0114,,,
+Bluebikes campus ratio,mean of all,all,after the pandemic,265,gradient boosting,0.0442,4.5198,-0.0333,-9.4656,10.2181,,,
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",all,after the pandemic,265,gradient boosting,0.0468,4.7887,5.7757,-5.2718,17.9526,,,
+Bluebikes campus ratio,linear,the index and the weather detail,after the pandemic,265,gradient boosting,0.0833,8.692,88.4791,60.2227,120.6966,0.4015,-3.0331,3.8585
+Bluebikes campus ratio,ridge,the index and the weather detail,after the pandemic,265,gradient boosting,0.082,8.541,85.3348,58.388,116.6324,-0.9834,-4.1655,2.3004
+Bluebikes campus ratio,gradient boosting,the index and the weather detail,after the pandemic,265,gradient boosting,0.0457,4.675,3.3216,-0.8077,7.9803,2.4469,-2.0176,7.2683
+Bluebikes campus ratio,"gradient boosting, tuned",the index and the weather detail,after the pandemic,265,gradient boosting,0.0455,4.6587,2.9691,-3.9902,10.4934,1.1459,-3.7521,5.9666
+Bluebikes campus ratio,random forest,the index and the weather detail,after the pandemic,265,gradient boosting,0.0542,5.5687,22.5456,13.0191,33.2397,4.5507,1.9442,6.9895
+Bluebikes campus ratio,extra trees,the index and the weather detail,after the pandemic,265,gradient boosting,0.0479,4.9083,8.3565,-0.6161,19.5493,4.714,1.989,7.7689
+Bluebikes campus ratio,neural network,the index and the weather detail,after the pandemic,265,gradient boosting,0.0454,4.6417,2.6023,-11.4319,17.3684,11.5655,3.8988,20.3692
+Bluebikes campus ratio,Gaussian process,the index and the weather detail,after the pandemic,265,gradient boosting,0.051,5.2324,15.33,0.5587,32.1484,4.7882,-2.4733,12.3846
+Bluebikes campus ratio,support vector machine,the index and the weather detail,after the pandemic,265,gradient boosting,0.0499,5.1194,12.9005,-0.7395,28.187,-1.0891,-11.9138,11.6125
+Bluebikes campus ratio,"ridge, then trees",the index and the weather detail,after the pandemic,265,gradient boosting,0.0525,5.3901,18.7167,3.7641,35.8156,-6.3085,-12.1942,-0.7248
+Bluebikes campus ratio,"ridge, then neural network",the index and the weather detail,after the pandemic,265,gradient boosting,0.0454,4.6452,2.6778,-9.7235,15.8125,-6.337,-15.5963,2.8533
+Bluebikes campus ratio,"stacked, all",the index and the weather detail,after the pandemic,265,gradient boosting,0.042,4.2864,-5.0886,-15.2486,5.5014,4.0451,-1.4591,9.3894
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,265,gradient boosting,0.0434,4.4331,-1.9101,-13.5076,10.3747,7.4192,1.7716,13.1643
+Bluebikes campus ratio,mean of all,the index and the weather detail,after the pandemic,265,gradient boosting,0.0455,4.6512,2.807,-7.1093,13.5459,2.8412,-1.8404,6.8453
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,265,gradient boosting,0.048,4.9207,8.6236,-2.9279,20.9422,2.6923,-1.9758,6.6477
+Bluebikes campus ratio,linear,the weather detail alone,after the pandemic,265,gradient boosting,0.0854,8.9179,93.1734,66.9255,124.4239,2.9022,-1.0916,7.4729
+Bluebikes campus ratio,ridge,the weather detail alone,after the pandemic,265,gradient boosting,0.084,8.7673,90.0448,64.6006,120.5049,1.5329,-2.418,6.0772
+Bluebikes campus ratio,gradient boosting,the weather detail alone,after the pandemic,265,gradient boosting,0.0573,5.9018,29.6693,13.0479,47.6335,28.5715,11.6556,45.7496
+Bluebikes campus ratio,"gradient boosting, tuned",the weather detail alone,after the pandemic,265,gradient boosting,0.0512,5.2576,15.8733,3.2442,29.5441,13.8216,4.4528,24.3806
+Bluebikes campus ratio,random forest,the weather detail alone,after the pandemic,265,gradient boosting,0.0792,8.2369,78.9909,56.8745,103.7762,52.7073,32.0098,75.6041
+Bluebikes campus ratio,extra trees,the weather detail alone,after the pandemic,265,gradient boosting,0.0824,8.5898,86.3515,61.9158,114.5111,80.0872,61.1694,101.2194
+Bluebikes campus ratio,neural network,the weather detail alone,after the pandemic,265,gradient boosting,0.0519,5.3265,17.3518,2.6738,34.8456,27.6035,14.8549,42.8987
+Bluebikes campus ratio,Gaussian process,the weather detail alone,after the pandemic,265,gradient boosting,0.0597,6.1484,34.9298,18.0525,54.9487,22.5965,11.3618,35.7051
+Bluebikes campus ratio,support vector machine,the weather detail alone,after the pandemic,265,gradient boosting,0.0595,6.1345,34.6326,18.0212,54.0754,17.9502,4.8725,33.4805
+Bluebikes campus ratio,"ridge, then trees",the weather detail alone,after the pandemic,265,gradient boosting,0.0567,5.836,28.2651,12.1323,46.553,1.2271,-6.3059,8.7707
+Bluebikes campus ratio,"ridge, then neural network",the weather detail alone,after the pandemic,265,gradient boosting,0.0493,5.0559,11.5352,-1.9901,27.5137,1.7427,-8.2423,12.247
+Bluebikes campus ratio,"stacked, all",the weather detail alone,after the pandemic,265,gradient boosting,0.0472,4.8359,6.7947,-5.6736,21.0905,17.072,7.749,27.4786
+Bluebikes campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,265,gradient boosting,0.0485,4.9748,9.7879,-2.6988,24.5166,20.2298,10.1705,31.7462
+Bluebikes campus ratio,mean of all,the weather detail alone,after the pandemic,265,gradient boosting,0.054,5.5471,22.0837,8.5817,37.8036,22.1243,14.5259,29.9306
+Bluebikes campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,265,gradient boosting,0.052,5.3409,17.6615,4.7074,33.255,11.2367,5.3434,17.567
+MBTA campus ratio,reference,,all weeks,538,"linear, week of year",0.0393,4.0034,0.0,0.0,0.0,,,
+MBTA campus ratio,linear,all,all weeks,538,"linear, week of year",0.0399,4.0688,1.6029,-1.2008,4.2358,,,
+MBTA campus ratio,ridge,all,all weeks,538,"linear, week of year",0.0389,3.9666,-0.9016,-3.4814,1.4015,,,
+MBTA campus ratio,gradient boosting,all,all weeks,538,"linear, week of year",0.0442,4.5243,12.7287,-12.3972,40.7444,,,
+MBTA campus ratio,"gradient boosting, tuned",all,all weeks,538,"linear, week of year",0.0428,4.3708,8.9839,-13.4105,34.0464,,,
+MBTA campus ratio,random forest,all,all weeks,538,"linear, week of year",0.046,4.7125,17.3117,-6.5186,44.6371,,,
+MBTA campus ratio,extra trees,all,all weeks,538,"linear, week of year",0.0455,4.6505,15.8016,-2.6926,35.2242,,,
+MBTA campus ratio,neural network,all,all weeks,538,"linear, week of year",0.0422,4.3138,7.5923,-2.7181,18.3189,,,
+MBTA campus ratio,Gaussian process,all,all weeks,538,"linear, week of year",0.0406,4.1412,3.3732,-5.3361,12.7939,,,
+MBTA campus ratio,support vector machine,all,all weeks,538,"linear, week of year",0.041,4.1877,4.5121,-4.41,13.4707,,,
+MBTA campus ratio,"ridge, then trees",all,all weeks,538,"linear, week of year",0.0383,3.9088,-2.3188,-7.0658,3.1805,,,
+MBTA campus ratio,"ridge, then neural network",all,all weeks,538,"linear, week of year",0.0394,4.0189,0.3808,-6.8208,8.0436,,,
+MBTA campus ratio,"stacked, all",all,all weeks,538,"linear, week of year",0.0375,3.8204,-4.4863,-10.5077,1.4874,,,
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",all,all weeks,538,"linear, week of year",0.0377,3.8377,-4.0605,-10.3215,1.961,,,
+MBTA campus ratio,mean of all,all,all weeks,538,"linear, week of year",0.0367,3.7381,-6.5065,-13.6047,0.8558,,,
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",all,all weeks,538,"linear, week of year",0.0368,3.7459,-6.3152,-13.1754,0.9118,,,
+MBTA campus ratio,linear,the index and the weather detail,all weeks,538,"linear, week of year",0.0397,4.0506,1.1553,-0.3531,2.7328,-0.4405,-2.7142,2.1434
+MBTA campus ratio,ridge,the index and the weather detail,all weeks,538,"linear, week of year",0.0396,4.0396,0.8881,-1.2027,2.7737,1.806,0.0542,3.6647
+MBTA campus ratio,gradient boosting,the index and the weather detail,all weeks,538,"linear, week of year",0.0457,4.6709,16.2978,-9.3127,46.015,3.1661,-0.0478,5.9956
+MBTA campus ratio,"gradient boosting, tuned",the index and the weather detail,all weeks,538,"linear, week of year",0.0443,4.5339,12.962,-11.118,39.5258,3.6501,0.5841,5.9949
+MBTA campus ratio,random forest,the index and the weather detail,all weeks,538,"linear, week of year",0.0462,4.7234,17.5754,-6.0045,44.7849,0.2248,-0.8973,1.5688
+MBTA campus ratio,extra trees,the index and the weather detail,all weeks,538,"linear, week of year",0.0463,4.7375,17.9198,-0.482,38.2016,1.8292,-1.0651,4.5358
+MBTA campus ratio,neural network,the index and the weather detail,all weeks,538,"linear, week of year",0.0419,4.2795,6.7538,-3.0878,16.3345,-0.7793,-6.6245,4.9129
+MBTA campus ratio,Gaussian process,the index and the weather detail,all weeks,538,"linear, week of year",0.0415,4.2413,5.8203,-4.0596,16.7248,2.3672,-0.7779,5.5544
+MBTA campus ratio,support vector machine,the index and the weather detail,all weeks,538,"linear, week of year",0.0404,4.124,2.9541,-5.8704,11.8838,-1.4908,-3.9673,0.9426
+MBTA campus ratio,"ridge, then trees",the index and the weather detail,all weeks,538,"linear, week of year",0.0393,4.0088,0.1321,-4.8238,5.8243,2.509,0.454,4.909
+MBTA campus ratio,"ridge, then neural network",the index and the weather detail,all weeks,538,"linear, week of year",0.0405,4.1301,3.1017,-4.6647,10.945,2.7105,-2.3731,7.4116
+MBTA campus ratio,"stacked, all",the index and the weather detail,all weeks,538,"linear, week of year",0.0382,3.8965,-2.6183,-9.3375,4.7657,1.9557,-1.8714,5.4671
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,all weeks,538,"linear, week of year",0.0382,3.8904,-2.7688,-9.8423,4.3848,1.3464,-2.5362,4.8433
+MBTA campus ratio,mean of all,the index and the weather detail,all weeks,538,"linear, week of year",0.0371,3.7802,-5.4736,-12.7787,2.4596,1.1047,-0.8919,2.9636
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,all weeks,538,"linear, week of year",0.0371,3.7796,-5.4881,-12.5242,2.3361,0.8828,-2.2855,3.8057
+MBTA campus ratio,linear,the weather detail alone,all weeks,538,"linear, week of year",0.0396,4.0426,0.9614,-0.5054,2.5399,-0.6314,-2.9125,1.9047
+MBTA campus ratio,ridge,the weather detail alone,all weeks,538,"linear, week of year",0.0395,4.0334,0.7345,-1.3225,2.5291,1.651,-0.0439,3.4931
+MBTA campus ratio,gradient boosting,the weather detail alone,all weeks,538,"linear, week of year",0.0465,4.7616,18.5055,-7.8923,48.5374,5.1246,2.0341,8.1068
+MBTA campus ratio,"gradient boosting, tuned",the weather detail alone,all weeks,538,"linear, week of year",0.0433,4.4271,10.3589,-13.4965,36.8608,1.2616,-1.8613,3.8442
+MBTA campus ratio,random forest,the weather detail alone,all weeks,538,"linear, week of year",0.0472,4.8318,20.2126,-3.1452,47.3452,2.4728,0.3619,5.641
+MBTA campus ratio,extra trees,the weather detail alone,all weeks,538,"linear, week of year",0.0489,5.0084,24.5009,6.3711,44.7543,7.5122,3.1942,13.0272
+MBTA campus ratio,neural network,the weather detail alone,all weeks,538,"linear, week of year",0.0421,4.3013,7.288,-1.7239,16.3881,-0.2829,-6.2429,5.5718
+MBTA campus ratio,Gaussian process,the weather detail alone,all weeks,538,"linear, week of year",0.0425,4.3374,8.1684,-2.3404,19.6668,4.6387,0.3151,9.109
+MBTA campus ratio,support vector machine,the weather detail alone,all weeks,538,"linear, week of year",0.0414,4.2264,5.4574,-3.5143,14.5363,0.9045,-2.5386,4.4541
+MBTA campus ratio,"ridge, then trees",the weather detail alone,all weeks,538,"linear, week of year",0.0389,3.9653,-0.9321,-6.0987,4.6779,1.4196,-0.7324,3.7844
+MBTA campus ratio,"ridge, then neural network",the weather detail alone,all weeks,538,"linear, week of year",0.0404,4.1269,3.0228,-3.671,10.3957,2.6319,-1.3433,6.8643
+MBTA campus ratio,"stacked, all",the weather detail alone,all weeks,538,"linear, week of year",0.038,3.8778,-3.0788,-9.5594,4.3285,1.4736,-2.2007,5.1189
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,all weeks,538,"linear, week of year",0.0384,3.9162,-2.1369,-8.8226,4.9137,2.0051,-2.1102,5.7446
+MBTA campus ratio,mean of all,the weather detail alone,all weeks,538,"linear, week of year",0.0375,3.8179,-4.5468,-12.1582,3.9367,2.096,-0.2496,4.4507
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,all weeks,538,"linear, week of year",0.0371,3.7838,-5.3831,-12.318,2.7837,0.9948,-1.8764,4.0308
+MBTA campus ratio,reference,,fully in session,233,"linear, week of year",0.0374,3.8152,0.0,0.0,0.0,,,
+MBTA campus ratio,linear,all,fully in session,233,"linear, week of year",0.0377,3.8389,0.6101,-2.3481,4.2118,,,
+MBTA campus ratio,ridge,all,fully in session,233,"linear, week of year",0.0376,3.8346,0.498,-3.1519,4.4215,,,
+MBTA campus ratio,gradient boosting,all,fully in session,233,"linear, week of year",0.0433,4.4242,15.6213,-13.3293,47.0374,,,
+MBTA campus ratio,"gradient boosting, tuned",all,fully in session,233,"linear, week of year",0.0428,4.3755,14.3766,-13.5837,44.5135,,,
+MBTA campus ratio,random forest,all,fully in session,233,"linear, week of year",0.0442,4.5239,18.1706,-6.379,43.2105,,,
+MBTA campus ratio,extra trees,all,fully in session,233,"linear, week of year",0.0479,4.9086,27.9832,-2.887,58.6001,,,
+MBTA campus ratio,neural network,all,fully in session,233,"linear, week of year",0.0375,3.8244,0.2361,-11.5227,13.6146,,,
+MBTA campus ratio,Gaussian process,all,fully in session,233,"linear, week of year",0.0389,3.9624,3.7847,-9.105,21.5799,,,
+MBTA campus ratio,support vector machine,all,fully in session,233,"linear, week of year",0.04,4.0832,6.8868,-6.6893,23.9914,,,
+MBTA campus ratio,"ridge, then trees",all,fully in session,233,"linear, week of year",0.0377,3.8453,0.7755,-6.5689,8.2273,,,
+MBTA campus ratio,"ridge, then neural network",all,fully in session,233,"linear, week of year",0.0358,3.6421,-4.4576,-14.3257,6.2382,,,
+MBTA campus ratio,"stacked, all",all,fully in session,233,"linear, week of year",0.0368,3.7521,-1.6229,-10.519,8.1172,,,
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",all,fully in session,233,"linear, week of year",0.0365,3.7168,-2.5321,-11.911,7.7902,,,
+MBTA campus ratio,mean of all,all,fully in session,233,"linear, week of year",0.0361,3.6778,-3.5376,-14.9474,9.2751,,,
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",all,fully in session,233,"linear, week of year",0.0357,3.6295,-4.7814,-14.7458,6.1308,,,
+MBTA campus ratio,linear,the index and the weather detail,fully in session,233,"linear, week of year",0.0377,3.8368,0.5569,-1.4378,2.9674,-0.0529,-3.2917,2.894
+MBTA campus ratio,ridge,the index and the weather detail,fully in session,233,"linear, week of year",0.0379,3.8654,1.2903,-2.1372,4.8756,0.7883,-2.2252,3.4414
+MBTA campus ratio,gradient boosting,the index and the weather detail,fully in session,233,"linear, week of year",0.043,4.3986,14.9679,-12.5281,45.1465,-0.5652,-3.0945,4.0934
+MBTA campus ratio,"gradient boosting, tuned",the index and the weather detail,fully in session,233,"linear, week of year",0.0434,4.4305,15.7818,-12.9644,48.8694,1.2286,-3.5177,4.2635
+MBTA campus ratio,random forest,the index and the weather detail,fully in session,233,"linear, week of year",0.0442,4.52,18.0699,-5.5352,42.7733,-0.0852,-1.2493,1.7134
+MBTA campus ratio,extra trees,the index and the weather detail,fully in session,233,"linear, week of year",0.0485,4.9652,29.424,-2.0718,61.4441,1.1257,-2.1172,3.4411
+MBTA campus ratio,neural network,the index and the weather detail,fully in session,233,"linear, week of year",0.0362,3.6867,-3.3084,-13.6673,7.1544,-3.5362,-11.863,4.6263
+MBTA campus ratio,Gaussian process,the index and the weather detail,fully in session,233,"linear, week of year",0.0398,4.0614,6.3277,-9.6498,25.6318,2.4502,-2.8869,7.7483
+MBTA campus ratio,support vector machine,the index and the weather detail,fully in session,233,"linear, week of year",0.0395,4.0265,5.4299,-8.4593,20.8397,-1.363,-5.5656,2.4243
+MBTA campus ratio,"ridge, then trees",the index and the weather detail,fully in session,233,"linear, week of year",0.0387,3.9451,3.3387,-3.1947,10.1621,2.5435,-0.5813,6.3163
+MBTA campus ratio,"ridge, then neural network",the index and the weather detail,fully in session,233,"linear, week of year",0.0358,3.6464,-4.3449,-13.6077,5.6167,0.1179,-6.6151,6.6696
+MBTA campus ratio,"stacked, all",the index and the weather detail,fully in session,233,"linear, week of year",0.0374,3.8116,-0.0921,-12.1371,14.3497,1.556,-4.4739,6.8912
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,fully in session,233,"linear, week of year",0.0366,3.7259,-2.2992,-14.3256,11.9016,0.239,-6.5347,5.3642
+MBTA campus ratio,mean of all,the index and the weather detail,fully in session,233,"linear, week of year",0.0364,3.707,-2.786,-15.4278,12.0785,0.7791,-2.2944,3.1709
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,fully in session,233,"linear, week of year",0.0356,3.6235,-4.9366,-16.2455,9.384,-0.163,-5.4885,4.3347
+MBTA campus ratio,linear,the weather detail alone,fully in session,233,"linear, week of year",0.0375,3.8258,0.2734,-1.6793,2.8029,-0.3347,-3.447,2.5465
+MBTA campus ratio,ridge,the weather detail alone,fully in session,233,"linear, week of year",0.0378,3.8544,1.0093,-2.251,4.2643,0.5087,-2.1943,3.0221
+MBTA campus ratio,gradient boosting,the weather detail alone,fully in session,233,"linear, week of year",0.0443,4.5258,18.22,-10.1287,50.0795,2.2476,-1.9197,7.5476
+MBTA campus ratio,"gradient boosting, tuned",the weather detail alone,fully in session,233,"linear, week of year",0.0432,4.4191,15.4912,-15.8703,49.8392,0.9744,-5.969,4.984
+MBTA campus ratio,random forest,the weather detail alone,fully in session,233,"linear, week of year",0.0445,4.5498,18.8313,-5.2646,43.6531,0.5592,-2.1804,4.4485
+MBTA campus ratio,extra trees,the weather detail alone,fully in session,233,"linear, week of year",0.0511,5.2436,36.4963,7.0752,66.8126,6.6517,2.0595,14.6931
+MBTA campus ratio,neural network,the weather detail alone,fully in session,233,"linear, week of year",0.0385,3.9252,2.8275,-9.6768,16.6316,2.5853,-5.2103,9.7677
+MBTA campus ratio,Gaussian process,the weather detail alone,fully in session,233,"linear, week of year",0.041,4.1806,9.3846,-8.5662,29.9057,5.3956,-2.6637,13.8142
+MBTA campus ratio,support vector machine,the weather detail alone,fully in session,233,"linear, week of year",0.04,4.0813,6.8367,-7.0977,22.6267,-0.0469,-4.5082,4.4319
+MBTA campus ratio,"ridge, then trees",the weather detail alone,fully in session,233,"linear, week of year",0.038,3.8714,1.4448,-4.8749,8.2969,0.6641,-2.2604,4.2767
+MBTA campus ratio,"ridge, then neural network",the weather detail alone,fully in session,233,"linear, week of year",0.0366,3.7319,-2.1435,-11.044,8.3174,2.4221,-2.5634,8.4475
+MBTA campus ratio,"stacked, all",the weather detail alone,fully in session,233,"linear, week of year",0.0374,3.812,-0.0811,-12.2856,14.4857,1.5672,-4.2444,6.9559
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,fully in session,233,"linear, week of year",0.0374,3.8142,-0.0256,-12.1089,14.4508,2.5717,-3.7608,7.6114
+MBTA campus ratio,mean of all,the weather detail alone,fully in session,233,"linear, week of year",0.0368,3.7486,-1.7149,-14.8826,13.7308,1.8895,-1.7203,4.8231
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,fully in session,233,"linear, week of year",0.0359,3.6563,-4.0898,-15.8824,10.2482,0.7263,-4.1583,4.8942
+MBTA campus ratio,reference,,partly in session,144,"linear, week of year",0.0424,4.3347,0.0,0.0,0.0,,,
+MBTA campus ratio,linear,all,partly in session,144,"linear, week of year",0.0443,4.5327,4.4671,-2.6495,11.5284,,,
+MBTA campus ratio,ridge,all,partly in session,144,"linear, week of year",0.0419,4.2761,-1.3256,-6.8485,3.0774,,,
+MBTA campus ratio,gradient boosting,all,partly in session,144,"linear, week of year",0.0371,3.7749,-12.6791,-26.3357,2.6497,,,
+MBTA campus ratio,"gradient boosting, tuned",all,partly in session,144,"linear, week of year",0.0355,3.6135,-16.3477,-30.2576,-2.379,,,
+MBTA campus ratio,random forest,all,partly in session,144,"linear, week of year",0.0395,4.0325,-6.8373,-22.0661,11.1343,,,
+MBTA campus ratio,extra trees,all,partly in session,144,"linear, week of year",0.0446,4.5604,5.0907,-13.102,22.5109,,,
+MBTA campus ratio,neural network,all,partly in session,144,"linear, week of year",0.0446,4.5632,5.1543,-9.9696,20.6649,,,
+MBTA campus ratio,Gaussian process,all,partly in session,144,"linear, week of year",0.0417,4.2536,-1.8332,-11.9648,6.9932,,,
+MBTA campus ratio,support vector machine,all,partly in session,144,"linear, week of year",0.0439,4.4874,3.4461,-8.65,13.9293,,,
+MBTA campus ratio,"ridge, then trees",all,partly in session,144,"linear, week of year",0.0404,4.1279,-4.6768,-11.7868,4.8466,,,
+MBTA campus ratio,"ridge, then neural network",all,partly in session,144,"linear, week of year",0.0419,4.2782,-1.2766,-12.9786,9.2546,,,
+MBTA campus ratio,"stacked, all",all,partly in session,144,"linear, week of year",0.0392,4.001,-7.5504,-13.0784,-2.2802,,,
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",all,partly in session,144,"linear, week of year",0.0395,4.0309,-6.8724,-13.4819,-0.7009,,,
+MBTA campus ratio,mean of all,all,partly in session,144,"linear, week of year",0.0379,3.8658,-10.6155,-16.5645,-3.9954,,,
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",all,partly in session,144,"linear, week of year",0.0375,3.8255,-11.5302,-17.5532,-4.3364,,,
+MBTA campus ratio,linear,the index and the weather detail,partly in session,144,"linear, week of year",0.0432,4.4194,1.9121,-0.4705,4.2897,-2.4457,-8.0882,3.9685
+MBTA campus ratio,ridge,the index and the weather detail,partly in session,144,"linear, week of year",0.0428,4.3742,0.891,-2.2059,3.3549,2.2464,-1.2703,6.4195
+MBTA campus ratio,gradient boosting,the index and the weather detail,partly in session,144,"linear, week of year",0.0379,3.8658,-10.6161,-24.9478,4.7527,2.3625,-3.5201,8.6193
+MBTA campus ratio,"gradient boosting, tuned",the index and the weather detail,partly in session,144,"linear, week of year",0.037,3.7687,-12.8209,-27.7749,2.7132,4.216,-0.9911,9.9507
+MBTA campus ratio,random forest,the index and the weather detail,partly in session,144,"linear, week of year",0.0391,3.9829,-7.9611,-22.428,8.8898,-1.2063,-3.9902,2.2175
+MBTA campus ratio,extra trees,the index and the weather detail,partly in session,144,"linear, week of year",0.0448,4.5848,5.6414,-10.1333,21.5424,0.5241,-4.8263,7.8126
+MBTA campus ratio,neural network,the index and the weather detail,partly in session,144,"linear, week of year",0.0445,4.5453,4.7516,-8.4418,15.511,-0.383,-12.3897,11.1247
+MBTA campus ratio,Gaussian process,the index and the weather detail,partly in session,144,"linear, week of year",0.0421,4.3047,-0.6781,-11.5855,9.6934,1.1767,-4.7103,7.2545
+MBTA campus ratio,support vector machine,the index and the weather detail,partly in session,144,"linear, week of year",0.043,4.3905,1.2596,-11.7327,12.6709,-2.1137,-7.3135,2.2163
+MBTA campus ratio,"ridge, then trees",the index and the weather detail,partly in session,144,"linear, week of year",0.0409,4.1761,-3.5851,-12.227,5.9786,1.1453,-3.6678,6.22
+MBTA campus ratio,"ridge, then neural network",the index and the weather detail,partly in session,144,"linear, week of year",0.0442,4.5228,4.2449,-7.3337,13.1424,5.5929,-4.8626,14.9896
+MBTA campus ratio,"stacked, all",the index and the weather detail,partly in session,144,"linear, week of year",0.0399,4.0717,-5.9493,-12.5892,-0.4707,1.7319,-4.9469,7.4258
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,partly in session,144,"linear, week of year",0.04,4.0832,-5.6877,-12.9671,0.1648,1.2722,-5.4432,7.2643
+MBTA campus ratio,mean of all,the index and the weather detail,partly in session,144,"linear, week of year",0.0381,3.8808,-10.2757,-15.5057,-4.1819,0.3801,-3.4993,4.6485
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,partly in session,144,"linear, week of year",0.0378,3.8568,-10.8195,-15.7687,-4.8696,0.8034,-4.6985,6.4501
+MBTA campus ratio,linear,the weather detail alone,partly in session,144,"linear, week of year",0.0431,4.4082,1.6581,-0.7472,3.9876,-2.6889,-8.3084,3.7862
+MBTA campus ratio,ridge,the weather detail alone,partly in session,144,"linear, week of year",0.0427,4.3668,0.7247,-2.4386,3.2533,2.0778,-1.5583,6.2666
+MBTA campus ratio,gradient boosting,the weather detail alone,partly in session,144,"linear, week of year",0.039,3.9773,-8.0869,-23.3929,8.5912,5.2589,-2.1553,12.5927
+MBTA campus ratio,"gradient boosting, tuned",the weather detail alone,partly in session,144,"linear, week of year",0.0365,3.715,-14.0392,-29.1563,1.3186,2.7596,-3.1058,8.6872
+MBTA campus ratio,random forest,the weather detail alone,partly in session,144,"linear, week of year",0.0412,4.2057,-2.9172,-18.2764,15.9342,4.2078,-1.1883,10.7124
+MBTA campus ratio,extra trees,the weather detail alone,partly in session,144,"linear, week of year",0.0477,4.8874,12.4499,-3.0321,30.3093,7.0027,-1.2158,19.3232
+MBTA campus ratio,neural network,the weather detail alone,partly in session,144,"linear, week of year",0.0455,4.6509,7.1309,-5.2603,18.8507,1.8797,-9.8859,14.8072
+MBTA campus ratio,Gaussian process,the weather detail alone,partly in session,144,"linear, week of year",0.0428,4.3679,0.7497,-10.6802,11.9756,2.6311,-3.8206,10.1278
+MBTA campus ratio,support vector machine,the weather detail alone,partly in session,144,"linear, week of year",0.0437,4.4629,2.8934,-10.5354,15.3171,-0.5343,-6.6753,6.0444
+MBTA campus ratio,"ridge, then trees",the weather detail alone,partly in session,144,"linear, week of year",0.0405,4.133,-4.5611,-13.6159,5.4717,0.1214,-4.3914,4.8955
+MBTA campus ratio,"ridge, then neural network",the weather detail alone,partly in session,144,"linear, week of year",0.0434,4.4393,2.3609,-6.1985,10.4577,3.6845,-5.1613,13.1053
+MBTA campus ratio,"stacked, all",the weather detail alone,partly in session,144,"linear, week of year",0.04,4.0787,-5.7893,-11.8071,0.0578,1.905,-4.5754,7.7574
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,partly in session,144,"linear, week of year",0.0405,4.129,-4.6519,-11.6723,1.3298,2.3843,-4.6527,8.7337
+MBTA campus ratio,mean of all,the weather detail alone,partly in session,144,"linear, week of year",0.0382,3.8941,-9.9738,-15.7076,-2.6324,0.7179,-3.6949,5.8787
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,partly in session,144,"linear, week of year",0.0379,3.8619,-10.7052,-16.04,-4.1661,0.9326,-4.3727,7.2837
+MBTA campus ratio,reference,,out of session,161,"linear, week of year",0.0389,3.9616,0.0,0.0,0.0,,,
+MBTA campus ratio,linear,all,out of session,161,"linear, week of year",0.0388,3.9541,-0.1841,-3.6318,2.8512,,,
+MBTA campus ratio,ridge,all,out of session,161,"linear, week of year",0.0379,3.8665,-2.3554,-6.0743,0.6783,,,
+MBTA campus ratio,gradient boosting,all,out of session,161,"linear, week of year",0.051,5.2341,31.3135,-16.4684,98.1469,,,
+MBTA campus ratio,"gradient boosting, tuned",all,out of session,161,"linear, week of year",0.0483,4.9501,24.359,-15.2202,81.5378,,,
+MBTA campus ratio,random forest,all,out of session,161,"linear, week of year",0.0534,5.4884,37.5262,-14.5403,104.9909,,,
+MBTA campus ratio,extra trees,all,out of session,161,"linear, week of year",0.0425,4.3372,9.2832,-14.6788,39.9167,,,
+MBTA campus ratio,neural network,all,out of session,161,"linear, week of year",0.0463,4.7358,19.0988,0.4823,38.8292,,,
+MBTA campus ratio,Gaussian process,all,out of session,161,"linear, week of year",0.042,4.2903,8.125,-6.3071,22.8697,,,
+MBTA campus ratio,support vector machine,all,out of session,161,"linear, week of year",0.0398,4.0583,2.394,-10.259,16.1434,,,
+MBTA campus ratio,"ridge, then trees",all,out of session,161,"linear, week of year",0.0373,3.7972,-4.0738,-13.4674,3.9065,,,
+MBTA campus ratio,"ridge, then neural network",all,out of session,161,"linear, week of year",0.042,4.2924,8.1786,-4.3935,21.5655,,,
+MBTA campus ratio,"stacked, all",all,out of session,161,"linear, week of year",0.0368,3.7526,-5.1784,-15.2968,5.296,,,
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",all,out of session,161,"linear, week of year",0.0376,3.8332,-3.1789,-13.6649,7.0731,,,
+MBTA campus ratio,mean of all,all,out of session,161,"linear, week of year",0.0364,3.7085,-6.2728,-18.4902,6.3,,,
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",all,out of session,161,"linear, week of year",0.0377,3.8388,-3.0413,-15.9492,9.8723,,,
+MBTA campus ratio,linear,the index and the weather detail,out of session,161,"linear, week of year",0.0393,4.0079,1.1468,-1.4046,4.1342,1.3334,-0.7078,3.5559
+MBTA campus ratio,ridge,the index and the weather detail,out of session,161,"linear, week of year",0.039,3.9754,0.342,-2.764,2.9004,2.7625,0.4951,5.4591
+MBTA campus ratio,gradient boosting,the index and the weather detail,out of session,161,"linear, week of year",0.0547,5.6256,40.8727,-10.31,112.4053,7.2797,4.2833,9.8453
+MBTA campus ratio,"gradient boosting, tuned",the index and the weather detail,out of session,161,"linear, week of year",0.0512,5.2583,31.9065,-12.0846,93.3046,6.0691,-0.6265,11.2543
+MBTA campus ratio,random forest,the index and the weather detail,out of session,161,"linear, week of year",0.0541,5.5573,39.2078,-12.4359,106.2806,1.2227,0.2139,3.9823
+MBTA campus ratio,extra trees,the index and the weather detail,out of session,161,"linear, week of year",0.0443,4.5309,14.0581,-10.0673,45.2351,4.3693,2.2558,7.4256
+MBTA campus ratio,neural network,the index and the weather detail,out of session,161,"linear, week of year",0.0469,4.8063,20.8299,3.5544,39.1847,1.4535,-4.5263,8.9769
+MBTA campus ratio,Gaussian process,the index and the weather detail,out of session,161,"linear, week of year",0.0434,4.435,11.6944,-4.537,29.2633,3.3012,-0.7087,7.2344
+MBTA campus ratio,support vector machine,the index and the weather detail,out of session,161,"linear, week of year",0.0394,4.0168,1.367,-12.0186,15.7192,-1.003,-4.4521,2.7857
+MBTA campus ratio,"ridge, then trees",the index and the weather detail,out of session,161,"linear, week of year",0.0387,3.9472,-0.3557,-9.2982,7.748,3.8761,0.4311,7.9954
+MBTA campus ratio,"ridge, then neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0432,4.4151,11.2045,-1.008,24.8546,2.7972,-3.5716,10.3947
+MBTA campus ratio,"stacked, all",the index and the weather detail,out of session,161,"linear, week of year",0.0379,3.858,-2.5645,-11.0112,6.0658,2.7566,-1.415,7.5596
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0387,3.9469,-0.3637,-9.9921,8.6873,2.9077,-0.761,7.1314
+MBTA campus ratio,mean of all,the index and the weather detail,out of session,161,"linear, week of year",0.0372,3.794,-4.1531,-15.7493,7.7787,2.2616,0.501,4.6269
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0385,3.9285,-0.8189,-12.7325,10.8152,2.2921,-1.0497,6.1908
+MBTA campus ratio,linear,the weather detail alone,out of session,161,"linear, week of year",0.0393,4.0075,1.1371,-1.4211,4.144,1.3236,-0.7464,3.5603
+MBTA campus ratio,ridge,the weather detail alone,out of session,161,"linear, week of year",0.039,3.9767,0.3746,-2.6403,2.8568,2.7959,0.4636,5.5724
+MBTA campus ratio,gradient boosting,the weather detail alone,out of session,161,"linear, week of year",0.0551,5.6633,41.7915,-9.5757,113.8181,7.9794,4.6843,11.2588
+MBTA campus ratio,"gradient boosting, tuned",the weather detail alone,out of session,161,"linear, week of year",0.0487,4.9936,25.4265,-14.5241,83.2528,0.8584,-1.9443,4.0501
+MBTA campus ratio,random forest,the weather detail alone,out of session,161,"linear, week of year",0.0553,5.6854,42.3292,-7.4389,108.8566,3.4924,1.1018,11.1547
+MBTA campus ratio,extra trees,the weather detail alone,out of session,161,"linear, week of year",0.0465,4.7622,19.7458,-4.7888,51.7362,9.5739,4.8178,16.9734
+MBTA campus ratio,neural network,the weather detail alone,out of session,161,"linear, week of year",0.044,4.4947,13.1654,-1.9076,29.3769,-4.9819,-11.9152,3.8522
+MBTA campus ratio,Gaussian process,the weather detail alone,out of session,161,"linear, week of year",0.0443,4.529,14.0109,-1.4937,31.008,5.4436,0.8851,10.3761
+MBTA campus ratio,support vector machine,the weather detail alone,out of session,161,"linear, week of year",0.0413,4.216,6.2905,-7.9922,21.9956,3.8054,-2.0658,11.1166
+MBTA campus ratio,"ridge, then trees",the weather detail alone,out of session,161,"linear, week of year",0.0387,3.9468,-0.3656,-8.9865,7.4053,3.8657,0.1138,8.2507
+MBTA campus ratio,"ridge, then neural network",the weather detail alone,out of session,161,"linear, week of year",0.0428,4.3761,10.2437,-1.2716,22.7075,1.909,-2.914,7.5348
+MBTA campus ratio,"stacked, all",the weather detail alone,out of session,161,"linear, week of year",0.0372,3.787,-4.3269,-11.4115,3.4875,0.898,-2.928,6.0572
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,out of session,161,"linear, week of year",0.0379,3.8664,-2.3565,-10.3851,5.71,0.8495,-3.7546,6.345
+MBTA campus ratio,mean of all,the weather detail alone,out of session,161,"linear, week of year",0.0378,3.8485,-2.7998,-14.6302,10.3069,3.7055,1.0244,7.398
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,out of session,161,"linear, week of year",0.0382,3.8935,-1.6868,-12.8441,11.4135,1.397,-2.3195,5.8939
+MBTA campus ratio,reference,,before the pandemic,269,"linear, week of year",0.0296,3.0012,0.0,0.0,0.0,,,
+MBTA campus ratio,linear,all,before the pandemic,269,"linear, week of year",0.0311,3.1603,5.2172,-1.1916,11.9534,,,
+MBTA campus ratio,ridge,all,before the pandemic,269,"linear, week of year",0.0292,2.9582,-1.4117,-5.5038,2.9546,,,
+MBTA campus ratio,gradient boosting,all,before the pandemic,269,"linear, week of year",0.027,2.7408,-8.5626,-23.0473,8.1061,,,
+MBTA campus ratio,"gradient boosting, tuned",all,before the pandemic,269,"linear, week of year",0.0264,2.678,-10.6283,-23.479,5.6756,,,
+MBTA campus ratio,random forest,all,before the pandemic,269,"linear, week of year",0.0292,2.96,-1.3537,-17.2792,17.4613,,,
+MBTA campus ratio,extra trees,all,before the pandemic,269,"linear, week of year",0.0264,2.6735,-10.776,-25.444,8.0269,,,
+MBTA campus ratio,neural network,all,before the pandemic,269,"linear, week of year",0.0288,2.9239,-2.5396,-14.4841,12.1435,,,
+MBTA campus ratio,Gaussian process,all,before the pandemic,269,"linear, week of year",0.0292,2.9634,-1.2435,-17.906,23.2884,,,
+MBTA campus ratio,support vector machine,all,before the pandemic,269,"linear, week of year",0.0291,2.9483,-1.7367,-19.4944,23.1794,,,
+MBTA campus ratio,"ridge, then trees",all,before the pandemic,269,"linear, week of year",0.0291,2.9577,-1.4304,-9.8446,8.1506,,,
+MBTA campus ratio,"ridge, then neural network",all,before the pandemic,269,"linear, week of year",0.0296,3.0012,-0.0024,-9.0657,11.3979,,,
+MBTA campus ratio,"stacked, all",all,before the pandemic,269,"linear, week of year",0.0254,2.5748,-14.0287,-20.4403,-6.3222,,,
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",all,before the pandemic,269,"linear, week of year",0.0252,2.5546,-14.6945,-20.4405,-8.5489,,,
+MBTA campus ratio,mean of all,all,before the pandemic,269,"linear, week of year",0.0243,2.4583,-17.8711,-24.6183,-8.9007,,,
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",all,before the pandemic,269,"linear, week of year",0.0245,2.4762,-17.2831,-23.0274,-9.8447,,,
+MBTA campus ratio,linear,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0301,3.0583,1.873,-2.3329,5.6704,-3.1784,-9.1899,2.33
+MBTA campus ratio,ridge,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0294,2.9827,-0.6083,-4.1052,2.4496,0.8149,-4.0925,5.3463
+MBTA campus ratio,gradient boosting,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0271,2.7472,-8.3517,-22.2759,8.5594,0.2306,-4.5896,5.6565
+MBTA campus ratio,"gradient boosting, tuned",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0267,2.7011,-9.868,-23.0594,6.8434,0.8508,-3.103,5.374
+MBTA campus ratio,random forest,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0292,2.9623,-1.2791,-17.3857,17.7044,0.0757,-2.1583,1.9962
+MBTA campus ratio,extra trees,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0268,2.7164,-9.363,-25.4399,10.2992,1.5837,-1.7356,5.2237
+MBTA campus ratio,neural network,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0294,2.9876,-0.4468,-8.7956,10.5433,2.1473,-6.6169,12.4378
+MBTA campus ratio,Gaussian process,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0301,3.0545,1.7476,-16.6416,28.1725,3.0288,-2.534,8.2083
+MBTA campus ratio,support vector machine,the index and the weather detail,before the pandemic,269,"linear, week of year",0.028,2.8399,-5.3006,-21.932,18.2807,-3.6269,-8.8834,1.7759
+MBTA campus ratio,"ridge, then trees",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0292,2.9597,-1.3654,-8.6068,6.9824,0.0659,-4.1457,4.425
+MBTA campus ratio,"ridge, then neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.03,3.0496,1.5893,-6.4191,10.2755,1.5917,-6.6847,10.0156
+MBTA campus ratio,"stacked, all",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0261,2.6406,-11.8605,-17.458,-5.3787,2.522,-2.0868,7.3699
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.026,2.6309,-12.1796,-16.9272,-7.0349,2.948,-1.7961,7.9269
+MBTA campus ratio,mean of all,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0246,2.4915,-16.7782,-23.5569,-8.0127,1.3308,-1.1019,4.0974
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0253,2.5597,-14.5269,-19.7495,-7.9295,3.3321,-0.6455,7.8855
+MBTA campus ratio,linear,the weather detail alone,before the pandemic,269,"linear, week of year",0.0301,3.052,1.667,-2.5696,5.4792,-3.3742,-9.4078,2.1873
+MBTA campus ratio,ridge,the weather detail alone,before the pandemic,269,"linear, week of year",0.0294,2.9829,-0.6021,-4.145,2.4673,0.8212,-4.0766,5.421
+MBTA campus ratio,gradient boosting,the weather detail alone,before the pandemic,269,"linear, week of year",0.0284,2.8848,-3.8243,-19.6186,16.0984,5.182,-2.6971,13.8488
+MBTA campus ratio,"gradient boosting, tuned",the weather detail alone,before the pandemic,269,"linear, week of year",0.0268,2.7123,-9.5001,-23.3968,8.2008,1.2624,-4.5,7.2222
+MBTA campus ratio,random forest,the weather detail alone,before the pandemic,269,"linear, week of year",0.0313,3.1773,5.7748,-12.9157,28.4863,7.2263,0.5316,13.7329
+MBTA campus ratio,extra trees,the weather detail alone,before the pandemic,269,"linear, week of year",0.0327,3.3203,10.46,-10.0426,35.724,23.8009,14.4284,34.2273
+MBTA campus ratio,neural network,the weather detail alone,before the pandemic,269,"linear, week of year",0.0303,3.0794,2.5652,-10.2114,19.1759,5.2379,-4.1262,16.0637
+MBTA campus ratio,Gaussian process,the weather detail alone,before the pandemic,269,"linear, week of year",0.0315,3.2034,6.6305,-12.8694,34.2825,7.9732,0.7141,15.2848
+MBTA campus ratio,support vector machine,the weather detail alone,before the pandemic,269,"linear, week of year",0.0297,3.0121,0.3572,-16.3107,23.7696,2.1309,-4.3085,10.4273
+MBTA campus ratio,"ridge, then trees",the weather detail alone,before the pandemic,269,"linear, week of year",0.0293,2.9752,-0.8532,-7.2597,6.9596,0.5856,-3.68,4.9342
+MBTA campus ratio,"ridge, then neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.0315,3.1964,6.4027,-1.9988,16.7308,6.4053,0.0944,12.662
+MBTA campus ratio,"stacked, all",the weather detail alone,before the pandemic,269,"linear, week of year",0.0262,2.6527,-11.4615,-17.0877,-4.6664,2.9862,-2.5305,8.86
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.026,2.6327,-12.1227,-17.3004,-6.0861,3.0147,-2.0911,8.527
+MBTA campus ratio,mean of all,the weather detail alone,before the pandemic,269,"linear, week of year",0.0253,2.5653,-14.3439,-22.3242,-3.2303,4.2947,-0.3436,9.8277
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.0254,2.5692,-14.2158,-20.6257,-5.7059,3.7082,-1.0993,9.3671
+MBTA campus ratio,reference,,after the pandemic,269,"linear, week of year",0.047,4.8102,0.0,0.0,0.0,,,
+MBTA campus ratio,linear,all,after the pandemic,269,"linear, week of year",0.047,4.8168,0.1349,-2.9386,2.9362,,,
+MBTA campus ratio,ridge,all,after the pandemic,269,"linear, week of year",0.0467,4.7757,-0.7002,-3.945,1.993,,,
+MBTA campus ratio,gradient boosting,all,after the pandemic,269,"linear, week of year",0.0564,5.8058,20.1245,-12.6291,57.7383,,,
+MBTA campus ratio,"gradient boosting, tuned",all,after the pandemic,269,"linear, week of year",0.0544,5.593,15.8391,-13.0508,48.318,,,
+MBTA campus ratio,random forest,all,after the pandemic,269,"linear, week of year",0.0582,5.9952,23.9314,-7.2579,61.1049,,,
+MBTA campus ratio,extra trees,all,after the pandemic,269,"linear, week of year",0.0586,6.0373,24.775,1.5302,48.9705,,,
+MBTA campus ratio,neural network,all,after the pandemic,269,"linear, week of year",0.0523,5.3706,11.3516,-2.0163,26.2628,,,
+MBTA campus ratio,Gaussian process,all,after the pandemic,269,"linear, week of year",0.0494,5.0639,5.1462,-3.8163,14.1724,,,
+MBTA campus ratio,support vector machine,all,after the pandemic,269,"linear, week of year",0.0502,5.1498,6.8867,-2.0818,14.8319,,,
+MBTA campus ratio,"ridge, then trees",all,after the pandemic,269,"linear, week of year",0.0457,4.6787,-2.673,-8.6097,3.9299,,,
+MBTA campus ratio,"ridge, then neural network",all,after the pandemic,269,"linear, week of year",0.0472,4.8364,0.5323,-9.1176,10.3405,,,
+MBTA campus ratio,"stacked, all",all,after the pandemic,269,"linear, week of year",0.0465,4.7629,-0.9598,-8.3664,6.883,,,
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",all,after the pandemic,269,"linear, week of year",0.0469,4.8023,-0.1604,-8.0656,8.0252,,,
+MBTA campus ratio,mean of all,all,after the pandemic,269,"linear, week of year",0.0459,4.6936,-2.3693,-11.2785,7.7296,,,
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",all,after the pandemic,269,"linear, week of year",0.0459,4.6965,-2.3099,-11.2342,7.5848,,,
+MBTA campus ratio,linear,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0474,4.853,0.8696,-0.4563,2.4258,0.7337,-1.5752,3.7515
+MBTA campus ratio,ridge,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0477,4.8828,1.4749,-1.0796,3.7721,2.1905,0.6403,4.1305
+MBTA campus ratio,gradient boosting,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0586,6.0347,24.7231,-8.8313,64.1362,3.8282,0.369,7.2464
+MBTA campus ratio,"gradient boosting, tuned",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0568,5.8404,20.8194,-10.6114,55.3318,4.2993,0.6356,6.9941
+MBTA campus ratio,random forest,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0584,6.0114,24.2563,-6.4611,61.7207,0.2622,-1.0572,2.0103
+MBTA campus ratio,extra trees,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0597,6.1541,27.1193,4.0353,51.9587,1.8788,-1.5076,5.1823
+MBTA campus ratio,neural network,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0514,5.2778,9.4756,-3.6267,21.9109,-1.6848,-9.1791,4.9814
+MBTA campus ratio,Gaussian process,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0505,5.1748,7.3911,-3.3939,18.142,2.135,-1.8655,5.9753
+MBTA campus ratio,support vector machine,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0498,5.1084,6.0468,-3.4374,14.6303,-0.7858,-3.6225,1.9531
+MBTA campus ratio,"ridge, then trees",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0473,4.8456,0.7192,-5.9705,8.4415,3.4853,1.0301,6.4297
+MBTA campus ratio,"ridge, then neural network",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0487,4.9923,3.6947,-6.5687,13.814,3.1457,-3.2037,8.7096
+MBTA campus ratio,"stacked, all",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0474,4.85,0.8091,-7.9341,10.255,1.7861,-3.0614,5.9477
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0473,4.8455,0.7166,-8.5292,10.3036,0.8784,-4.2441,5.0872
+MBTA campus ratio,mean of all,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0463,4.7436,-1.3527,-10.7127,9.4914,1.0412,-1.3529,3.2626
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,269,"linear, week of year",0.046,4.705,-2.1378,-11.6341,8.3842,0.1762,-3.7741,3.5939
+MBTA campus ratio,linear,the weather detail alone,after the pandemic,269,"linear, week of year",0.0473,4.8437,0.6805,-0.6125,2.1969,0.5449,-1.7253,3.4814
+MBTA campus ratio,ridge,the weather detail alone,after the pandemic,269,"linear, week of year",0.0476,4.8722,1.2592,-1.2431,3.4446,1.9733,0.5219,3.8853
+MBTA campus ratio,gradient boosting,the weather detail alone,after the pandemic,269,"linear, week of year",0.0593,6.1115,26.2645,-8.7521,66.2944,5.1114,1.9775,7.984
+MBTA campus ratio,"gradient boosting, tuned",the weather detail alone,after the pandemic,269,"linear, week of year",0.0551,5.6655,17.3003,-13.8908,50.9063,1.2615,-2.4959,4.1146
+MBTA campus ratio,random forest,the weather detail alone,after the pandemic,269,"linear, week of year",0.0589,6.0721,25.4738,-4.9236,62.1058,1.2446,-0.6481,4.3134
+MBTA campus ratio,extra trees,the weather detail alone,after the pandemic,269,"linear, week of year",0.0609,6.2801,29.6436,6.3724,54.5739,3.9019,-0.2982,8.618
+MBTA campus ratio,neural network,the weather detail alone,after the pandemic,269,"linear, week of year",0.0513,5.2594,9.1025,-2.2501,20.2972,-2.0199,-9.2836,5.0437
+MBTA campus ratio,Gaussian process,the weather detail alone,after the pandemic,269,"linear, week of year",0.0511,5.243,8.7716,-2.5273,20.4458,3.448,-1.5233,9.2287
+MBTA campus ratio,support vector machine,the weather detail alone,after the pandemic,269,"linear, week of year",0.0505,5.1757,7.411,-2.4595,16.9236,0.4905,-3.6243,4.5962
+MBTA campus ratio,"ridge, then trees",the weather detail alone,after the pandemic,269,"linear, week of year",0.0465,4.7628,-0.9634,-7.7842,6.6003,1.7565,-0.7366,4.607
+MBTA campus ratio,"ridge, then neural network",the weather detail alone,after the pandemic,269,"linear, week of year",0.0478,4.8916,1.6527,-6.9127,10.8206,1.1145,-3.6825,6.265
+MBTA campus ratio,"stacked, all",the weather detail alone,after the pandemic,269,"linear, week of year",0.047,4.8126,0.0481,-8.4401,10.0205,1.0177,-3.6336,5.4165
+MBTA campus ratio,"stacked: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,269,"linear, week of year",0.0477,4.8864,1.548,-7.212,10.6103,1.7112,-3.7457,6.0345
+MBTA campus ratio,mean of all,the weather detail alone,after the pandemic,269,"linear, week of year",0.0465,4.7643,-0.9331,-10.6346,10.365,1.4711,-1.2255,4.1022
+MBTA campus ratio,"mean: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,269,"linear, week of year",0.046,4.7066,-2.104,-11.4561,8.7953,0.2108,-3.3732,3.8638
+Bluebikes total,reference,,all weeks,534,"linear, week of year",0.123,13.0895,0.0,0.0,0.0,,,
+Bluebikes total,linear,all,all weeks,534,"linear, week of year",0.1197,12.7156,-2.6926,-7.1553,2.6297,,,
+Bluebikes total,ridge,all,all weeks,534,"linear, week of year",0.1197,12.7172,-2.6809,-7.1253,2.6176,,,
+Bluebikes total,gradient boosting,all,all weeks,534,"linear, week of year",0.1623,17.6242,31.961,14.1233,46.9175,,,
+Bluebikes total,"gradient boosting, tuned",all,all weeks,534,"linear, week of year",0.1563,16.9139,27.0369,11.456,40.7227,,,
+Bluebikes total,random forest,all,all weeks,534,"linear, week of year",0.213,23.7382,73.1554,51.0263,94.0867,,,
+Bluebikes total,extra trees,all,all weeks,534,"linear, week of year",0.1783,19.5149,44.9243,21.4934,65.2679,,,
+Bluebikes total,neural network,all,all weeks,534,"linear, week of year",0.1086,11.4735,-11.7008,-20.076,-3.3681,,,
+Bluebikes total,Gaussian process,all,all weeks,534,"linear, week of year",0.1154,12.2292,-6.2083,-20.5135,7.6648,,,
+Bluebikes total,support vector machine,all,all weeks,534,"linear, week of year",0.1542,16.6727,25.358,-11.0669,61.5374,,,
+Bluebikes total,"ridge, then trees",all,all weeks,534,"linear, week of year",0.106,11.1788,-13.8526,-18.3352,-8.3785,,,
+Bluebikes total,"ridge, then neural network",all,all weeks,534,"linear, week of year",0.1073,11.3281,-12.7615,-19.7407,-6.4541,,,
+Bluebikes total,"stacked, all",all,all weeks,534,"linear, week of year",0.1002,10.5437,-18.5096,-26.0866,-11.88,,,
+Bluebikes total,"stacked: ridge, tuned trees, neural network",all,all weeks,534,"linear, week of year",0.1016,10.6948,-17.3996,-23.6986,-11.9643,,,
+Bluebikes total,mean of all,all,all weeks,534,"linear, week of year",0.1146,12.1455,-6.8147,-21.4928,7.8783,,,
+Bluebikes total,"mean: ridge, tuned trees, neural network",all,all weeks,534,"linear, week of year",0.1078,11.3875,-12.328,-20.9656,-4.6761,,,
+Bluebikes total,linear,the index and the weather detail,all weeks,534,"linear, week of year",0.1164,12.343,-5.3842,-9.8179,-0.6865,-2.7661,-5.5724,-0.3078
+Bluebikes total,ridge,the index and the weather detail,all weeks,534,"linear, week of year",0.116,12.3029,-5.6741,-10.069,-0.9145,-3.0757,-5.7413,-0.8932
+Bluebikes total,gradient boosting,the index and the weather detail,all weeks,534,"linear, week of year",0.1594,17.2765,29.5542,13.5981,42.9798,-1.8239,-4.1795,1.4457
+Bluebikes total,"gradient boosting, tuned",the index and the weather detail,all weeks,534,"linear, week of year",0.158,17.1118,28.4117,12.7454,42.7702,1.0822,-2.0597,3.9127
+Bluebikes total,random forest,the index and the weather detail,all weeks,534,"linear, week of year",0.2132,23.7629,73.3178,50.9289,94.3325,0.0938,-0.9274,1.4089
+Bluebikes total,extra trees,the index and the weather detail,all weeks,534,"linear, week of year",0.1772,19.3892,44.0685,21.5277,63.104,-0.5905,-3.8379,4.4204
+Bluebikes total,neural network,the index and the weather detail,all weeks,534,"linear, week of year",0.1088,11.4956,-11.5397,-19.4763,-3.3608,0.1824,-4.2416,4.968
+Bluebikes total,Gaussian process,the index and the weather detail,all weeks,534,"linear, week of year",0.1169,12.4005,-4.9686,-19.0391,8.0182,1.3218,-2.8097,7.1763
+Bluebikes total,support vector machine,the index and the weather detail,all weeks,534,"linear, week of year",0.1518,16.3881,23.3728,-15.6672,61.337,-1.5836,-8.1123,1.1396
+Bluebikes total,"ridge, then trees",the index and the weather detail,all weeks,534,"linear, week of year",0.1038,10.9365,-15.6264,-21.1882,-9.8526,-2.059,-6.0285,2.0157
+Bluebikes total,"ridge, then neural network",the index and the weather detail,all weeks,534,"linear, week of year",0.0989,10.3967,-19.5915,-25.5555,-14.216,-7.8291,-12.4643,-2.0925
+Bluebikes total,"stacked, all",the index and the weather detail,all weeks,534,"linear, week of year",0.0969,10.1804,-21.1857,-27.7962,-15.6713,-3.2839,-7.4293,1.8052
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,all weeks,534,"linear, week of year",0.1016,10.6978,-17.3776,-23.0633,-12.059,0.0267,-2.9821,3.5962
+Bluebikes total,mean of all,the index and the weather detail,all weeks,534,"linear, week of year",0.1133,11.9981,-7.8839,-22.2041,5.3819,-1.1474,-2.9636,1.6415
+Bluebikes total,"mean: ridge, tuned trees, neural network",the index and the weather detail,all weeks,534,"linear, week of year",0.1083,11.441,-11.9376,-20.6111,-4.5737,0.4453,-1.6484,2.747
+Bluebikes total,linear,the weather detail alone,all weeks,534,"linear, week of year",0.1202,12.7714,-2.29,-7.9705,3.7226,0.4138,-3.4481,4.4245
+Bluebikes total,ridge,the weather detail alone,all weeks,534,"linear, week of year",0.1198,12.7285,-2.5997,-8.2798,3.3424,0.0834,-3.6839,3.8664
+Bluebikes total,gradient boosting,the weather detail alone,all weeks,534,"linear, week of year",0.1651,17.9484,34.1986,16.6626,48.3333,1.6957,-1.4982,6.2779
+Bluebikes total,"gradient boosting, tuned",the weather detail alone,all weeks,534,"linear, week of year",0.1663,18.0916,35.1848,17.7641,50.2323,6.4138,1.9773,11.1153
+Bluebikes total,random forest,the weather detail alone,all weeks,534,"linear, week of year",0.2208,24.7133,79.5367,57.3666,101.6232,3.6853,0.6445,7.7059
+Bluebikes total,extra trees,the weather detail alone,all weeks,534,"linear, week of year",0.1854,20.3663,50.695,29.5348,69.6565,3.9819,-1.8651,12.3079
+Bluebikes total,neural network,the weather detail alone,all weeks,534,"linear, week of year",0.1158,12.2797,-5.8421,-14.8476,4.1529,6.635,0.9475,13.3975
+Bluebikes total,Gaussian process,the weather detail alone,all weeks,534,"linear, week of year",0.1341,14.355,9.0464,-10.9139,28.2371,16.2645,8.434,21.3402
+Bluebikes total,support vector machine,the weather detail alone,all weeks,534,"linear, week of year",0.1571,17.0086,27.6953,-9.7579,64.3761,1.8646,-2.6614,7.6657
+Bluebikes total,"ridge, then trees",the weather detail alone,all weeks,534,"linear, week of year",0.1093,11.5475,-11.1613,-17.1676,-4.3221,3.1241,-1.9835,8.7632
+Bluebikes total,"ridge, then neural network",the weather detail alone,all weeks,534,"linear, week of year",0.1055,11.1287,-14.2193,-20.9402,-8.4385,-1.6711,-6.9707,4.8315
+Bluebikes total,"stacked, all",the weather detail alone,all weeks,534,"linear, week of year",0.1011,10.6414,-17.7918,-24.9135,-12.0978,0.8808,-4.1782,7.2022
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the weather detail alone,all weeks,534,"linear, week of year",0.1061,11.1968,-13.7208,-19.156,-8.2969,4.4537,0.3838,9.7482
+Bluebikes total,mean of all,the weather detail alone,all weeks,534,"linear, week of year",0.1195,12.6946,-2.844,-17.564,10.5968,4.261,1.0155,9.557
+Bluebikes total,"mean: ridge, tuned trees, neural network",the weather detail alone,all weeks,534,"linear, week of year",0.1134,12.0035,-7.8446,-17.3435,-0.1044,5.1138,1.8991,9.1981
+Bluebikes total,reference,,fully in session,231,"linear, week of year",0.1251,13.3269,0.0,0.0,0.0,,,
+Bluebikes total,linear,all,fully in session,231,"linear, week of year",0.1136,12.0353,-9.1619,-14.3637,-0.0991,,,
+Bluebikes total,ridge,all,fully in session,231,"linear, week of year",0.1134,12.0026,-9.3954,-14.7014,-0.1984,,,
+Bluebikes total,gradient boosting,all,fully in session,231,"linear, week of year",0.1887,20.7672,50.8275,22.1942,70.7892,,,
+Bluebikes total,"gradient boosting, tuned",all,fully in session,231,"linear, week of year",0.1793,19.6432,43.3531,22.085,57.6296,,,
+Bluebikes total,random forest,all,fully in session,231,"linear, week of year",0.228,25.6066,82.2328,49.5826,104.5335,,,
+Bluebikes total,extra trees,all,fully in session,231,"linear, week of year",0.2055,22.8177,64.2857,25.7746,86.439,,,
+Bluebikes total,neural network,all,fully in session,231,"linear, week of year",0.1043,10.9897,-16.657,-29.2004,-6.3894,,,
+Bluebikes total,Gaussian process,all,fully in session,231,"linear, week of year",0.123,13.0923,-1.6562,-30.7914,16.608,,,
+Bluebikes total,support vector machine,all,fully in session,231,"linear, week of year",0.1884,20.7339,50.6075,-20.9582,92.9446,,,
+Bluebikes total,"ridge, then trees",all,fully in session,231,"linear, week of year",0.1053,11.1081,-15.8049,-20.6598,-7.9634,,,
+Bluebikes total,"ridge, then neural network",all,fully in session,231,"linear, week of year",0.109,11.5171,-12.8674,-25.4004,-5.5457,,,
+Bluebikes total,"stacked, all",all,fully in session,231,"linear, week of year",0.1026,10.8019,-18.0105,-32.8258,-8.984,,,
+Bluebikes total,"stacked: ridge, tuned trees, neural network",all,fully in session,231,"linear, week of year",0.1006,10.5821,-19.5979,-31.3426,-13.0641,,,
+Bluebikes total,mean of all,all,fully in session,231,"linear, week of year",0.1304,13.927,4.2214,-23.4616,21.3752,,,
+Bluebikes total,"mean: ridge, tuned trees, neural network",all,fully in session,231,"linear, week of year",0.1149,12.1797,-8.1325,-24.7575,0.9681,,,
+Bluebikes total,linear,the index and the weather detail,fully in session,231,"linear, week of year",0.1131,11.9734,-9.6038,-15.3649,-0.3672,-0.4865,-3.1437,3.2286
+Bluebikes total,ridge,the index and the weather detail,fully in session,231,"linear, week of year",0.1123,11.8806,-10.2667,-15.9101,-1.0293,-0.9617,-3.535,2.6161
+Bluebikes total,gradient boosting,the index and the weather detail,fully in session,231,"linear, week of year",0.1804,19.7751,44.2341,20.1055,62.5347,-4.3715,-6.168,-0.2633
+Bluebikes total,"gradient boosting, tuned",the index and the weather detail,fully in session,231,"linear, week of year",0.1819,19.9473,45.3825,23.1335,59.3338,1.4156,-2.9585,4.8714
+Bluebikes total,random forest,the index and the weather detail,fully in session,231,"linear, week of year",0.2258,25.3328,80.4886,49.0391,102.5565,-0.9571,-1.9343,0.7424
+Bluebikes total,extra trees,the index and the weather detail,fully in session,231,"linear, week of year",0.1988,21.9927,58.8983,23.8417,79.4634,-3.2793,-6.0519,2.1709
+Bluebikes total,neural network,the index and the weather detail,fully in session,231,"linear, week of year",0.1045,11.0109,-16.5042,-28.2884,-5.4037,0.1833,-3.9717,7.0648
+Bluebikes total,Gaussian process,the index and the weather detail,fully in session,231,"linear, week of year",0.1221,12.9887,-2.3886,-30.797,14.5069,-0.7448,-4.1022,8.3779
+Bluebikes total,support vector machine,the index and the weather detail,fully in session,231,"linear, week of year",0.1872,20.5888,49.646,-26.0529,93.8286,-0.6384,-10.5148,0.9105
+Bluebikes total,"ridge, then trees",the index and the weather detail,fully in session,231,"linear, week of year",0.1053,11.109,-15.7985,-22.7114,-6.3644,0.0076,-5.4617,8.0166
+Bluebikes total,"ridge, then neural network",the index and the weather detail,fully in session,231,"linear, week of year",0.1032,10.8741,-17.49,-26.4114,-10.6819,-5.3052,-11.7034,6.8111
+Bluebikes total,"stacked, all",the index and the weather detail,fully in session,231,"linear, week of year",0.0996,10.4676,-20.4256,-31.1229,-13.4421,-2.9456,-8.8606,8.6655
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,fully in session,231,"linear, week of year",0.1003,10.5467,-19.8538,-29.1407,-13.5681,-0.3183,-3.5425,6.2835
+Bluebikes total,mean of all,the index and the weather detail,fully in session,231,"linear, week of year",0.1279,13.6431,2.227,-23.4694,18.0115,-1.9136,-3.9031,3.085
+Bluebikes total,"mean: ridge, tuned trees, neural network",the index and the weather detail,fully in session,231,"linear, week of year",0.1161,12.3111,-7.197,-22.8246,1.576,1.0182,-1.4928,5.0412
+Bluebikes total,linear,the weather detail alone,fully in session,231,"linear, week of year",0.1184,12.5689,-5.3638,-13.4814,7.3509,4.1812,-1.1551,13.4942
+Bluebikes total,ridge,the weather detail alone,fully in session,231,"linear, week of year",0.1175,12.4693,-6.0716,-13.9613,6.6338,3.6685,-1.5951,12.8759
+Bluebikes total,gradient boosting,the weather detail alone,fully in session,231,"linear, week of year",0.1846,20.2771,47.5773,20.767,65.5151,-2.1549,-6.7006,2.8731
+Bluebikes total,"gradient boosting, tuned",the weather detail alone,fully in session,231,"linear, week of year",0.1872,20.5877,49.6387,24.8019,64.4086,4.3847,-2.7192,8.216
+Bluebikes total,random forest,the weather detail alone,fully in session,231,"linear, week of year",0.2297,25.824,83.6153,53.8289,107.9605,0.7586,-2.4487,7.2488
+Bluebikes total,extra trees,the weather detail alone,fully in session,231,"linear, week of year",0.2001,22.1505,59.9315,27.2722,79.167,-2.6504,-6.9008,7.3199
+Bluebikes total,neural network,the weather detail alone,fully in session,231,"linear, week of year",0.1153,12.2228,-7.8251,-19.8057,6.6417,10.5971,3.6866,23.7288
+Bluebikes total,Gaussian process,the weather detail alone,fully in session,231,"linear, week of year",0.1471,15.8526,17.619,-22.5796,41.6184,19.5998,8.7323,23.3131
+Bluebikes total,support vector machine,the weather detail alone,fully in session,231,"linear, week of year",0.1888,20.7743,50.8746,-23.542,94.8697,0.1773,-8.9907,2.8053
+Bluebikes total,"ridge, then trees",the weather detail alone,fully in session,231,"linear, week of year",0.1106,11.6991,-11.5643,-20.1041,1.1194,5.0366,-2.4441,16.2431
+Bluebikes total,"ridge, then neural network",the weather detail alone,fully in session,231,"linear, week of year",0.1137,12.0376,-9.1453,-19.928,-0.1334,4.2717,-2.9345,20.1949
+Bluebikes total,"stacked, all",the weather detail alone,fully in session,231,"linear, week of year",0.1063,11.2205,-14.9963,-25.8262,-6.7289,3.6763,-4.4292,20.0711
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the weather detail alone,fully in session,231,"linear, week of year",0.1069,11.2793,-14.5741,-21.882,-6.9814,6.2483,0.4538,18.9474
+Bluebikes total,mean of all,the weather detail alone,fully in session,231,"linear, week of year",0.1333,14.2648,6.5884,-20.3672,22.374,2.2711,-1.422,11.0025
+Bluebikes total,"mean: ridge, tuned trees, neural network",the weather detail alone,fully in session,231,"linear, week of year",0.121,12.8594,-3.3037,-19.7374,5.5728,5.2562,0.9178,12.5836
+Bluebikes total,reference,,partly in session,142,"linear, week of year",0.1278,13.6292,0.0,0.0,0.0,,,
+Bluebikes total,linear,all,partly in session,142,"linear, week of year",0.1329,14.2081,3.9771,-5.2314,13.8631,,,
+Bluebikes total,ridge,all,partly in session,142,"linear, week of year",0.1335,14.2853,4.5058,-4.5821,13.9359,,,
+Bluebikes total,gradient boosting,all,partly in session,142,"linear, week of year",0.1342,14.3638,5.043,-8.8375,21.7333,,,
+Bluebikes total,"gradient boosting, tuned",all,partly in session,142,"linear, week of year",0.1402,15.0513,9.7339,-3.7509,25.6181,,,
+Bluebikes total,random forest,all,partly in session,142,"linear, week of year",0.1634,17.7545,27.9103,10.6025,49.4385,,,
+Bluebikes total,extra trees,all,partly in session,142,"linear, week of year",0.1518,16.3911,18.7959,-0.7517,45.2395,,,
+Bluebikes total,neural network,all,partly in session,142,"linear, week of year",0.115,12.1871,-9.9969,-22.0765,2.2631,,,
+Bluebikes total,Gaussian process,all,partly in session,142,"linear, week of year",0.1141,12.0825,-10.727,-21.011,2.2253,,,
+Bluebikes total,support vector machine,all,partly in session,142,"linear, week of year",0.1264,13.4776,-1.0449,-12.8996,13.9662,,,
+Bluebikes total,"ridge, then trees",all,partly in session,142,"linear, week of year",0.1227,13.0502,-3.9983,-13.8446,6.5832,,,
+Bluebikes total,"ridge, then neural network",all,partly in session,142,"linear, week of year",0.1209,12.8519,-5.3721,-16.1383,7.3279,,,
+Bluebikes total,"stacked, all",all,partly in session,142,"linear, week of year",0.1064,11.2293,-16.7075,-24.9918,-9.1282,,,
+Bluebikes total,"stacked: ridge, tuned trees, neural network",all,partly in session,142,"linear, week of year",0.1093,11.5468,-14.4761,-23.8609,-6.2494,,,
+Bluebikes total,mean of all,all,partly in session,142,"linear, week of year",0.1035,10.9065,-18.9819,-26.7059,-11.5984,,,
+Bluebikes total,"mean: ridge, tuned trees, neural network",all,partly in session,142,"linear, week of year",0.1074,11.3422,-15.9135,-25.2152,-7.2664,,,
+Bluebikes total,linear,the index and the weather detail,partly in session,142,"linear, week of year",0.124,13.2018,-2.9494,-10.4353,4.7061,-6.6615,-14.4618,-0.0713
+Bluebikes total,ridge,the index and the weather detail,partly in session,142,"linear, week of year",0.1241,13.2129,-2.8729,-10.3739,4.6764,-7.0606,-14.2081,-1.1879
+Bluebikes total,gradient boosting,the index and the weather detail,partly in session,142,"linear, week of year",0.1359,14.5569,6.3638,-7.3002,22.0461,1.2573,-4.5991,7.6157
+Bluebikes total,"gradient boosting, tuned",the index and the weather detail,partly in session,142,"linear, week of year",0.1352,14.4744,5.8001,-7.9865,21.3827,-3.5848,-10.3238,2.1576
+Bluebikes total,random forest,the index and the weather detail,partly in session,142,"linear, week of year",0.1603,17.3855,25.4537,8.5545,46.7614,-1.9205,-5.0388,1.3928
+Bluebikes total,extra trees,the index and the weather detail,partly in session,142,"linear, week of year",0.1482,15.971,15.9654,-8.0759,47.2676,-2.3826,-12.2184,5.6116
+Bluebikes total,neural network,the index and the weather detail,partly in session,142,"linear, week of year",0.1146,12.1475,-10.2728,-22.5442,2.1839,-0.3066,-7.1963,7.1306
+Bluebikes total,Gaussian process,the index and the weather detail,partly in session,142,"linear, week of year",0.1144,12.1165,-10.4897,-22.3896,4.2915,0.2659,-8.3567,10.9199
+Bluebikes total,support vector machine,the index and the weather detail,partly in session,142,"linear, week of year",0.1203,12.7878,-5.8171,-18.6489,9.2184,-4.8226,-13.6864,4.9365
+Bluebikes total,"ridge, then trees",the index and the weather detail,partly in session,142,"linear, week of year",0.1152,12.2042,-9.8772,-18.7538,-1.6292,-6.1237,-14.3622,1.3977
+Bluebikes total,"ridge, then neural network",the index and the weather detail,partly in session,142,"linear, week of year",0.1068,11.2765,-16.3749,-28.4924,-2.8064,-11.6274,-21.6325,-1.1836
+Bluebikes total,"stacked, all",the index and the weather detail,partly in session,142,"linear, week of year",0.1015,10.6865,-20.5362,-30.1433,-11.6445,-4.5967,-11.7794,1.8776
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,partly in session,142,"linear, week of year",0.1083,11.4425,-15.2088,-24.2975,-7.0193,-0.8567,-6.0969,3.9894
+Bluebikes total,mean of all,the index and the weather detail,partly in session,142,"linear, week of year",0.0996,10.4748,-22.0342,-29.8472,-14.4127,-3.7674,-8.1169,0.0162
+Bluebikes total,"mean: ridge, tuned trees, neural network",the index and the weather detail,partly in session,142,"linear, week of year",0.1047,11.0397,-18.0424,-27.4412,-9.7488,-2.5318,-7.3165,1.6773
+Bluebikes total,linear,the weather detail alone,partly in session,142,"linear, week of year",0.1294,13.8093,1.2393,-7.4679,9.99,-2.6331,-12.1862,6.1641
+Bluebikes total,ridge,the weather detail alone,partly in session,142,"linear, week of year",0.1295,13.8232,1.3349,-7.0249,9.9135,-3.0342,-11.6433,5.3959
+Bluebikes total,gradient boosting,the weather detail alone,partly in session,142,"linear, week of year",0.1437,15.4483,12.4298,-3.7134,31.7326,7.0322,-3.4549,18.9513
+Bluebikes total,"gradient boosting, tuned",the weather detail alone,partly in session,142,"linear, week of year",0.1473,15.8658,15.2556,-0.7322,35.5435,5.032,-4.8873,16.6164
+Bluebikes total,random forest,the weather detail alone,partly in session,142,"linear, week of year",0.163,17.6989,27.5405,9.8444,49.6649,-0.2891,-5.699,5.2892
+Bluebikes total,extra trees,the weather detail alone,partly in session,142,"linear, week of year",0.1563,16.9209,22.3503,-0.8674,53.0142,2.992,-6.4888,11.6893
+Bluebikes total,neural network,the weather detail alone,partly in session,142,"linear, week of year",0.121,12.8663,-5.2726,-18.0831,9.7237,5.249,-6.0135,20.6695
+Bluebikes total,Gaussian process,the weather detail alone,partly in session,142,"linear, week of year",0.1248,13.297,-2.292,-16.8047,16.9569,9.4486,-2.8361,25.7987
+Bluebikes total,support vector machine,the weather detail alone,partly in session,142,"linear, week of year",0.1332,14.251,4.2713,-10.4026,23.4974,5.3723,-6.8573,21.021
+Bluebikes total,"ridge, then trees",the weather detail alone,partly in session,142,"linear, week of year",0.1186,12.5953,-7.1541,-17.5579,5.1945,-3.2872,-13.1382,6.4504
+Bluebikes total,"ridge, then neural network",the weather detail alone,partly in session,142,"linear, week of year",0.1114,11.7831,-12.8202,-24.4904,-1.2689,-7.8709,-19.3721,3.4031
+Bluebikes total,"stacked, all",the weather detail alone,partly in session,142,"linear, week of year",0.1046,11.0274,-18.1293,-28.0166,-8.5088,-1.707,-10.0805,6.483
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the weather detail alone,partly in session,142,"linear, week of year",0.1136,12.034,-11.0656,-19.5554,-2.5212,3.9878,-2.9792,12.3629
+Bluebikes total,mean of all,the weather detail alone,partly in session,142,"linear, week of year",0.1056,11.1373,-17.355,-27.0884,-7.2007,2.0081,-5.2055,9.7366
+Bluebikes total,"mean: ridge, tuned trees, neural network",the weather detail alone,partly in session,142,"linear, week of year",0.1102,11.6518,-13.7397,-24.3048,-2.6708,2.5852,-3.8801,10.2358
+Bluebikes total,reference,,out of session,161,"linear, week of year",0.1155,12.2394,0.0,0.0,0.0,,,
+Bluebikes total,linear,all,out of session,161,"linear, week of year",0.1159,12.2841,0.3444,-4.3743,4.7984,,,
+Bluebikes total,ridge,all,out of session,161,"linear, week of year",0.1156,12.2588,0.1494,-4.6453,4.8482,,,
+Bluebikes total,gradient boosting,all,out of session,161,"linear, week of year",0.1429,15.3616,23.7624,-3.4052,53.2583,,,
+Bluebikes total,"gradient boosting, tuned",all,out of session,161,"linear, week of year",0.1323,14.1468,14.5943,-10.6767,47.8177,,,
+Bluebikes total,random forest,all,out of session,161,"linear, week of year",0.2288,25.707,98.1426,47.4356,154.763,,,
+Bluebikes total,extra trees,all,out of session,161,"linear, week of year",0.1565,16.936,35.5024,0.4512,81.8492,,,
+Bluebikes total,neural network,all,out of session,161,"linear, week of year",0.1089,11.5094,-5.6519,-24.193,16.7813,,,
+Bluebikes total,Gaussian process,all,out of session,161,"linear, week of year",0.1047,11.034,-9.3521,-26.1269,11.2315,,,
+Bluebikes total,support vector machine,all,out of session,161,"linear, week of year",0.1176,12.4798,1.8529,-18.7041,29.0389,,,
+Bluebikes total,"ridge, then trees",all,out of session,161,"linear, week of year",0.0898,9.3909,-22.2635,-29.8856,-13.3419,,,
+Bluebikes total,"ridge, then neural network",all,out of session,161,"linear, week of year",0.0908,9.51,-21.3217,-31.6255,-9.1785,,,
+Bluebikes total,"stacked, all",all,out of session,161,"linear, week of year",0.0908,9.5037,-21.3711,-33.2394,-7.7149,,,
+Bluebikes total,"stacked: ridge, tuned trees, neural network",all,out of session,161,"linear, week of year",0.0959,10.0628,-16.9607,-28.0245,-3.5982,,,
+Bluebikes total,mean of all,all,out of session,161,"linear, week of year",0.0987,10.3705,-14.5424,-27.688,1.1594,,,
+Bluebikes total,"mean: ridge, tuned trees, neural network",all,out of session,161,"linear, week of year",0.0972,10.2051,-15.8411,-26.3621,-3.3984,,,
+Bluebikes total,linear,the index and the weather detail,out of session,161,"linear, week of year",0.1141,12.0851,-1.1916,-5.8194,2.8918,-1.5307,-3.1421,-0.2138
+Bluebikes total,ridge,the index and the weather detail,out of session,161,"linear, week of year",0.114,12.0713,-1.2984,-5.9662,2.7618,-1.4457,-3.0527,-0.1556
+Bluebikes total,gradient boosting,the index and the weather detail,out of session,161,"linear, week of year",0.1457,15.685,26.187,-2.1235,57.4023,1.9591,-1.4755,5.079
+Bluebikes total,"gradient boosting, tuned",the index and the weather detail,out of session,161,"linear, week of year",0.1385,14.8519,19.9274,-5.4963,53.1723,4.6539,-0.8634,12.0165
+Bluebikes total,random forest,the index and the weather detail,out of session,161,"linear, week of year",0.2344,26.4145,103.0031,51.3749,161.3093,2.453,1.3829,3.9457
+Bluebikes total,extra trees,the index and the weather detail,out of session,161,"linear, week of year",0.1676,18.2515,45.1905,9.3239,92.7041,7.1498,1.6852,14.1814
+Bluebikes total,neural network,the index and the weather detail,out of session,161,"linear, week of year",0.1097,11.5895,-5.0297,-21.5214,15.3938,0.6595,-9.3764,12.0582
+Bluebikes total,Gaussian process,the index and the weather detail,out of session,161,"linear, week of year",0.1113,11.7747,-3.5936,-22.4068,17.9804,6.3526,-0.7824,13.1325
+Bluebikes total,support vector machine,the index and the weather detail,out of session,161,"linear, week of year",0.1154,12.2375,-0.0152,-20.9518,25.2135,-1.8341,-10.9744,7.6197
+Bluebikes total,"ridge, then trees",the index and the weather detail,out of session,161,"linear, week of year",0.0901,9.4245,-21.9979,-31.0887,-11.224,0.3417,-5.5415,5.5579
+Bluebikes total,"ridge, then neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0842,8.7857,-27.0687,-38.4149,-13.7215,-7.3045,-16.1362,0.438
+Bluebikes total,"stacked, all",the index and the weather detail,out of session,161,"linear, week of year",0.0887,9.2724,-23.2025,-34.6477,-9.859,-2.3291,-8.5493,3.3353
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0974,10.2282,-15.6601,-25.8697,-4.2172,1.5663,-5.3837,9.1413
+Bluebikes total,mean of all,the index and the weather detail,out of session,161,"linear, week of year",0.1018,10.7173,-11.8253,-26.0884,5.2469,3.1795,0.1082,6.0338
+Bluebikes total,"mean: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0995,10.4662,-13.7924,-24.1212,-1.3837,2.4344,-1.7741,7.4187
+Bluebikes total,linear,the weather detail alone,out of session,161,"linear, week of year",0.1142,12.0993,-1.0819,-5.5999,3.3112,-1.4214,-3.9871,1.0948
+Bluebikes total,ridge,the weather detail alone,out of session,161,"linear, week of year",0.1141,12.0839,-1.2013,-5.8391,3.0994,-1.3487,-4.0266,1.2633
+Bluebikes total,gradient boosting,the weather detail alone,out of session,161,"linear, week of year",0.1526,16.4813,32.1278,2.8133,63.9399,6.7593,0.6835,13.193
+Bluebikes total,"gradient boosting, tuned",the weather detail alone,out of session,161,"linear, week of year",0.1494,16.1081,29.3483,2.5429,64.5456,12.875,4.5514,23.0049
+Bluebikes total,random forest,the weather detail alone,out of session,161,"linear, week of year",0.2503,28.4379,116.7557,63.6308,176.9234,9.3938,5.5416,15.2038
+Bluebikes total,extra trees,the weather detail alone,out of session,161,"linear, week of year",0.187,20.5651,61.9719,21.211,114.218,19.5343,11.2747,31.3689
+Bluebikes total,neural network,the weather detail alone,out of session,161,"linear, week of year",0.1118,11.8266,-3.1914,-21.4137,18.7963,2.608,-6.844,13.5975
+Bluebikes total,Gaussian process,the weather detail alone,out of session,161,"linear, week of year",0.1219,12.9667,5.5934,-14.8459,30.9746,16.4875,7.8254,24.8771
+Bluebikes total,support vector machine,the weather detail alone,out of session,161,"linear, week of year",0.1227,13.0579,6.2927,-14.4732,32.4601,4.3591,-5.9897,15.7353
+Bluebikes total,"ridge, then trees",the weather detail alone,out of session,161,"linear, week of year",0.0982,10.3132,-14.9921,-23.4052,-5.4996,9.3539,1.6707,17.6195
+Bluebikes total,"ridge, then neural network",the weather detail alone,out of session,161,"linear, week of year",0.0863,9.0142,-25.2517,-34.2678,-14.9953,-4.9951,-13.6246,3.4785
+Bluebikes total,"stacked, all",the weather detail alone,out of session,161,"linear, week of year",0.0897,9.3809,-22.343,-34.4805,-8.9904,-1.236,-8.7142,5.1506
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the weather detail alone,out of session,161,"linear, week of year",0.0979,10.2848,-15.2155,-26.0257,-3.1252,2.1017,-5.2785,9.5158
+Bluebikes total,mean of all,the weather detail alone,out of session,161,"linear, week of year",0.1097,11.5899,-5.0263,-21.5166,14.4988,11.1355,4.9617,16.9933
+Bluebikes total,"mean: ridge, tuned trees, neural network",the weather detail alone,out of session,161,"linear, week of year",0.1045,11.0106,-9.5341,-21.9228,4.9518,7.4942,1.1265,13.7666
+Bluebikes total,reference,,before the pandemic,269,"linear, week of year",0.1335,14.2876,0.0,0.0,0.0,,,
+Bluebikes total,linear,all,before the pandemic,269,"linear, week of year",0.1277,13.6228,-4.3681,-10.402,4.2314,,,
+Bluebikes total,ridge,all,before the pandemic,269,"linear, week of year",0.1276,13.6047,-4.4873,-10.6138,4.0786,,,
+Bluebikes total,gradient boosting,all,before the pandemic,269,"linear, week of year",0.1685,18.3511,26.1616,-2.9367,47.4581,,,
+Bluebikes total,"gradient boosting, tuned",all,before the pandemic,269,"linear, week of year",0.1725,18.8245,29.1508,3.3082,48.0918,,,
+Bluebikes total,random forest,all,before the pandemic,269,"linear, week of year",0.2355,26.5493,76.3133,43.5566,104.885,,,
+Bluebikes total,extra trees,all,before the pandemic,269,"linear, week of year",0.2028,22.4818,51.8506,15.6432,77.7778,,,
+Bluebikes total,neural network,all,before the pandemic,269,"linear, week of year",0.1093,11.548,-18.1677,-30.1403,-7.4684,,,
+Bluebikes total,Gaussian process,all,before the pandemic,269,"linear, week of year",0.1272,13.564,-4.756,-28.6121,13.4311,,,
+Bluebikes total,support vector machine,all,before the pandemic,269,"linear, week of year",0.1876,20.6398,40.5036,-17.4215,84.5424,,,
+Bluebikes total,"ridge, then trees",all,before the pandemic,269,"linear, week of year",0.1119,11.8438,-16.1849,-21.4925,-8.461,,,
+Bluebikes total,"ridge, then neural network",all,before the pandemic,269,"linear, week of year",0.1177,12.4917,-11.8594,-22.3807,-3.9825,,,
+Bluebikes total,"stacked, all",all,before the pandemic,269,"linear, week of year",0.1054,11.1206,-21.0422,-33.3968,-11.5864,,,
+Bluebikes total,"stacked: ridge, tuned trees, neural network",all,before the pandemic,269,"linear, week of year",0.1042,10.9873,-21.9415,-31.2935,-14.6956,,,
+Bluebikes total,mean of all,all,before the pandemic,269,"linear, week of year",0.1254,13.3627,-6.084,-30.4749,14.1016,,,
+Bluebikes total,"mean: ridge, tuned trees, neural network",all,before the pandemic,269,"linear, week of year",0.1132,11.9801,-15.2729,-29.5429,-4.0813,,,
+Bluebikes total,linear,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1235,13.1439,-7.5306,-13.0991,-0.5946,-3.307,-7.6582,0.0268
+Bluebikes total,ridge,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1229,13.0727,-8.0025,-13.5696,-1.024,-3.6804,-7.8232,-0.5737
+Bluebikes total,gradient boosting,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1661,18.0723,24.3954,-1.9918,42.9466,-1.3999,-4.7381,4.9133
+Bluebikes total,"gradient boosting, tuned",the index and the weather detail,before the pandemic,269,"linear, week of year",0.1775,19.4226,32.9104,7.281,52.2326,2.911,-1.1151,7.5856
+Bluebikes total,random forest,the index and the weather detail,before the pandemic,269,"linear, week of year",0.2343,26.3977,75.4157,43.4889,104.7379,-0.5091,-1.5903,0.9217
+Bluebikes total,extra trees,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1991,22.0319,49.0945,13.8119,75.2662,-1.815,-5.1591,4.2811
+Bluebikes total,neural network,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1112,11.7621,-16.732,-27.8488,-4.2329,1.7545,-4.3796,9.8327
+Bluebikes total,Gaussian process,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1295,13.8214,-3.0601,-25.4655,13.4129,1.7805,-2.8664,12.6634
+Bluebikes total,support vector machine,the index and the weather detail,before the pandemic,269,"linear, week of year",0.1856,20.3973,38.9971,-22.8906,85.007,-1.0722,-9.6955,1.2363
+Bluebikes total,"ridge, then trees",the index and the weather detail,before the pandemic,269,"linear, week of year",0.1086,11.4766,-18.6474,-25.1474,-10.2186,-2.938,-9.2434,3.7432
+Bluebikes total,"ridge, then neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.1082,11.4273,-18.9786,-26.5257,-11.8457,-8.0771,-14.4251,1.2926
+Bluebikes total,"stacked, all",the index and the weather detail,before the pandemic,269,"linear, week of year",0.1016,10.6953,-23.9141,-32.2145,-17.3096,-3.6373,-9.0537,5.512
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.1054,11.1142,-21.0855,-27.9112,-15.0692,1.0965,-3.11,7.8905
+Bluebikes total,mean of all,the index and the weather detail,before the pandemic,269,"linear, week of year",0.124,13.2052,-7.1251,-29.6546,10.8739,-1.1085,-3.0219,4.1872
+Bluebikes total,"mean: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.1153,12.2166,-13.6933,-26.5733,-3.2786,1.8644,-0.71,6.4678
+Bluebikes total,linear,the weather detail alone,before the pandemic,269,"linear, week of year",0.126,13.4307,-5.6352,-12.6556,3.2368,-1.3249,-7.2719,4.284
+Bluebikes total,ridge,the weather detail alone,before the pandemic,269,"linear, week of year",0.1254,13.3592,-6.107,-13.053,2.82,-1.6958,-7.28,3.7978
+Bluebikes total,gradient boosting,the weather detail alone,before the pandemic,269,"linear, week of year",0.1712,18.6726,28.193,-0.0692,48.2319,1.6102,-0.9446,6.3432
+Bluebikes total,"gradient boosting, tuned",the weather detail alone,before the pandemic,269,"linear, week of year",0.1825,20.0227,36.6634,9.0998,56.3859,5.817,0.9117,9.1239
+Bluebikes total,random forest,the weather detail alone,before the pandemic,269,"linear, week of year",0.2391,27.0075,79.0193,48.0532,110.2432,1.5347,-1.1575,5.7599
+Bluebikes total,extra trees,the weather detail alone,before the pandemic,269,"linear, week of year",0.2062,22.9051,54.4339,22.378,80.3365,1.7012,-4.448,12.6562
+Bluebikes total,neural network,the weather detail alone,before the pandemic,269,"linear, week of year",0.1179,12.5083,-11.7491,-23.2109,1.3847,7.8437,-0.2907,19.2352
+Bluebikes total,Gaussian process,the weather detail alone,before the pandemic,269,"linear, week of year",0.1508,16.2739,12.9027,-19.7892,37.6072,18.5405,7.3538,25.0828
+Bluebikes total,support vector machine,the weather detail alone,before the pandemic,269,"linear, week of year",0.1896,20.873,41.9498,-18.8075,86.8512,1.0293,-5.5561,7.5187
+Bluebikes total,"ridge, then trees",the weather detail alone,before the pandemic,269,"linear, week of year",0.1126,11.9225,-15.6584,-22.4673,-6.1756,0.6282,-6.1416,8.8054
+Bluebikes total,"ridge, then neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.1132,11.9857,-15.2351,-23.8588,-8.3731,-3.83,-10.9048,5.3321
+Bluebikes total,"stacked, all",the weather detail alone,before the pandemic,269,"linear, week of year",0.1049,11.0654,-21.4143,-29.8086,-14.8632,-0.4713,-6.4704,10.1397
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.1095,11.5694,-18.0242,-23.9197,-12.5607,5.0184,-1.0025,14.3694
+Bluebikes total,mean of all,the weather detail alone,before the pandemic,269,"linear, week of year",0.129,13.7649,-3.4319,-26.956,15.1475,2.8239,0.0501,10.1059
+Bluebikes total,"mean: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.1187,12.6054,-11.1031,-24.8933,-0.4793,4.9214,1.6845,10.053
+Bluebikes total,reference,,after the pandemic,265,"linear, week of year",0.1113,11.7727,0.0,0.0,0.0,,,
+Bluebikes total,linear,all,after the pandemic,265,"linear, week of year",0.111,11.736,-0.2945,-5.9797,5.2921,,,
+Bluebikes total,ridge,all,after the pandemic,265,"linear, week of year",0.1112,11.7603,-0.0995,-5.7022,5.1982,,,
+Bluebikes total,gradient boosting,all,after the pandemic,265,"linear, week of year",0.1558,16.8618,40.0056,19.6531,61.2021,,,
+Bluebikes total,"gradient boosting, tuned",all,after the pandemic,265,"linear, week of year",0.1379,14.7835,23.8825,10.5815,38.3304,,,
+Bluebikes total,random forest,all,after the pandemic,265,"linear, week of year",0.1875,20.6183,68.4334,39.4146,98.5098,,,
+Bluebikes total,extra trees,all,after the pandemic,265,"linear, week of year",0.1493,16.1039,34.1596,13.4655,55.5625,,,
+Bluebikes total,neural network,all,after the pandemic,265,"linear, week of year",0.1079,11.3974,-3.0217,-14.5136,8.5933,,,
+Bluebikes total,Gaussian process,all,after the pandemic,265,"linear, week of year",0.102,10.736,-8.3724,-19.0216,3.9956,,,
+Bluebikes total,support vector machine,all,after the pandemic,265,"linear, week of year",0.1103,11.6662,-0.8561,-13.2631,13.5054,,,
+Bluebikes total,"ridge, then trees",all,after the pandemic,265,"linear, week of year",0.0996,10.4675,-10.5532,-18.2809,-3.517,,,
+Bluebikes total,"ridge, then neural network",all,after the pandemic,265,"linear, week of year",0.0956,10.0327,-14.0969,-23.1537,-4.7952,,,
+Bluebikes total,"stacked, all",all,after the pandemic,265,"linear, week of year",0.0947,9.9291,-14.9437,-24.6423,-6.7214,,,
+Bluebikes total,"stacked: ridge, tuned trees, neural network",all,after the pandemic,265,"linear, week of year",0.0989,10.3907,-11.1783,-20.6059,-3.2098,,,
+Bluebikes total,mean of all,all,after the pandemic,265,"linear, week of year",0.1025,10.7951,-7.893,-17.6655,0.4433,,,
+Bluebikes total,"mean: ridge, tuned trees, neural network",all,after the pandemic,265,"linear, week of year",0.1022,10.758,-8.1935,-17.2899,-0.8554,,,
+Bluebikes total,linear,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1087,11.483,-2.332,-7.7904,3.1281,-2.0435,-5.9058,1.2534
+Bluebikes total,ridge,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1087,11.4781,-2.371,-7.684,3.0963,-2.2737,-5.6207,0.7497
+Bluebikes total,gradient boosting,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1522,16.4384,36.7444,17.9108,55.7906,-2.3294,-5.3448,0.7908
+Bluebikes total,"gradient boosting, tuned",the index and the weather detail,after the pandemic,265,"linear, week of year",0.1353,14.4843,21.5375,7.3918,35.9671,-1.893,-6.7708,2.5522
+Bluebikes total,random forest,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1894,20.8564,70.2051,40.3217,101.6316,1.0519,-0.889,3.3828
+Bluebikes total,extra trees,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1518,16.3925,36.3901,14.1302,60.2493,1.6626,-4.5987,8.5803
+Bluebikes total,neural network,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1063,11.2196,-4.4573,-15.5599,6.4483,-1.4803,-8.0009,4.5376
+Bluebikes total,Gaussian process,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1026,10.803,-7.8289,-22.0261,6.5853,0.5932,-6.7344,6.9463
+Bluebikes total,support vector machine,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1069,11.2849,-3.9299,-17.7313,10.9395,-3.1003,-11.3444,4.4692
+Bluebikes total,"ridge, then trees",the index and the weather detail,after the pandemic,265,"linear, week of year",0.0986,10.364,-11.3961,-19.3628,-5.0375,-0.9423,-5.8277,3.8811
+Bluebikes total,"ridge, then neural network",the index and the weather detail,after the pandemic,265,"linear, week of year",0.0885,9.2519,-20.4957,-30.0797,-11.6677,-7.4489,-14.412,-0.9416
+Bluebikes total,"stacked, all",the index and the weather detail,after the pandemic,265,"linear, week of year",0.092,9.6338,-17.36,-27.9517,-8.1827,-2.8407,-8.8731,2.0501
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,265,"linear, week of year",0.0977,10.2604,-12.2396,-21.4564,-4.848,-1.1949,-5.8689,2.9597
+Bluebikes total,mean of all,the index and the weather detail,after the pandemic,265,"linear, week of year",0.1013,10.6581,-9.0044,-19.7363,-0.204,-1.2066,-4.8155,1.3174
+Bluebikes total,"mean: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,265,"linear, week of year",0.1008,10.6054,-9.4328,-19.0549,-1.6398,-1.3498,-4.9769,1.6281
+Bluebikes total,linear,the weather detail alone,after the pandemic,265,"linear, week of year",0.114,12.072,2.4027,-3.067,8.4139,2.7051,-2.0236,9.0964
+Bluebikes total,ridge,the weather detail alone,after the pandemic,265,"linear, week of year",0.1139,12.0604,2.3102,-3.0984,8.252,2.4121,-1.9315,8.82
+Bluebikes total,gradient boosting,the weather detail alone,after the pandemic,265,"linear, week of year",0.1586,17.1895,42.5215,22.0449,63.2328,1.797,-4.8013,10.2049
+Bluebikes total,"gradient boosting, tuned",the weather detail alone,after the pandemic,265,"linear, week of year",0.148,15.9534,32.9943,15.4846,52.4427,7.3551,-1.5043,17.6596
+Bluebikes total,random forest,the weather detail alone,after the pandemic,265,"linear, week of year",0.2007,22.2206,80.2903,46.6414,114.5851,7.0395,1.436,14.283
+Bluebikes total,extra trees,the weather detail alone,after the pandemic,265,"linear, week of year",0.1614,17.5207,45.0572,20.3761,70.2232,8.1229,-0.708,17.9223
+Bluebikes total,neural network,the weather detail alone,after the pandemic,265,"linear, week of year",0.1137,12.044,2.1788,-12.1592,16.4469,5.3625,-3.0115,14.0954
+Bluebikes total,Gaussian process,the weather detail alone,after the pandemic,265,"linear, week of year",0.1148,12.1654,3.1513,-12.0727,20.1622,12.5767,3.3165,20.6015
+Bluebikes total,support vector machine,the weather detail alone,after the pandemic,265,"linear, week of year",0.1151,12.1946,3.385,-10.597,19.3862,4.2778,-5.3348,13.806
+Bluebikes total,"ridge, then trees",the weather detail alone,after the pandemic,265,"linear, week of year",0.1058,11.156,-4.9707,-13.0347,1.7992,6.2412,0.4168,13.8343
+Bluebikes total,"ridge, then neural network",the weather detail alone,after the pandemic,265,"linear, week of year",0.0971,10.197,-12.756,-24.0658,-2.6531,1.561,-7.5598,10.0057
+Bluebikes total,"stacked, all",the weather detail alone,after the pandemic,265,"linear, week of year",0.0971,10.1956,-12.7676,-24.6371,-3.305,2.5585,-4.8301,9.0973
+Bluebikes total,"stacked: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,265,"linear, week of year",0.1026,10.8076,-7.7919,-18.252,0.8488,3.8126,-1.6259,10.4859
+Bluebikes total,mean of all,the weather detail alone,after the pandemic,265,"linear, week of year",0.1091,11.5252,-1.9912,-14.3009,9.7203,6.4076,-0.5412,13.858
+Bluebikes total,"mean: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,265,"linear, week of year",0.1076,11.3655,-3.2794,-15.3836,7.5929,5.3527,-1.0252,12.3188
+MBTA total,reference,,all weeks,538,"linear, week of year",0.0632,6.5262,0.0,0.0,0.0,,,
+MBTA total,linear,all,all weeks,538,"linear, week of year",0.0611,6.2999,-3.3631,-7.5465,1.1405,,,
+MBTA total,ridge,all,all weeks,538,"linear, week of year",0.0606,6.2454,-4.1737,-9.1131,-0.145,,,
+MBTA total,gradient boosting,all,all weeks,538,"linear, week of year",0.0657,6.7892,3.9014,-5.9976,15.8181,,,
+MBTA total,"gradient boosting, tuned",all,all weeks,538,"linear, week of year",0.062,6.3915,-2.0012,-11.8878,9.3747,,,
+MBTA total,random forest,all,all weeks,538,"linear, week of year",0.0816,8.5002,29.0439,15.1732,46.1727,,,
+MBTA total,extra trees,all,all weeks,538,"linear, week of year",0.0802,8.3498,26.8502,12.0747,48.1845,,,
+MBTA total,neural network,all,all weeks,538,"linear, week of year",0.0605,6.235,-4.3285,-13.5245,4.3439,,,
+MBTA total,Gaussian process,all,all weeks,538,"linear, week of year",0.0649,6.702,2.6086,-6.8787,12.6813,,,
+MBTA total,support vector machine,all,all weeks,538,"linear, week of year",0.0687,7.109,8.6317,-3.0507,19.1002,,,
+MBTA total,"ridge, then trees",all,all weeks,538,"linear, week of year",0.0592,6.0958,-6.4028,-12.4982,-0.5065,,,
+MBTA total,"ridge, then neural network",all,all weeks,538,"linear, week of year",0.0592,6.1029,-6.2979,-12.2075,0.5392,,,
+MBTA total,"stacked, all",all,all weeks,538,"linear, week of year",0.0556,5.715,-12.0906,-17.8878,-6.7565,,,
+MBTA total,"stacked: ridge, tuned trees, neural network",all,all weeks,538,"linear, week of year",0.0556,5.7148,-12.0936,-18.323,-6.8201,,,
+MBTA total,mean of all,all,all weeks,538,"linear, week of year",0.0562,5.7818,-11.0915,-17.5741,-5.4328,,,
+MBTA total,"mean: ridge, tuned trees, neural network",all,all weeks,538,"linear, week of year",0.0548,5.6363,-13.268,-19.2285,-8.0199,,,
+MBTA total,linear,the index and the weather detail,all weeks,538,"linear, week of year",0.0605,6.2395,-4.2621,-7.993,0.0806,-0.9302,-4.1553,2.8689
+MBTA total,ridge,the index and the weather detail,all weeks,538,"linear, week of year",0.0603,6.2193,-4.5632,-8.1927,-0.5339,-0.4064,-3.9291,4.1243
+MBTA total,gradient boosting,the index and the weather detail,all weeks,538,"linear, week of year",0.0672,6.9533,6.3303,-3.3772,18.924,2.3377,-2.8349,8.0855
+MBTA total,"gradient boosting, tuned",the index and the weather detail,all weeks,538,"linear, week of year",0.0634,6.5402,0.209,-8.8733,11.2695,2.2553,-2.7749,6.6227
+MBTA total,random forest,the index and the weather detail,all weeks,538,"linear, week of year",0.0844,8.8087,33.5342,18.7918,52.8111,3.4796,-0.699,7.3551
+MBTA total,extra trees,the index and the weather detail,all weeks,538,"linear, week of year",0.081,8.4384,28.143,13.4028,50.5034,1.0192,-2.7296,4.3518
+MBTA total,neural network,the index and the weather detail,all weeks,538,"linear, week of year",0.0626,6.4614,-0.9615,-10.2339,9.4702,3.5194,-0.8924,9.0008
+MBTA total,Gaussian process,the index and the weather detail,all weeks,538,"linear, week of year",0.0681,7.0497,7.7544,-4.0581,22.0867,5.015,-2.675,14.8825
+MBTA total,support vector machine,the index and the weather detail,all weeks,538,"linear, week of year",0.0663,6.8593,4.9397,-5.3316,15.9509,-3.3986,-7.9885,2.9587
+MBTA total,"ridge, then trees",the index and the weather detail,all weeks,538,"linear, week of year",0.0585,6.0241,-7.4722,-12.2737,-2.3031,-1.1426,-4.659,3.6721
+MBTA total,"ridge, then neural network",the index and the weather detail,all weeks,538,"linear, week of year",0.0619,6.3856,-2.088,-9.7598,7.9153,4.4928,-0.9344,10.7832
+MBTA total,"stacked, all",the index and the weather detail,all weeks,538,"linear, week of year",0.0567,5.833,-10.3255,-16.6327,-4.1876,2.008,-1.3547,5.4474
+MBTA total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,all weeks,538,"linear, week of year",0.0558,5.7348,-11.7943,-17.3866,-6.5789,0.3405,-2.4423,3.2847
+MBTA total,mean of all,the index and the weather detail,all weeks,538,"linear, week of year",0.0565,5.8155,-10.587,-17.1356,-4.5938,0.5675,-1.9119,3.2246
+MBTA total,"mean: ridge, tuned trees, neural network",the index and the weather detail,all weeks,538,"linear, week of year",0.0553,5.6866,-12.5163,-18.545,-7.0257,0.8668,-2.0727,3.8975
+MBTA total,linear,the weather detail alone,all weeks,538,"linear, week of year",0.064,6.6048,1.168,-4.5677,9.0168,4.6888,-1.4447,13.6111
+MBTA total,ridge,the weather detail alone,all weeks,538,"linear, week of year",0.0636,6.5697,0.6462,-5.0372,8.3277,5.0299,-1.7611,14.9359
+MBTA total,gradient boosting,the weather detail alone,all weeks,538,"linear, week of year",0.0708,7.3374,11.9998,2.8242,23.4868,7.7943,0.9788,14.6372
+MBTA total,"gradient boosting, tuned",the weather detail alone,all weeks,538,"linear, week of year",0.0671,6.9426,6.1721,-3.0992,16.7303,8.3402,1.5535,15.3231
+MBTA total,random forest,the weather detail alone,all weeks,538,"linear, week of year",0.0895,9.367,41.6302,26.0027,62.6601,9.7535,4.5269,14.6111
+MBTA total,extra trees,the weather detail alone,all weeks,538,"linear, week of year",0.088,9.2021,39.2438,23.1902,63.3434,9.7703,4.4961,15.1416
+MBTA total,neural network,the weather detail alone,all weeks,538,"linear, week of year",0.0696,7.2105,10.1291,-1.9359,23.3133,15.1118,7.6174,24.4396
+MBTA total,Gaussian process,the weather detail alone,all weeks,538,"linear, week of year",0.0752,7.8124,18.984,6.5227,35.12,15.9592,7.5507,26.2322
+MBTA total,support vector machine,the weather detail alone,all weeks,538,"linear, week of year",0.0729,7.557,15.2338,4.6229,27.2396,6.0776,-1.9144,18.1268
+MBTA total,"ridge, then trees",the weather detail alone,all weeks,538,"linear, week of year",0.0626,6.4648,-0.9119,-7.0038,5.908,5.8666,-0.4689,14.6289
+MBTA total,"ridge, then neural network",the weather detail alone,all weeks,538,"linear, week of year",0.0645,6.6615,2.0091,-6.6387,13.7385,8.8652,1.9058,17.4593
+MBTA total,"stacked, all",the weather detail alone,all weeks,538,"linear, week of year",0.0589,6.0696,-6.7942,-12.9957,-0.1554,6.0249,1.2512,11.888
+MBTA total,"stacked: ridge, tuned trees, neural network",the weather detail alone,all weeks,538,"linear, week of year",0.0587,6.0488,-7.1037,-13.1369,-1.5426,5.6764,1.0703,11.5153
+MBTA total,mean of all,the weather detail alone,all weeks,538,"linear, week of year",0.0606,6.243,-4.2097,-11.4721,3.112,7.7404,3.1023,13.491
+MBTA total,"mean: ridge, tuned trees, neural network",the weather detail alone,all weeks,538,"linear, week of year",0.0589,6.0658,-6.8505,-13.7371,-0.4596,7.3992,2.3242,12.6945
+MBTA total,reference,,fully in session,233,"linear, week of year",0.058,5.9725,0.0,0.0,0.0,,,
+MBTA total,linear,all,fully in session,233,"linear, week of year",0.0532,5.4632,-8.3052,-16.7051,1.7908,,,
+MBTA total,ridge,all,fully in session,233,"linear, week of year",0.0524,5.3779,-9.6997,-17.6834,-0.0451,,,
+MBTA total,gradient boosting,all,fully in session,233,"linear, week of year",0.0652,6.7421,12.4736,-2.0435,27.6464,,,
+MBTA total,"gradient boosting, tuned",all,fully in session,233,"linear, week of year",0.0642,6.6287,10.6402,-5.5188,26.7514,,,
+MBTA total,random forest,all,fully in session,233,"linear, week of year",0.069,7.1388,18.8682,2.4637,36.4201,,,
+MBTA total,extra trees,all,fully in session,233,"linear, week of year",0.0718,7.4443,23.7756,8.9441,38.3633,,,
+MBTA total,neural network,all,fully in session,233,"linear, week of year",0.0488,5.0027,-15.8481,-29.1557,3.0603,,,
+MBTA total,Gaussian process,all,fully in session,233,"linear, week of year",0.0525,5.3869,-9.5536,-23.679,8.0809,,,
+MBTA total,support vector machine,all,fully in session,233,"linear, week of year",0.0574,5.9063,-1.0772,-14.2663,14.7368,,,
+MBTA total,"ridge, then trees",all,fully in session,233,"linear, week of year",0.052,5.3425,-10.2795,-19.0709,0.2773,,,
+MBTA total,"ridge, then neural network",all,fully in session,233,"linear, week of year",0.0508,5.209,-12.4656,-23.2479,1.0341,,,
+MBTA total,"stacked, all",all,fully in session,233,"linear, week of year",0.0506,5.1892,-12.7891,-22.3348,-1.5972,,,
+MBTA total,"stacked: ridge, tuned trees, neural network",all,fully in session,233,"linear, week of year",0.0501,5.1415,-13.5709,-22.5044,-2.3441,,,
+MBTA total,mean of all,all,fully in session,233,"linear, week of year",0.0505,5.1774,-12.9832,-21.5322,-4.4453,,,
+MBTA total,"mean: ridge, tuned trees, neural network",all,fully in session,233,"linear, week of year",0.0494,5.0591,-14.9235,-23.4737,-4.3645,,,
+MBTA total,linear,the index and the weather detail,fully in session,233,"linear, week of year",0.0531,5.4563,-8.4183,-15.8153,0.0089,-0.1234,-4.3715,5.0186
+MBTA total,ridge,the index and the weather detail,fully in session,233,"linear, week of year",0.0531,5.4514,-8.4978,-15.7144,-0.3519,1.3311,-3.2482,6.9823
+MBTA total,gradient boosting,the index and the weather detail,fully in session,233,"linear, week of year",0.0638,6.5839,9.9162,-4.0959,24.3387,-2.2738,-6.8474,3.0949
+MBTA total,"gradient boosting, tuned",the index and the weather detail,fully in session,233,"linear, week of year",0.0621,6.4047,7.0155,-8.9732,23.9391,-3.2762,-8.1583,0.6134
+MBTA total,random forest,the index and the weather detail,fully in session,233,"linear, week of year",0.067,6.9322,15.5409,0.5198,31.8702,-2.7992,-7.5795,2.0225
+MBTA total,extra trees,the index and the weather detail,fully in session,233,"linear, week of year",0.0704,7.2967,21.4063,6.9189,35.4703,-1.9142,-7.7493,4.2031
+MBTA total,neural network,the index and the weather detail,fully in session,233,"linear, week of year",0.0515,5.2803,-11.2978,-24.0694,4.7423,5.4072,-1.8383,13.9224
+MBTA total,Gaussian process,the index and the weather detail,fully in session,233,"linear, week of year",0.0589,6.0717,1.6118,-15.8187,21.7632,12.3448,4.3534,21.2561
+MBTA total,support vector machine,the index and the weather detail,fully in session,233,"linear, week of year",0.0579,5.9596,-0.2107,-14.8008,18.6146,0.876,-5.2006,6.0643
+MBTA total,"ridge, then trees",the index and the weather detail,fully in session,233,"linear, week of year",0.0535,5.4983,-7.7308,-15.2745,1.1915,2.8407,-3.1875,10.1494
+MBTA total,"ridge, then neural network",the index and the weather detail,fully in session,233,"linear, week of year",0.0575,5.9201,-0.8524,-13.8382,15.4321,13.2671,3.5955,22.8006
+MBTA total,"stacked, all",the index and the weather detail,fully in session,233,"linear, week of year",0.0503,5.1573,-13.3121,-22.9582,-2.1788,-0.5997,-4.8462,3.8964
+MBTA total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,fully in session,233,"linear, week of year",0.049,5.0178,-15.6013,-22.8641,-6.9596,-2.3492,-6.6769,1.8948
+MBTA total,mean of all,the index and the weather detail,fully in session,233,"linear, week of year",0.05,5.1269,-13.8113,-21.7723,-5.5364,-0.9516,-5.5828,3.0031
+MBTA total,"mean: ridge, tuned trees, neural network",the index and the weather detail,fully in session,233,"linear, week of year",0.0486,4.9828,-16.1751,-23.6138,-7.6103,-1.4712,-6.0406,2.6311
+MBTA total,linear,the weather detail alone,fully in session,233,"linear, week of year",0.0585,6.0252,0.8569,-9.6444,13.9217,9.9919,0.82,21.9896
+MBTA total,ridge,the weather detail alone,fully in session,233,"linear, week of year",0.0582,5.9958,0.3788,-9.9335,13.3368,11.1612,1.4515,24.0508
+MBTA total,gradient boosting,the weather detail alone,fully in session,233,"linear, week of year",0.0663,6.8565,14.32,0.4164,28.001,1.6416,-4.9526,11.1073
+MBTA total,"gradient boosting, tuned",the weather detail alone,fully in session,233,"linear, week of year",0.0631,6.5089,8.7032,-7.5537,25.3915,-1.7508,-9.0518,4.5561
+MBTA total,random forest,the weather detail alone,fully in session,233,"linear, week of year",0.0718,7.4428,23.753,9.2381,39.2011,4.1094,-1.4129,12.7734
+MBTA total,extra trees,the weather detail alone,fully in session,233,"linear, week of year",0.0763,7.9283,31.5247,17.1753,45.7156,6.2606,-1.4092,17.1047
+MBTA total,neural network,the weather detail alone,fully in session,233,"linear, week of year",0.0593,6.1099,2.2331,-14.3362,22.8923,21.4863,8.8394,38.9515
+MBTA total,Gaussian process,the weather detail alone,fully in session,233,"linear, week of year",0.0685,7.0907,18.0934,-0.4429,39.2399,30.5674,18.2015,46.9279
+MBTA total,support vector machine,the weather detail alone,fully in session,233,"linear, week of year",0.0576,5.9341,-0.6255,-13.9243,17.25,0.4566,-4.518,6.2474
+MBTA total,"ridge, then trees",the weather detail alone,fully in session,233,"linear, week of year",0.0585,6.0194,0.7625,-10.3879,14.8597,12.3071,0.8321,27.4965
+MBTA total,"ridge, then neural network",the weather detail alone,fully in session,233,"linear, week of year",0.0617,6.3663,6.3941,-7.2629,23.6428,21.5455,9.8509,36.7908
+MBTA total,"stacked, all",the weather detail alone,fully in session,233,"linear, week of year",0.053,5.4384,-8.7106,-17.9244,2.5174,4.6766,-2.4593,16.2254
+MBTA total,"stacked: ridge, tuned trees, neural network",the weather detail alone,fully in session,233,"linear, week of year",0.0519,5.3297,-10.4884,-19.2607,-0.202,3.5666,-4.7165,13.8703
+MBTA total,mean of all,the weather detail alone,fully in session,233,"linear, week of year",0.0527,5.4154,-9.0874,-17.5777,0.9587,4.4772,-2.8549,12.9323
+MBTA total,"mean: ridge, tuned trees, neural network",the weather detail alone,fully in session,233,"linear, week of year",0.0513,5.2657,-11.5359,-20.1917,-1.1273,3.9819,-3.8542,13.7934
+MBTA total,reference,,partly in session,144,"linear, week of year",0.071,7.3558,0.0,0.0,0.0,,,
+MBTA total,linear,all,partly in session,144,"linear, week of year",0.0722,7.4817,1.6514,-8.7973,9.0303,,,
+MBTA total,ridge,all,partly in session,144,"linear, week of year",0.0718,7.4435,1.15,-12.1581,8.7931,,,
+MBTA total,gradient boosting,all,partly in session,144,"linear, week of year",0.0572,5.8907,-19.3604,-31.1249,-5.191,,,
+MBTA total,"gradient boosting, tuned",all,partly in session,144,"linear, week of year",0.0541,5.5539,-23.8478,-32.6961,-14.6558,,,
+MBTA total,random forest,all,partly in session,144,"linear, week of year",0.0756,7.8544,6.5276,-9.0042,32.8246,,,
+MBTA total,extra trees,all,partly in session,144,"linear, week of year",0.0782,8.1341,10.1776,-7.3053,42.9933,,,
+MBTA total,neural network,all,partly in session,144,"linear, week of year",0.0681,7.0451,-4.0829,-15.9424,8.5024,,,
+MBTA total,Gaussian process,all,partly in session,144,"linear, week of year",0.0708,7.3392,-0.2186,-10.7723,10.7241,,,
+MBTA total,support vector machine,all,partly in session,144,"linear, week of year",0.0767,7.9668,7.9952,-7.5866,20.9791,,,
+MBTA total,"ridge, then trees",all,partly in session,144,"linear, week of year",0.0724,7.5061,1.9705,-12.3586,11.3204,,,
+MBTA total,"ridge, then neural network",all,partly in session,144,"linear, week of year",0.0697,7.2207,-1.7739,-10.2575,7.1431,,,
+MBTA total,"stacked, all",all,partly in session,144,"linear, week of year",0.0601,6.1932,-15.3412,-27.0886,-9.184,,,
+MBTA total,"stacked: ridge, tuned trees, neural network",all,partly in session,144,"linear, week of year",0.0603,6.219,-14.998,-31.2748,-7.4955,,,
+MBTA total,mean of all,all,partly in session,144,"linear, week of year",0.0596,6.1448,-15.9833,-29.8271,-8.8213,,,
+MBTA total,"mean: ridge, tuned trees, neural network",all,partly in session,144,"linear, week of year",0.0593,6.1136,-16.3969,-30.2136,-9.6753,,,
+MBTA total,linear,the index and the weather detail,partly in session,144,"linear, week of year",0.0705,7.3024,-0.7014,-5.8761,3.0012,-2.3146,-9.0548,7.0276
+MBTA total,ridge,the index and the weather detail,partly in session,144,"linear, week of year",0.07,7.2485,-1.4093,-7.246,1.9384,-2.5302,-8.6981,8.7849
+MBTA total,gradient boosting,the index and the weather detail,partly in session,144,"linear, week of year",0.0645,6.6662,-9.0795,-21.5657,9.6937,12.7491,1.0443,30.1753
+MBTA total,"gradient boosting, tuned",the index and the weather detail,partly in session,144,"linear, week of year",0.0585,6.0231,-17.5992,-27.558,-8.3385,8.2053,-1.2252,19.0785
+MBTA total,random forest,the index and the weather detail,partly in session,144,"linear, week of year",0.0773,8.0393,8.941,-6.4844,35.7998,2.2656,-4.3388,7.8852
+MBTA total,extra trees,the index and the weather detail,partly in session,144,"linear, week of year",0.079,8.2217,11.3184,-7.7521,46.5699,1.0355,-8.0567,7.0901
+MBTA total,neural network,the index and the weather detail,partly in session,144,"linear, week of year",0.0692,7.1695,-2.4474,-14.3029,14.8962,1.705,-4.822,13.3671
+MBTA total,Gaussian process,the index and the weather detail,partly in session,144,"linear, week of year",0.0761,7.9086,7.2356,-9.9101,31.1592,7.4705,-7.2971,28.7483
+MBTA total,support vector machine,the index and the weather detail,partly in session,144,"linear, week of year",0.0734,7.6149,3.3965,-9.625,23.5309,-4.2583,-14.3156,13.6184
+MBTA total,"ridge, then trees",the index and the weather detail,partly in session,144,"linear, week of year",0.0677,7.002,-4.6506,-17.4676,3.2388,-6.4932,-12.7812,0.3644
+MBTA total,"ridge, then neural network",the index and the weather detail,partly in session,144,"linear, week of year",0.0707,7.328,-0.3649,-9.1924,11.2458,1.4344,-7.176,13.4069
+MBTA total,"stacked, all",the index and the weather detail,partly in session,144,"linear, week of year",0.0627,6.4693,-11.6826,-21.8527,-4.6158,4.3216,-1.8897,15.0683
+MBTA total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,partly in session,144,"linear, week of year",0.0616,6.3517,-13.2393,-24.5059,-7.5107,2.069,-2.1184,13.1829
+MBTA total,mean of all,the index and the weather detail,partly in session,144,"linear, week of year",0.061,6.2889,-14.0717,-24.5048,-6.9131,2.2754,-2.0915,12.2931
+MBTA total,"mean: ridge, tuned trees, neural network",the index and the weather detail,partly in session,144,"linear, week of year",0.0605,6.233,-14.8129,-24.9441,-8.9306,1.8947,-2.1901,11.6705
+MBTA total,linear,the weather detail alone,partly in session,144,"linear, week of year",0.0721,7.4796,1.6231,-6.5643,13.9417,-0.0278,-8.7777,17.127
+MBTA total,ridge,the weather detail alone,partly in session,144,"linear, week of year",0.0719,7.4593,1.3578,-6.8752,13.6087,0.2055,-9.2437,22.1881
+MBTA total,gradient boosting,the weather detail alone,partly in session,144,"linear, week of year",0.0678,7.0146,-4.4855,-17.3834,13.8912,18.446,3.4583,37.3068
+MBTA total,"gradient boosting, tuned",the weather detail alone,partly in session,144,"linear, week of year",0.0655,6.7688,-7.725,-18.3965,4.5789,21.1717,6.5338,38.9481
+MBTA total,random forest,the weather detail alone,partly in session,144,"linear, week of year",0.0844,8.8094,18.9486,1.5787,50.2327,11.6599,4.6705,18.6412
+MBTA total,extra trees,the weather detail alone,partly in session,144,"linear, week of year",0.0877,9.1665,23.5639,1.6117,63.7092,12.1498,1.1929,21.7261
+MBTA total,neural network,the weather detail alone,partly in session,144,"linear, week of year",0.0822,8.5639,15.7661,-3.0843,43.3157,20.6939,7.195,43.9224
+MBTA total,Gaussian process,the weather detail alone,partly in session,144,"linear, week of year",0.0842,8.7877,18.6666,0.3432,47.5227,18.9265,3.1442,44.8714
+MBTA total,support vector machine,the weather detail alone,partly in session,144,"linear, week of year",0.092,9.638,29.6365,8.3271,67.4953,20.0391,0.0844,55.8074
+MBTA total,"ridge, then trees",the weather detail alone,partly in session,144,"linear, week of year",0.0701,7.2625,-1.2247,-12.9789,8.9053,-3.1334,-8.7467,7.8791
+MBTA total,"ridge, then neural network",the weather detail alone,partly in session,144,"linear, week of year",0.071,7.3608,0.0651,-10.9526,14.5439,1.8722,-7.1085,13.634
+MBTA total,"stacked, all",the weather detail alone,partly in session,144,"linear, week of year",0.066,6.8269,-6.9585,-18.429,2.1129,9.9018,2.7298,24.1649
+MBTA total,"stacked: ridge, tuned trees, neural network",the weather detail alone,partly in session,144,"linear, week of year",0.0664,6.8614,-6.5033,-17.2337,1.4794,9.9935,2.5253,31.001
+MBTA total,mean of all,the weather detail alone,partly in session,144,"linear, week of year",0.0674,6.9762,-4.99,-16.6727,7.1579,13.0847,4.2073,34.3948
+MBTA total,"mean: ridge, tuned trees, neural network",the weather detail alone,partly in session,144,"linear, week of year",0.067,6.9328,-5.5629,-16.4422,4.8248,12.9589,3.7089,33.3302
+MBTA total,reference,,out of session,161,"linear, week of year",0.0631,6.5118,0.0,0.0,0.0,,,
+MBTA total,linear,all,out of session,161,"linear, week of year",0.061,6.2906,-3.2952,-8.2312,2.9676,,,
+MBTA total,ridge,all,out of session,161,"linear, week of year",0.0607,6.2566,-3.8024,-8.7325,2.4304,,,
+MBTA total,gradient boosting,all,out of session,161,"linear, week of year",0.073,7.5719,15.6983,-1.5568,37.7119,,,
+MBTA total,"gradient boosting, tuned",all,out of session,161,"linear, week of year",0.0652,6.738,3.3632,-11.9105,22.2464,,,
+MBTA total,random forest,all,out of session,161,"linear, week of year",0.1012,10.6522,60.4521,32.3295,97.6987,,,
+MBTA total,extra trees,all,out of session,161,"linear, week of year",0.0925,9.6934,46.6571,19.7029,84.1283,,,
+MBTA total,neural network,all,out of session,161,"linear, week of year",0.068,7.0415,7.8638,-6.841,21.1672,,,
+MBTA total,Gaussian process,all,out of session,161,"linear, week of year",0.0748,7.7642,18.5308,0.2823,38.1013,,,
+MBTA total,support vector machine,all,out of session,161,"linear, week of year",0.0758,7.8706,20.0951,-2.0199,39.3798,,,
+MBTA total,"ridge, then trees",all,out of session,161,"linear, week of year",0.0556,5.7206,-11.8184,-18.4897,-3.8015,,,
+MBTA total,"ridge, then neural network",all,out of session,161,"linear, week of year",0.0604,6.2255,-4.2666,-15.3692,8.7915,,,
+MBTA total,"stacked, all",all,out of session,161,"linear, week of year",0.0582,5.9933,-7.735,-16.9905,1.3397,,,
+MBTA total,"stacked: ridge, tuned trees, neural network",all,out of session,161,"linear, week of year",0.0585,6.0289,-7.203,-16.3,1.8348,,,
+MBTA total,mean of all,all,out of session,161,"linear, week of year",0.0607,6.2621,-3.7206,-15.3113,7.5953,,,
+MBTA total,"mean: ridge, tuned trees, neural network",all,out of session,161,"linear, week of year",0.0581,5.9792,-7.9461,-17.4158,1.523,,,
+MBTA total,linear,the index and the weather detail,out of session,161,"linear, week of year",0.0609,6.2838,-3.3969,-8.2867,3.7946,-0.1051,-3.7346,3.0864
+MBTA total,ridge,the index and the weather detail,out of session,161,"linear, week of year",0.0609,6.278,-3.4838,-8.0744,3.1915,0.3313,-3.1921,4.0062
+MBTA total,gradient boosting,the index and the weather detail,out of session,161,"linear, week of year",0.0741,7.692,17.4681,-2.1643,43.701,1.5296,-7.04,9.4234
+MBTA total,"gradient boosting, tuned",the index and the weather detail,out of session,161,"linear, week of year",0.0691,7.1544,9.5346,-7.2312,29.5376,5.9706,-2.5503,13.0951
+MBTA total,random forest,the index and the weather detail,out of session,161,"linear, week of year",0.1094,11.5597,73.3992,40.678,117.8017,8.0692,0.3582,14.0518
+MBTA total,extra trees,the index and the weather detail,out of session,161,"linear, week of year",0.0958,10.049,51.7873,24.8884,90.28,3.4981,0.0475,7.1047
+MBTA total,neural network,the index and the weather detail,out of session,161,"linear, week of year",0.0706,7.3121,11.8661,-4.1994,29.7938,3.7105,-3.4071,12.1864
+MBTA total,Gaussian process,the index and the weather detail,out of session,161,"linear, week of year",0.0728,7.5498,15.3735,-2.7221,37.1536,-2.6638,-9.0256,5.3218
+MBTA total,support vector machine,the index and the weather detail,out of session,161,"linear, week of year",0.071,7.3582,12.5465,-5.1179,29.0356,-6.2856,-12.1714,1.3809
+MBTA total,"ridge, then trees",the index and the weather detail,out of session,161,"linear, week of year",0.0565,5.8121,-10.4475,-17.5127,-1.166,1.5546,-3.201,7.7104
+MBTA total,"ridge, then neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0595,6.1333,-5.6421,-16.8101,8.6218,-1.4368,-6.0189,2.8702
+MBTA total,"stacked, all",the index and the weather detail,out of session,161,"linear, week of year",0.0597,6.1532,-5.345,-17.5816,6.8654,2.5904,-2.7566,6.8517
+MBTA total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0594,6.1217,-5.8161,-16.1664,4.9027,1.4946,-4.0693,6.0604
+MBTA total,mean of all,the index and the weather detail,out of session,161,"linear, week of year",0.0611,6.3001,-3.153,-16.587,10.9288,0.5896,-4.1349,4.8313
+MBTA total,"mean: ridge, tuned trees, neural network",the index and the weather detail,out of session,161,"linear, week of year",0.0594,6.1213,-5.8225,-17.2841,6.0161,2.307,-3.6708,7.4066
+MBTA total,linear,the weather detail alone,out of session,161,"linear, week of year",0.0637,6.5811,1.0313,-4.0786,6.6187,4.474,-1.1419,9.1655
+MBTA total,ridge,the weather detail alone,out of session,161,"linear, week of year",0.0632,6.5228,0.1632,-4.5336,6.1022,4.1224,-0.6551,8.5618
+MBTA total,gradient boosting,the weather detail alone,out of session,161,"linear, week of year",0.0792,8.2457,25.5973,5.5697,50.0459,8.5558,-2.158,18.4373
+MBTA total,"gradient boosting, tuned",the weather detail alone,out of session,161,"linear, week of year",0.0739,7.672,17.173,-0.0384,37.2057,13.3604,4.8384,22.0785
+MBTA total,random forest,the weather detail alone,out of session,161,"linear, week of year",0.1138,12.0559,80.4342,46.7931,126.935,12.4536,3.407,20.2358
+MBTA total,extra trees,the weather detail alone,out of session,161,"linear, week of year",0.1029,10.8395,63.1323,33.5689,103.9986,11.2339,4.9589,19.2221
+MBTA total,neural network,the weather detail alone,out of session,161,"linear, week of year",0.0712,7.3798,12.8654,-4.6611,28.6523,4.6369,-3.7198,12.124
+MBTA total,Gaussian process,the weather detail alone,out of session,161,"linear, week of year",0.076,7.8928,20.42,-1.1129,43.3348,1.5938,-7.3083,11.1688
+MBTA total,support vector machine,the weather detail alone,out of session,161,"linear, week of year",0.0732,7.5908,15.977,-2.1176,32.3433,-3.4291,-10.3381,5.5188
+MBTA total,"ridge, then trees",the weather detail alone,out of session,161,"linear, week of year",0.0614,6.3346,-2.6396,-10.1744,5.4251,10.4089,3.0364,16.7968
+MBTA total,"ridge, then neural network",the weather detail alone,out of session,161,"linear, week of year",0.0622,6.4213,-1.3475,-13.4804,14.005,3.0492,-4.0684,10.3455
+MBTA total,"stacked, all",the weather detail alone,out of session,161,"linear, week of year",0.0604,6.2219,-4.3201,-14.7498,5.0895,3.7012,-2.0962,8.4323
+MBTA total,"stacked: ridge, tuned trees, neural network",the weather detail alone,out of session,161,"linear, week of year",0.0607,6.2582,-3.7788,-14.6757,5.7658,3.69,-2.2368,7.8678
+MBTA total,mean of all,the weather detail alone,out of session,161,"linear, week of year",0.0645,6.6643,2.268,-12.4861,16.5848,6.22,-0.4988,11.2735
+MBTA total,"mean: ridge, tuned trees, neural network",the weather detail alone,out of session,161,"linear, week of year",0.0613,6.3227,-2.8166,-15.8658,8.7746,5.5723,-1.3868,10.4803
+MBTA total,reference,,before the pandemic,269,"linear, week of year",0.0525,5.3936,0.0,0.0,0.0,,,
+MBTA total,linear,all,before the pandemic,269,"linear, week of year",0.0487,4.9928,-7.2533,-14.454,1.4025,,,
+MBTA total,ridge,all,before the pandemic,269,"linear, week of year",0.0475,4.8685,-9.507,-15.7655,-2.7373,,,
+MBTA total,gradient boosting,all,before the pandemic,269,"linear, week of year",0.0526,5.3987,0.0925,-21.5325,20.0812,,,
+MBTA total,"gradient boosting, tuned",all,before the pandemic,269,"linear, week of year",0.0516,5.2954,-1.7739,-22.8205,17.9079,,,
+MBTA total,random forest,all,before the pandemic,269,"linear, week of year",0.0636,6.5638,21.0209,-0.435,40.8641,,,
+MBTA total,extra trees,all,before the pandemic,269,"linear, week of year",0.0643,6.6397,22.3753,1.1801,41.5458,,,
+MBTA total,neural network,all,before the pandemic,269,"linear, week of year",0.0477,4.8858,-9.194,-26.8909,11.5357,,,
+MBTA total,Gaussian process,all,before the pandemic,269,"linear, week of year",0.0532,5.4632,1.2571,-13.2576,17.6583,,,
+MBTA total,support vector machine,all,before the pandemic,269,"linear, week of year",0.0553,5.6889,5.3266,-8.5153,21.3752,,,
+MBTA total,"ridge, then trees",all,before the pandemic,269,"linear, week of year",0.0435,4.4462,-17.1888,-24.1367,-8.7431,,,
+MBTA total,"ridge, then neural network",all,before the pandemic,269,"linear, week of year",0.0463,4.7391,-11.857,-20.9134,-1.4284,,,
+MBTA total,"stacked, all",all,before the pandemic,269,"linear, week of year",0.0424,4.3284,-19.3378,-29.3607,-8.645,,,
+MBTA total,"stacked: ridge, tuned trees, neural network",all,before the pandemic,269,"linear, week of year",0.0424,4.335,-19.217,-28.8804,-8.0669,,,
+MBTA total,mean of all,all,before the pandemic,269,"linear, week of year",0.0429,4.3792,-18.4095,-27.5218,-9.1891,,,
+MBTA total,"mean: ridge, tuned trees, neural network",all,before the pandemic,269,"linear, week of year",0.0418,4.2673,-20.452,-29.7102,-9.9443,,,
+MBTA total,linear,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0494,5.0645,-5.9538,-11.6689,-0.4772,1.4012,-5.1247,8.5126
+MBTA total,ridge,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0491,5.0348,-6.4914,-12.1072,-0.969,3.3324,-2.0297,9.6357
+MBTA total,gradient boosting,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0539,5.5404,2.6508,-16.5479,21.2627,2.556,-4.3216,12.991
+MBTA total,"gradient boosting, tuned",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0532,5.4598,1.1955,-19.6375,20.7676,3.0231,-3.9713,11.1034
+MBTA total,random forest,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0635,6.5553,20.8693,-0.4152,41.2558,-0.1252,-6.2711,6.5825
+MBTA total,extra trees,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0638,6.5922,21.5268,-0.2466,42.0713,-0.6934,-7.5507,5.6225
+MBTA total,neural network,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0508,5.2086,-3.3433,-19.6777,16.2781,6.4431,0.5094,13.7751
+MBTA total,Gaussian process,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0623,6.4328,18.6783,-1.5161,37.9974,17.2049,2.4517,32.7887
+MBTA total,support vector machine,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0541,5.5573,2.9555,-12.8335,22.9324,-2.2511,-12.3974,8.942
+MBTA total,"ridge, then trees",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0449,4.5884,-14.5981,-21.2604,-6.4003,3.1285,-3.4006,10.5911
+MBTA total,"ridge, then neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.0526,5.3985,0.0883,-12.1493,13.9287,13.5521,1.6513,24.6545
+MBTA total,"stacked, all",the index and the weather detail,before the pandemic,269,"linear, week of year",0.045,4.6013,-14.3634,-25.1663,-3.6593,6.1669,-0.7055,14.4384
+MBTA total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.043,4.3984,-18.0594,-25.7328,-9.975,1.433,-4.2015,7.9461
+MBTA total,mean of all,the index and the weather detail,before the pandemic,269,"linear, week of year",0.0443,4.527,-15.7167,-25.6101,-6.3366,3.3004,-2.0232,8.9511
+MBTA total,"mean: ridge, tuned trees, neural network",the index and the weather detail,before the pandemic,269,"linear, week of year",0.043,4.3918,-18.1807,-26.5222,-9.6263,2.8553,-3.0425,9.1991
+MBTA total,linear,the weather detail alone,before the pandemic,269,"linear, week of year",0.0527,5.4077,0.255,-11.5321,13.9913,8.0955,-6.6399,25.61
+MBTA total,ridge,the weather detail alone,before the pandemic,269,"linear, week of year",0.0525,5.3943,0.0141,-11.865,13.9591,10.5215,-3.8482,28.6413
+MBTA total,gradient boosting,the weather detail alone,before the pandemic,269,"linear, week of year",0.0578,5.9458,9.9476,-9.2795,28.5458,9.8461,-1.7482,27.945
+MBTA total,"gradient boosting, tuned",the weather detail alone,before the pandemic,269,"linear, week of year",0.0577,5.9407,9.8577,-9.4521,28.2435,11.8417,3.5502,25.0304
+MBTA total,random forest,the weather detail alone,before the pandemic,269,"linear, week of year",0.0682,7.0554,29.7814,8.6913,49.7531,7.2389,-0.5052,17.6388
+MBTA total,extra trees,the weather detail alone,before the pandemic,269,"linear, week of year",0.0703,7.2875,33.9046,13.3394,54.9938,9.4213,0.0121,22.256
+MBTA total,neural network,the weather detail alone,before the pandemic,269,"linear, week of year",0.0576,5.93,9.6636,-10.9046,32.6675,20.767,7.9711,36.3679
+MBTA total,Gaussian process,the weather detail alone,before the pandemic,269,"linear, week of year",0.0683,7.0672,29.9917,10.6974,50.1119,28.3779,13.6663,43.5869
+MBTA total,support vector machine,the weather detail alone,before the pandemic,269,"linear, week of year",0.0625,6.4524,19.0287,-1.3576,42.0341,13.0092,-3.5949,34.3904
+MBTA total,"ridge, then trees",the weather detail alone,before the pandemic,269,"linear, week of year",0.0511,5.2408,-2.7617,-14.409,9.7046,17.4218,4.4385,33.1839
+MBTA total,"ridge, then neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.0528,5.4233,0.5372,-11.4355,13.8611,14.0614,2.5877,25.8915
+MBTA total,"stacked, all",the weather detail alone,before the pandemic,269,"linear, week of year",0.0459,4.6995,-12.5772,-22.7851,-1.9862,8.3814,-1.3195,20.9366
+MBTA total,"stacked: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.0462,4.7234,-12.1426,-21.5455,-2.0314,8.7573,-2.2066,22.9545
+MBTA total,mean of all,the weather detail alone,before the pandemic,269,"linear, week of year",0.0483,4.9505,-8.0194,-20.2751,4.4009,12.7344,2.6191,25.3733
+MBTA total,"mean: ridge, tuned trees, neural network",the weather detail alone,before the pandemic,269,"linear, week of year",0.0466,4.7752,-11.2025,-21.7939,-0.163,11.6276,1.031,24.1739
+MBTA total,reference,,after the pandemic,269,"linear, week of year",0.0723,7.5028,0.0,0.0,0.0,,,
+MBTA total,linear,all,after the pandemic,269,"linear, week of year",0.0714,7.396,-1.3739,-6.1343,4.5538,,,
+MBTA total,ridge,all,after the pandemic,269,"linear, week of year",0.0713,7.3879,-1.478,-7.2809,3.6939,,,
+MBTA total,gradient boosting,all,after the pandemic,269,"linear, week of year",0.0766,7.9591,5.8544,-4.8162,22.2499,,,
+MBTA total,"gradient boosting, tuned",all,after the pandemic,269,"linear, week of year",0.0708,7.338,-2.1212,-12.5345,12.8826,,,
+MBTA total,random forest,all,after the pandemic,269,"linear, week of year",0.0963,10.1066,33.0793,14.5907,60.965,,,
+MBTA total,extra trees,all,after the pandemic,269,"linear, week of year",0.0934,9.7938,29.1471,9.6682,61.577,,,
+MBTA total,neural network,all,after the pandemic,269,"linear, week of year",0.071,7.3582,-1.8604,-11.6829,7.7795,,,
+MBTA total,Gaussian process,all,after the pandemic,269,"linear, week of year",0.0747,7.7609,3.314,-9.3327,15.8855,,,
+MBTA total,support vector machine,all,after the pandemic,269,"linear, week of year",0.0798,8.3096,10.3343,-6.1486,23.5605,,,
+MBTA total,"ridge, then trees",all,after the pandemic,269,"linear, week of year",0.0715,7.4104,-1.189,-8.3203,7.6023,,,
+MBTA total,"ridge, then neural network",all,after the pandemic,269,"linear, week of year",0.0698,7.2313,-3.4958,-11.2245,6.7043,,,
+MBTA total,"stacked, all",all,after the pandemic,269,"linear, week of year",0.0662,6.8437,-8.5005,-14.6426,-1.9443,,,
+MBTA total,"stacked: ridge, tuned trees, neural network",all,after the pandemic,269,"linear, week of year",0.0662,6.839,-8.5611,-15.6617,-2.1278,,,
+MBTA total,mean of all,all,after the pandemic,269,"linear, week of year",0.0669,6.9237,-7.466,-15.7552,0.0812,,,
+MBTA total,"mean: ridge, tuned trees, neural network",all,after the pandemic,269,"linear, week of year",0.0653,6.7502,-9.7103,-16.8085,-3.0138,,,
+MBTA total,linear,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0699,7.2401,-3.3821,-8.2254,3.0502,-2.0361,-5.4073,2.0657
+MBTA total,ridge,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0698,7.2261,-3.5621,-8.056,2.0767,-2.1153,-5.9411,3.5619
+MBTA total,gradient boosting,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0783,8.144,8.2199,-3.307,27.277,2.2347,-4.762,9.5468
+MBTA total,"gradient boosting, tuned",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0721,7.4783,-0.315,-9.5386,13.5352,1.8453,-5.1774,7.5495
+MBTA total,random forest,the index and the weather detail,after the pandemic,269,"linear, week of year",0.1011,10.6393,39.7501,19.8028,71.1356,5.0127,-0.3983,9.2319
+MBTA total,extra trees,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0951,9.9806,31.4974,12.1955,65.8074,1.8199,-2.7072,5.5592
+MBTA total,neural network,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0725,7.5239,0.2715,-11.0049,14.1538,2.1724,-3.233,9.646
+MBTA total,Gaussian process,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0734,7.6213,1.5229,-11.5275,20.0845,-1.7336,-7.7608,6.7677
+MBTA total,support vector machine,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0767,7.9682,5.9709,-7.0937,19.6988,-3.9547,-8.5424,2.8638
+MBTA total,"ridge, then trees",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0695,7.1978,-3.9278,-9.8625,3.8778,-2.7718,-6.8895,2.6402
+MBTA total,"ridge, then neural network",the index and the weather detail,after the pandemic,269,"linear, week of year",0.07,7.25,-3.2551,-12.1688,10.7749,0.2494,-4.7496,6.5905
+MBTA total,"stacked, all",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0664,6.8617,-8.2681,-16.1259,-0.0991,0.2541,-3.5482,3.9016
+MBTA total,"stacked: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0661,6.8311,-8.664,-16.1545,-1.6387,-0.1125,-2.9688,3.4581
+MBTA total,mean of all,the index and the weather detail,after the pandemic,269,"linear, week of year",0.0666,6.8826,-7.9975,-16.8741,0.612,-0.5744,-3.3734,2.4312
+MBTA total,"mean: ridge, tuned trees, neural network",the index and the weather detail,after the pandemic,269,"linear, week of year",0.0653,6.7531,-9.6727,-17.713,-1.6565,0.0416,-3.4189,3.6918
+MBTA total,linear,the weather detail alone,after the pandemic,269,"linear, week of year",0.0735,7.6309,1.646,-4.5073,11.0246,3.062,-2.3419,11.9152
+MBTA total,ridge,the weather detail alone,after the pandemic,269,"linear, week of year",0.0731,7.5789,0.9778,-4.8803,9.9068,2.4927,-3.7032,13.1424
+MBTA total,gradient boosting,the weather detail alone,after the pandemic,269,"linear, week of year",0.0818,8.5239,13.0668,3.0181,30.0387,6.8135,-1.8286,14.6491
+MBTA total,"gradient boosting, tuned",the weather detail alone,after the pandemic,269,"linear, week of year",0.0754,7.8281,4.1765,-5.7643,17.0811,6.4342,-3.765,15.2147
+MBTA total,random forest,the weather detail alone,after the pandemic,269,"linear, week of year",0.1067,11.2609,47.4944,26.1105,81.7811,10.832,4.6748,16.0295
+MBTA total,extra trees,the weather detail alone,after the pandemic,269,"linear, week of year",0.1027,10.8177,41.978,20.5944,79.3275,9.9352,3.842,16.5358
+MBTA total,neural network,the weather detail alone,after the pandemic,269,"linear, week of year",0.0799,8.3127,10.3737,-4.8101,28.676,12.466,3.3645,24.7918
+MBTA total,Gaussian process,the weather detail alone,after the pandemic,269,"linear, week of year",0.0816,8.4989,12.7486,-1.9324,34.9785,9.132,1.1491,21.4005
+MBTA total,support vector machine,the weather detail alone,after the pandemic,269,"linear, week of year",0.0819,8.5329,13.1819,-0.5805,28.861,2.5808,-4.468,16.1059
+MBTA total,"ridge, then trees",the weather detail alone,after the pandemic,269,"linear, week of year",0.0724,7.5067,0.0496,-6.8128,9.3291,1.2535,-5.3045,10.9424
+MBTA total,"ridge, then neural network",the weather detail alone,after the pandemic,269,"linear, week of year",0.0744,7.719,2.7766,-8.2278,21.0214,6.4996,-1.4865,17.645
+MBTA total,"stacked, all",the weather detail alone,after the pandemic,269,"linear, week of year",0.0695,7.2011,-3.8852,-11.6164,5.4474,5.0441,-0.6803,12.165
+MBTA total,"stacked: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,269,"linear, week of year",0.0691,7.1492,-4.5541,-12.2848,2.6576,4.3822,-0.749,10.304
+MBTA total,mean of all,the weather detail alone,after the pandemic,269,"linear, week of year",0.0707,7.3271,-2.2609,-11.6403,7.8075,5.6252,0.489,11.8475
+MBTA total,"mean: ridge, tuned trees, neural network",the weather detail alone,after the pandemic,269,"linear, week of year",0.069,7.1429,-4.636,-13.5952,3.5981,5.62,-0.4041,11.3856
