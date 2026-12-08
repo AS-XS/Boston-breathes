@@ -1,0 +1,5 @@
+line,documented_days,flagged_days_one_station,flagged_days_two_stations,longest_run_start,longest_run_end,longest_run_days
+Red,80,122,98,2024-09-06,2024-09-29,24
+Orange,49,132,78,2024-10-08,2024-10-20,13
+Green,76,141,78,2024-01-16,2024-01-28,13
+Blue,17,75,45,2024-07-05,2024-08-04,31

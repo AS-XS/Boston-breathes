@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 RUN := PYTHONPATH=src $(PYTHON) -m
 
-.PHONY: all analysis install data weeks bluebikes bluebikes-weekly municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table evaluate models campus-panel population-model population-estimate scenarios forecast checks boston-311 presence-signals travel-models ensembles model-search stack-checks stack-effects closures-check joint-population population-accuracy bluebikes-ages weekend-riders figures test clean-interim
+.PHONY: all analysis install data weeks bluebikes bluebikes-weekly municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table evaluate models campus-panel population-model population-estimate scenarios forecast checks boston-311 presence-signals travel-models ensembles model-search stack-checks stack-effects closures-check closure-flag-check joint-population population-accuracy bluebikes-ages weekend-riders figures test clean-interim
 
 # Everything, from the downloads to the figures.
 all: data analysis figures
@@ -181,6 +181,11 @@ forecast: weekend-riders
 # Checks of the population model: COVID-19, size, and Bluebikes (needs bluebikes' station-day files in data/interim).
 checks:
 	$(RUN) boston_breathes.population_checks
+
+# The station-closure flag against the City of Boston's count of 2024 closure days on each line (needs mbta's daily
+# file in data/interim and the MBTA API).
+closure-flag-check:
+	$(RUN) boston_breathes.closure_flag_check
 
 # Figures as PNG images and interactive HTML pages in figures/ (after data).
 figures:
