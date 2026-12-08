@@ -1,0 +1,2001 @@
+target,draw,index,effect_pct
+Bluebikes campus ratio,1,0.0,0.0
+Bluebikes campus ratio,1,0.25,3.347
+Bluebikes campus ratio,1,0.5,6.36
+Bluebikes campus ratio,1,0.75,9.576
+Bluebikes campus ratio,1,1.0,13.027
+Bluebikes campus ratio,2,0.0,0.0
+Bluebikes campus ratio,2,0.25,2.624
+Bluebikes campus ratio,2,0.5,5.228
+Bluebikes campus ratio,2,0.75,8.106
+Bluebikes campus ratio,2,1.0,10.949
+Bluebikes campus ratio,3,0.0,0.0
+Bluebikes campus ratio,3,0.25,2.461
+Bluebikes campus ratio,3,0.5,4.905
+Bluebikes campus ratio,3,0.75,7.426
+Bluebikes campus ratio,3,1.0,9.899
+Bluebikes campus ratio,4,0.0,0.0
+Bluebikes campus ratio,4,0.25,2.37
+Bluebikes campus ratio,4,0.5,4.666
+Bluebikes campus ratio,4,0.75,7.235
+Bluebikes campus ratio,4,1.0,9.678
+Bluebikes campus ratio,5,0.0,0.0
+Bluebikes campus ratio,5,0.25,2.277
+Bluebikes campus ratio,5,0.5,4.384
+Bluebikes campus ratio,5,0.75,7.121
+Bluebikes campus ratio,5,1.0,9.488
+Bluebikes campus ratio,6,0.0,0.0
+Bluebikes campus ratio,6,0.25,2.589
+Bluebikes campus ratio,6,0.5,4.985
+Bluebikes campus ratio,6,0.75,7.569
+Bluebikes campus ratio,6,1.0,10.204
+Bluebikes campus ratio,7,0.0,0.0
+Bluebikes campus ratio,7,0.25,2.831
+Bluebikes campus ratio,7,0.5,5.685
+Bluebikes campus ratio,7,0.75,8.858
+Bluebikes campus ratio,7,1.0,11.943
+Bluebikes campus ratio,8,0.0,0.0
+Bluebikes campus ratio,8,0.25,2.716
+Bluebikes campus ratio,8,0.5,4.517
+Bluebikes campus ratio,8,0.75,6.448
+Bluebikes campus ratio,8,1.0,8.391
+Bluebikes campus ratio,9,0.0,0.0
+Bluebikes campus ratio,9,0.25,2.083
+Bluebikes campus ratio,9,0.5,4.548
+Bluebikes campus ratio,9,0.75,7.005
+Bluebikes campus ratio,9,1.0,9.354
+Bluebikes campus ratio,10,0.0,0.0
+Bluebikes campus ratio,10,0.25,2.441
+Bluebikes campus ratio,10,0.5,4.927
+Bluebikes campus ratio,10,0.75,7.754
+Bluebikes campus ratio,10,1.0,10.622
+Bluebikes campus ratio,11,0.0,0.0
+Bluebikes campus ratio,11,0.25,2.831
+Bluebikes campus ratio,11,0.5,5.402
+Bluebikes campus ratio,11,0.75,8.942
+Bluebikes campus ratio,11,1.0,12.833
+Bluebikes campus ratio,12,0.0,0.0
+Bluebikes campus ratio,12,0.25,2.223
+Bluebikes campus ratio,12,0.5,4.333
+Bluebikes campus ratio,12,0.75,7.015
+Bluebikes campus ratio,12,1.0,9.83
+Bluebikes campus ratio,13,0.0,0.0
+Bluebikes campus ratio,13,0.25,2.509
+Bluebikes campus ratio,13,0.5,4.797
+Bluebikes campus ratio,13,0.75,7.143
+Bluebikes campus ratio,13,1.0,9.486
+Bluebikes campus ratio,14,0.0,0.0
+Bluebikes campus ratio,14,0.25,2.849
+Bluebikes campus ratio,14,0.5,5.621
+Bluebikes campus ratio,14,0.75,8.442
+Bluebikes campus ratio,14,1.0,11.331
+Bluebikes campus ratio,15,0.0,0.0
+Bluebikes campus ratio,15,0.25,2.363
+Bluebikes campus ratio,15,0.5,4.766
+Bluebikes campus ratio,15,0.75,7.631
+Bluebikes campus ratio,15,1.0,10.286
+Bluebikes campus ratio,16,0.0,0.0
+Bluebikes campus ratio,16,0.25,3.265
+Bluebikes campus ratio,16,0.5,5.539
+Bluebikes campus ratio,16,0.75,8.65
+Bluebikes campus ratio,16,1.0,12.044
+Bluebikes campus ratio,17,0.0,0.0
+Bluebikes campus ratio,17,0.25,2.98
+Bluebikes campus ratio,17,0.5,5.415
+Bluebikes campus ratio,17,0.75,8.798
+Bluebikes campus ratio,17,1.0,12.004
+Bluebikes campus ratio,18,0.0,0.0
+Bluebikes campus ratio,18,0.25,2.764
+Bluebikes campus ratio,18,0.5,5.352
+Bluebikes campus ratio,18,0.75,8.198
+Bluebikes campus ratio,18,1.0,10.816
+Bluebikes campus ratio,19,0.0,0.0
+Bluebikes campus ratio,19,0.25,3.166
+Bluebikes campus ratio,19,0.5,5.427
+Bluebikes campus ratio,19,0.75,8.418
+Bluebikes campus ratio,19,1.0,11.526
+Bluebikes campus ratio,20,0.0,0.0
+Bluebikes campus ratio,20,0.25,2.953
+Bluebikes campus ratio,20,0.5,5.432
+Bluebikes campus ratio,20,0.75,8.419
+Bluebikes campus ratio,20,1.0,11.036
+Bluebikes campus ratio,21,0.0,0.0
+Bluebikes campus ratio,21,0.25,2.842
+Bluebikes campus ratio,21,0.5,5.151
+Bluebikes campus ratio,21,0.75,7.991
+Bluebikes campus ratio,21,1.0,10.603
+Bluebikes campus ratio,22,0.0,0.0
+Bluebikes campus ratio,22,0.25,2.088
+Bluebikes campus ratio,22,0.5,4.333
+Bluebikes campus ratio,22,0.75,6.749
+Bluebikes campus ratio,22,1.0,8.932
+Bluebikes campus ratio,23,0.0,0.0
+Bluebikes campus ratio,23,0.25,2.271
+Bluebikes campus ratio,23,0.5,4.898
+Bluebikes campus ratio,23,0.75,8.035
+Bluebikes campus ratio,23,1.0,11.64
+Bluebikes campus ratio,24,0.0,0.0
+Bluebikes campus ratio,24,0.25,2.912
+Bluebikes campus ratio,24,0.5,5.698
+Bluebikes campus ratio,24,0.75,8.661
+Bluebikes campus ratio,24,1.0,11.204
+Bluebikes campus ratio,25,0.0,0.0
+Bluebikes campus ratio,25,0.25,3.18
+Bluebikes campus ratio,25,0.5,5.888
+Bluebikes campus ratio,25,0.75,9.364
+Bluebikes campus ratio,25,1.0,12.646
+Bluebikes campus ratio,26,0.0,0.0
+Bluebikes campus ratio,26,0.25,4.05
+Bluebikes campus ratio,26,0.5,7.124
+Bluebikes campus ratio,26,0.75,11.215
+Bluebikes campus ratio,26,1.0,15.244
+Bluebikes campus ratio,27,0.0,0.0
+Bluebikes campus ratio,27,0.25,4.814
+Bluebikes campus ratio,27,0.5,7.944
+Bluebikes campus ratio,27,0.75,11.785
+Bluebikes campus ratio,27,1.0,16.277
+Bluebikes campus ratio,28,0.0,0.0
+Bluebikes campus ratio,28,0.25,3.066
+Bluebikes campus ratio,28,0.5,6.042
+Bluebikes campus ratio,28,0.75,8.983
+Bluebikes campus ratio,28,1.0,11.967
+Bluebikes campus ratio,29,0.0,0.0
+Bluebikes campus ratio,29,0.25,3.525
+Bluebikes campus ratio,29,0.5,6.061
+Bluebikes campus ratio,29,0.75,9.009
+Bluebikes campus ratio,29,1.0,11.599
+Bluebikes campus ratio,30,0.0,0.0
+Bluebikes campus ratio,30,0.25,2.982
+Bluebikes campus ratio,30,0.5,5.546
+Bluebikes campus ratio,30,0.75,8.195
+Bluebikes campus ratio,30,1.0,10.963
+Bluebikes campus ratio,31,0.0,0.0
+Bluebikes campus ratio,31,0.25,2.72
+Bluebikes campus ratio,31,0.5,5.374
+Bluebikes campus ratio,31,0.75,8.041
+Bluebikes campus ratio,31,1.0,10.417
+Bluebikes campus ratio,32,0.0,0.0
+Bluebikes campus ratio,32,0.25,2.076
+Bluebikes campus ratio,32,0.5,4.363
+Bluebikes campus ratio,32,0.75,7.128
+Bluebikes campus ratio,32,1.0,9.757
+Bluebikes campus ratio,33,0.0,0.0
+Bluebikes campus ratio,33,0.25,2.446
+Bluebikes campus ratio,33,0.5,4.902
+Bluebikes campus ratio,33,0.75,7.891
+Bluebikes campus ratio,33,1.0,10.637
+Bluebikes campus ratio,34,0.0,0.0
+Bluebikes campus ratio,34,0.25,3.314
+Bluebikes campus ratio,34,0.5,6.227
+Bluebikes campus ratio,34,0.75,9.379
+Bluebikes campus ratio,34,1.0,12.591
+Bluebikes campus ratio,35,0.0,0.0
+Bluebikes campus ratio,35,0.25,2.997
+Bluebikes campus ratio,35,0.5,5.773
+Bluebikes campus ratio,35,0.75,9.044
+Bluebikes campus ratio,35,1.0,12.234
+Bluebikes campus ratio,36,0.0,0.0
+Bluebikes campus ratio,36,0.25,3.437
+Bluebikes campus ratio,36,0.5,6.217
+Bluebikes campus ratio,36,0.75,9.656
+Bluebikes campus ratio,36,1.0,12.909
+Bluebikes campus ratio,37,0.0,0.0
+Bluebikes campus ratio,37,0.25,3.219
+Bluebikes campus ratio,37,0.5,6.28
+Bluebikes campus ratio,37,0.75,9.695
+Bluebikes campus ratio,37,1.0,12.689
+Bluebikes campus ratio,38,0.0,0.0
+Bluebikes campus ratio,38,0.25,2.949
+Bluebikes campus ratio,38,0.5,5.715
+Bluebikes campus ratio,38,0.75,8.798
+Bluebikes campus ratio,38,1.0,11.959
+Bluebikes campus ratio,39,0.0,0.0
+Bluebikes campus ratio,39,0.25,2.83
+Bluebikes campus ratio,39,0.5,5.224
+Bluebikes campus ratio,39,0.75,7.596
+Bluebikes campus ratio,39,1.0,10.337
+Bluebikes campus ratio,40,0.0,0.0
+Bluebikes campus ratio,40,0.25,2.954
+Bluebikes campus ratio,40,0.5,5.749
+Bluebikes campus ratio,40,0.75,8.939
+Bluebikes campus ratio,40,1.0,11.868
+Bluebikes campus ratio,41,0.0,0.0
+Bluebikes campus ratio,41,0.25,2.492
+Bluebikes campus ratio,41,0.5,5.153
+Bluebikes campus ratio,41,0.75,8.204
+Bluebikes campus ratio,41,1.0,11.167
+Bluebikes campus ratio,42,0.0,0.0
+Bluebikes campus ratio,42,0.25,1.757
+Bluebikes campus ratio,42,0.5,4.066
+Bluebikes campus ratio,42,0.75,6.835
+Bluebikes campus ratio,42,1.0,10.129
+Bluebikes campus ratio,43,0.0,0.0
+Bluebikes campus ratio,43,0.25,2.502
+Bluebikes campus ratio,43,0.5,4.534
+Bluebikes campus ratio,43,0.75,7.073
+Bluebikes campus ratio,43,1.0,10.315
+Bluebikes campus ratio,44,0.0,0.0
+Bluebikes campus ratio,44,0.25,2.704
+Bluebikes campus ratio,44,0.5,5.042
+Bluebikes campus ratio,44,0.75,7.361
+Bluebikes campus ratio,44,1.0,9.662
+Bluebikes campus ratio,45,0.0,0.0
+Bluebikes campus ratio,45,0.25,2.167
+Bluebikes campus ratio,45,0.5,4.354
+Bluebikes campus ratio,45,0.75,6.826
+Bluebikes campus ratio,45,1.0,9.356
+Bluebikes campus ratio,46,0.0,0.0
+Bluebikes campus ratio,46,0.25,2.729
+Bluebikes campus ratio,46,0.5,5.448
+Bluebikes campus ratio,46,0.75,8.526
+Bluebikes campus ratio,46,1.0,11.717
+Bluebikes campus ratio,47,0.0,0.0
+Bluebikes campus ratio,47,0.25,2.522
+Bluebikes campus ratio,47,0.5,4.929
+Bluebikes campus ratio,47,0.75,7.786
+Bluebikes campus ratio,47,1.0,10.693
+Bluebikes campus ratio,48,0.0,0.0
+Bluebikes campus ratio,48,0.25,2.809
+Bluebikes campus ratio,48,0.5,5.25
+Bluebikes campus ratio,48,0.75,8.006
+Bluebikes campus ratio,48,1.0,10.459
+Bluebikes campus ratio,49,0.0,0.0
+Bluebikes campus ratio,49,0.25,3.009
+Bluebikes campus ratio,49,0.5,4.997
+Bluebikes campus ratio,49,0.75,7.428
+Bluebikes campus ratio,49,1.0,9.953
+Bluebikes campus ratio,50,0.0,0.0
+Bluebikes campus ratio,50,0.25,2.283
+Bluebikes campus ratio,50,0.5,4.716
+Bluebikes campus ratio,50,0.75,7.768
+Bluebikes campus ratio,50,1.0,10.985
+Bluebikes campus ratio,51,0.0,0.0
+Bluebikes campus ratio,51,0.25,2.958
+Bluebikes campus ratio,51,0.5,5.845
+Bluebikes campus ratio,51,0.75,8.797
+Bluebikes campus ratio,51,1.0,11.471
+Bluebikes campus ratio,52,0.0,0.0
+Bluebikes campus ratio,52,0.25,2.745
+Bluebikes campus ratio,52,0.5,5.028
+Bluebikes campus ratio,52,0.75,7.574
+Bluebikes campus ratio,52,1.0,10.013
+Bluebikes campus ratio,53,0.0,0.0
+Bluebikes campus ratio,53,0.25,2.54
+Bluebikes campus ratio,53,0.5,4.981
+Bluebikes campus ratio,53,0.75,7.93
+Bluebikes campus ratio,53,1.0,10.462
+Bluebikes campus ratio,54,0.0,0.0
+Bluebikes campus ratio,54,0.25,3.021
+Bluebikes campus ratio,54,0.5,5.711
+Bluebikes campus ratio,54,0.75,9.31
+Bluebikes campus ratio,54,1.0,12.359
+Bluebikes campus ratio,55,0.0,0.0
+Bluebikes campus ratio,55,0.25,2.289
+Bluebikes campus ratio,55,0.5,4.438
+Bluebikes campus ratio,55,0.75,7.148
+Bluebikes campus ratio,55,1.0,10.104
+Bluebikes campus ratio,56,0.0,0.0
+Bluebikes campus ratio,56,0.25,3.088
+Bluebikes campus ratio,56,0.5,5.958
+Bluebikes campus ratio,56,0.75,9.332
+Bluebikes campus ratio,56,1.0,12.437
+Bluebikes campus ratio,57,0.0,0.0
+Bluebikes campus ratio,57,0.25,2.525
+Bluebikes campus ratio,57,0.5,4.682
+Bluebikes campus ratio,57,0.75,7.445
+Bluebikes campus ratio,57,1.0,10.005
+Bluebikes campus ratio,58,0.0,0.0
+Bluebikes campus ratio,58,0.25,2.429
+Bluebikes campus ratio,58,0.5,4.645
+Bluebikes campus ratio,58,0.75,7.669
+Bluebikes campus ratio,58,1.0,11.265
+Bluebikes campus ratio,59,0.0,0.0
+Bluebikes campus ratio,59,0.25,3.22
+Bluebikes campus ratio,59,0.5,5.755
+Bluebikes campus ratio,59,0.75,8.859
+Bluebikes campus ratio,59,1.0,11.672
+Bluebikes campus ratio,60,0.0,0.0
+Bluebikes campus ratio,60,0.25,2.612
+Bluebikes campus ratio,60,0.5,5.062
+Bluebikes campus ratio,60,0.75,7.83
+Bluebikes campus ratio,60,1.0,10.514
+Bluebikes campus ratio,61,0.0,0.0
+Bluebikes campus ratio,61,0.25,2.369
+Bluebikes campus ratio,61,0.5,4.542
+Bluebikes campus ratio,61,0.75,7.058
+Bluebikes campus ratio,61,1.0,9.382
+Bluebikes campus ratio,62,0.0,0.0
+Bluebikes campus ratio,62,0.25,2.657
+Bluebikes campus ratio,62,0.5,4.709
+Bluebikes campus ratio,62,0.75,6.882
+Bluebikes campus ratio,62,1.0,9.244
+Bluebikes campus ratio,63,0.0,0.0
+Bluebikes campus ratio,63,0.25,2.57
+Bluebikes campus ratio,63,0.5,5.23
+Bluebikes campus ratio,63,0.75,8.203
+Bluebikes campus ratio,63,1.0,11.328
+Bluebikes campus ratio,64,0.0,0.0
+Bluebikes campus ratio,64,0.25,2.449
+Bluebikes campus ratio,64,0.5,4.872
+Bluebikes campus ratio,64,0.75,7.345
+Bluebikes campus ratio,64,1.0,9.843
+Bluebikes campus ratio,65,0.0,0.0
+Bluebikes campus ratio,65,0.25,2.68
+Bluebikes campus ratio,65,0.5,5.02
+Bluebikes campus ratio,65,0.75,7.567
+Bluebikes campus ratio,65,1.0,10.019
+Bluebikes campus ratio,66,0.0,0.0
+Bluebikes campus ratio,66,0.25,2.269
+Bluebikes campus ratio,66,0.5,4.494
+Bluebikes campus ratio,66,0.75,6.861
+Bluebikes campus ratio,66,1.0,9.026
+Bluebikes campus ratio,67,0.0,0.0
+Bluebikes campus ratio,67,0.25,2.803
+Bluebikes campus ratio,67,0.5,5.55
+Bluebikes campus ratio,67,0.75,8.847
+Bluebikes campus ratio,67,1.0,12.253
+Bluebikes campus ratio,68,0.0,0.0
+Bluebikes campus ratio,68,0.25,2.586
+Bluebikes campus ratio,68,0.5,4.637
+Bluebikes campus ratio,68,0.75,7.462
+Bluebikes campus ratio,68,1.0,10.109
+Bluebikes campus ratio,69,0.0,0.0
+Bluebikes campus ratio,69,0.25,2.529
+Bluebikes campus ratio,69,0.5,5.156
+Bluebikes campus ratio,69,0.75,7.657
+Bluebikes campus ratio,69,1.0,10.042
+Bluebikes campus ratio,70,0.0,0.0
+Bluebikes campus ratio,70,0.25,4.025
+Bluebikes campus ratio,70,0.5,7.026
+Bluebikes campus ratio,70,0.75,9.59
+Bluebikes campus ratio,70,1.0,12.481
+Bluebikes campus ratio,71,0.0,0.0
+Bluebikes campus ratio,71,0.25,3.981
+Bluebikes campus ratio,71,0.5,6.782
+Bluebikes campus ratio,71,0.75,9.605
+Bluebikes campus ratio,71,1.0,12.699
+Bluebikes campus ratio,72,0.0,0.0
+Bluebikes campus ratio,72,0.25,2.773
+Bluebikes campus ratio,72,0.5,5.471
+Bluebikes campus ratio,72,0.75,8.624
+Bluebikes campus ratio,72,1.0,11.894
+Bluebikes campus ratio,73,0.0,0.0
+Bluebikes campus ratio,73,0.25,2.426
+Bluebikes campus ratio,73,0.5,4.685
+Bluebikes campus ratio,73,0.75,7.43
+Bluebikes campus ratio,73,1.0,9.52
+Bluebikes campus ratio,74,0.0,0.0
+Bluebikes campus ratio,74,0.25,3.679
+Bluebikes campus ratio,74,0.5,6.742
+Bluebikes campus ratio,74,0.75,10.62
+Bluebikes campus ratio,74,1.0,15.016
+Bluebikes campus ratio,75,0.0,0.0
+Bluebikes campus ratio,75,0.25,2.862
+Bluebikes campus ratio,75,0.5,5.677
+Bluebikes campus ratio,75,0.75,8.663
+Bluebikes campus ratio,75,1.0,11.769
+Bluebikes campus ratio,76,0.0,0.0
+Bluebikes campus ratio,76,0.25,2.275
+Bluebikes campus ratio,76,0.5,5.13
+Bluebikes campus ratio,76,0.75,7.582
+Bluebikes campus ratio,76,1.0,9.878
+Bluebikes campus ratio,77,0.0,0.0
+Bluebikes campus ratio,77,0.25,2.462
+Bluebikes campus ratio,77,0.5,4.867
+Bluebikes campus ratio,77,0.75,7.401
+Bluebikes campus ratio,77,1.0,10.178
+Bluebikes campus ratio,78,0.0,0.0
+Bluebikes campus ratio,78,0.25,2.605
+Bluebikes campus ratio,78,0.5,5.391
+Bluebikes campus ratio,78,0.75,8.496
+Bluebikes campus ratio,78,1.0,11.943
+Bluebikes campus ratio,79,0.0,0.0
+Bluebikes campus ratio,79,0.25,3.868
+Bluebikes campus ratio,79,0.5,6.266
+Bluebikes campus ratio,79,0.75,10.011
+Bluebikes campus ratio,79,1.0,13.152
+Bluebikes campus ratio,80,0.0,0.0
+Bluebikes campus ratio,80,0.25,2.729
+Bluebikes campus ratio,80,0.5,4.65
+Bluebikes campus ratio,80,0.75,7.257
+Bluebikes campus ratio,80,1.0,10.775
+Bluebikes campus ratio,81,0.0,0.0
+Bluebikes campus ratio,81,0.25,2.161
+Bluebikes campus ratio,81,0.5,4.365
+Bluebikes campus ratio,81,0.75,7.427
+Bluebikes campus ratio,81,1.0,9.554
+Bluebikes campus ratio,82,0.0,0.0
+Bluebikes campus ratio,82,0.25,2.967
+Bluebikes campus ratio,82,0.5,6.126
+Bluebikes campus ratio,82,0.75,9.477
+Bluebikes campus ratio,82,1.0,12.59
+Bluebikes campus ratio,83,0.0,0.0
+Bluebikes campus ratio,83,0.25,2.521
+Bluebikes campus ratio,83,0.5,4.833
+Bluebikes campus ratio,83,0.75,7.303
+Bluebikes campus ratio,83,1.0,9.916
+Bluebikes campus ratio,84,0.0,0.0
+Bluebikes campus ratio,84,0.25,3.734
+Bluebikes campus ratio,84,0.5,6.639
+Bluebikes campus ratio,84,0.75,10.108
+Bluebikes campus ratio,84,1.0,13.746
+Bluebikes campus ratio,85,0.0,0.0
+Bluebikes campus ratio,85,0.25,3.145
+Bluebikes campus ratio,85,0.5,5.426
+Bluebikes campus ratio,85,0.75,8.108
+Bluebikes campus ratio,85,1.0,10.047
+Bluebikes campus ratio,86,0.0,0.0
+Bluebikes campus ratio,86,0.25,3.379
+Bluebikes campus ratio,86,0.5,5.152
+Bluebikes campus ratio,86,0.75,7.964
+Bluebikes campus ratio,86,1.0,10.884
+Bluebikes campus ratio,87,0.0,0.0
+Bluebikes campus ratio,87,0.25,2.968
+Bluebikes campus ratio,87,0.5,5.45
+Bluebikes campus ratio,87,0.75,7.895
+Bluebikes campus ratio,87,1.0,10.453
+Bluebikes campus ratio,88,0.0,0.0
+Bluebikes campus ratio,88,0.25,2.093
+Bluebikes campus ratio,88,0.5,4.312
+Bluebikes campus ratio,88,0.75,6.939
+Bluebikes campus ratio,88,1.0,9.267
+Bluebikes campus ratio,89,0.0,0.0
+Bluebikes campus ratio,89,0.25,2.653
+Bluebikes campus ratio,89,0.5,5.244
+Bluebikes campus ratio,89,0.75,8.052
+Bluebikes campus ratio,89,1.0,10.928
+Bluebikes campus ratio,90,0.0,0.0
+Bluebikes campus ratio,90,0.25,2.68
+Bluebikes campus ratio,90,0.5,5.145
+Bluebikes campus ratio,90,0.75,7.659
+Bluebikes campus ratio,90,1.0,10.139
+Bluebikes campus ratio,91,0.0,0.0
+Bluebikes campus ratio,91,0.25,2.408
+Bluebikes campus ratio,91,0.5,4.955
+Bluebikes campus ratio,91,0.75,7.95
+Bluebikes campus ratio,91,1.0,10.593
+Bluebikes campus ratio,92,0.0,0.0
+Bluebikes campus ratio,92,0.25,3.82
+Bluebikes campus ratio,92,0.5,7.206
+Bluebikes campus ratio,92,0.75,11.079
+Bluebikes campus ratio,92,1.0,14.945
+Bluebikes campus ratio,93,0.0,0.0
+Bluebikes campus ratio,93,0.25,2.25
+Bluebikes campus ratio,93,0.5,4.355
+Bluebikes campus ratio,93,0.75,8.34
+Bluebikes campus ratio,93,1.0,10.991
+Bluebikes campus ratio,94,0.0,0.0
+Bluebikes campus ratio,94,0.25,3.552
+Bluebikes campus ratio,94,0.5,5.998
+Bluebikes campus ratio,94,0.75,8.706
+Bluebikes campus ratio,94,1.0,11.094
+Bluebikes campus ratio,95,0.0,0.0
+Bluebikes campus ratio,95,0.25,2.907
+Bluebikes campus ratio,95,0.5,5.838
+Bluebikes campus ratio,95,0.75,9.294
+Bluebikes campus ratio,95,1.0,12.813
+Bluebikes campus ratio,96,0.0,0.0
+Bluebikes campus ratio,96,0.25,2.604
+Bluebikes campus ratio,96,0.5,5.054
+Bluebikes campus ratio,96,0.75,8.004
+Bluebikes campus ratio,96,1.0,11.29
+Bluebikes campus ratio,97,0.0,0.0
+Bluebikes campus ratio,97,0.25,3.308
+Bluebikes campus ratio,97,0.5,5.881
+Bluebikes campus ratio,97,0.75,8.696
+Bluebikes campus ratio,97,1.0,11.547
+Bluebikes campus ratio,98,0.0,0.0
+Bluebikes campus ratio,98,0.25,3.23
+Bluebikes campus ratio,98,0.5,5.915
+Bluebikes campus ratio,98,0.75,9.052
+Bluebikes campus ratio,98,1.0,12.115
+Bluebikes campus ratio,99,0.0,0.0
+Bluebikes campus ratio,99,0.25,3.169
+Bluebikes campus ratio,99,0.5,4.905
+Bluebikes campus ratio,99,0.75,7.937
+Bluebikes campus ratio,99,1.0,10.276
+Bluebikes campus ratio,100,0.0,0.0
+Bluebikes campus ratio,100,0.25,2.809
+Bluebikes campus ratio,100,0.5,4.469
+Bluebikes campus ratio,100,0.75,7.405
+Bluebikes campus ratio,100,1.0,10.27
+MBTA campus ratio,1,0.0,0.0
+MBTA campus ratio,1,0.25,0.127
+MBTA campus ratio,1,0.5,0.403
+MBTA campus ratio,1,0.75,0.732
+MBTA campus ratio,1,1.0,1.058
+MBTA campus ratio,2,0.0,0.0
+MBTA campus ratio,2,0.25,0.33
+MBTA campus ratio,2,0.5,0.76
+MBTA campus ratio,2,0.75,1.228
+MBTA campus ratio,2,1.0,1.587
+MBTA campus ratio,3,0.0,0.0
+MBTA campus ratio,3,0.25,0.415
+MBTA campus ratio,3,0.5,0.966
+MBTA campus ratio,3,0.75,1.572
+MBTA campus ratio,3,1.0,2.095
+MBTA campus ratio,4,0.0,0.0
+MBTA campus ratio,4,0.25,0.487
+MBTA campus ratio,4,0.5,1.207
+MBTA campus ratio,4,0.75,1.884
+MBTA campus ratio,4,1.0,2.491
+MBTA campus ratio,5,0.0,0.0
+MBTA campus ratio,5,0.25,0.598
+MBTA campus ratio,5,0.5,1.272
+MBTA campus ratio,5,0.75,1.897
+MBTA campus ratio,5,1.0,2.621
+MBTA campus ratio,6,0.0,0.0
+MBTA campus ratio,6,0.25,0.598
+MBTA campus ratio,6,0.5,1.09
+MBTA campus ratio,6,0.75,1.726
+MBTA campus ratio,6,1.0,2.696
+MBTA campus ratio,7,0.0,0.0
+MBTA campus ratio,7,0.25,0.338
+MBTA campus ratio,7,0.5,0.707
+MBTA campus ratio,7,0.75,1.087
+MBTA campus ratio,7,1.0,1.539
+MBTA campus ratio,8,0.0,0.0
+MBTA campus ratio,8,0.25,0.533
+MBTA campus ratio,8,0.5,1.443
+MBTA campus ratio,8,0.75,2.34
+MBTA campus ratio,8,1.0,3.311
+MBTA campus ratio,9,0.0,0.0
+MBTA campus ratio,9,0.25,0.397
+MBTA campus ratio,9,0.5,0.98
+MBTA campus ratio,9,0.75,1.564
+MBTA campus ratio,9,1.0,2.184
+MBTA campus ratio,10,0.0,0.0
+MBTA campus ratio,10,0.25,0.683
+MBTA campus ratio,10,0.5,1.374
+MBTA campus ratio,10,0.75,2.073
+MBTA campus ratio,10,1.0,2.746
+MBTA campus ratio,11,0.0,0.0
+MBTA campus ratio,11,0.25,0.249
+MBTA campus ratio,11,0.5,0.555
+MBTA campus ratio,11,0.75,0.776
+MBTA campus ratio,11,1.0,1.039
+MBTA campus ratio,12,0.0,0.0
+MBTA campus ratio,12,0.25,0.318
+MBTA campus ratio,12,0.5,0.718
+MBTA campus ratio,12,0.75,1.17
+MBTA campus ratio,12,1.0,1.735
+MBTA campus ratio,13,0.0,0.0
+MBTA campus ratio,13,0.25,0.405
+MBTA campus ratio,13,0.5,1.395
+MBTA campus ratio,13,0.75,1.916
+MBTA campus ratio,13,1.0,2.592
+MBTA campus ratio,14,0.0,0.0
+MBTA campus ratio,14,0.25,0.233
+MBTA campus ratio,14,0.5,0.598
+MBTA campus ratio,14,0.75,0.879
+MBTA campus ratio,14,1.0,0.968
+MBTA campus ratio,15,0.0,0.0
+MBTA campus ratio,15,0.25,0.361
+MBTA campus ratio,15,0.5,0.663
+MBTA campus ratio,15,0.75,0.94
+MBTA campus ratio,15,1.0,1.312
+MBTA campus ratio,16,0.0,0.0
+MBTA campus ratio,16,0.25,0.517
+MBTA campus ratio,16,0.5,1.086
+MBTA campus ratio,16,0.75,1.684
+MBTA campus ratio,16,1.0,2.262
+MBTA campus ratio,17,0.0,0.0
+MBTA campus ratio,17,0.25,0.45
+MBTA campus ratio,17,0.5,1.017
+MBTA campus ratio,17,0.75,1.479
+MBTA campus ratio,17,1.0,1.964
+MBTA campus ratio,18,0.0,0.0
+MBTA campus ratio,18,0.25,0.499
+MBTA campus ratio,18,0.5,1.234
+MBTA campus ratio,18,0.75,1.84
+MBTA campus ratio,18,1.0,2.457
+MBTA campus ratio,19,0.0,0.0
+MBTA campus ratio,19,0.25,0.481
+MBTA campus ratio,19,0.5,1.064
+MBTA campus ratio,19,0.75,1.575
+MBTA campus ratio,19,1.0,2.056
+MBTA campus ratio,20,0.0,0.0
+MBTA campus ratio,20,0.25,0.711
+MBTA campus ratio,20,0.5,1.581
+MBTA campus ratio,20,0.75,2.414
+MBTA campus ratio,20,1.0,3.228
+MBTA campus ratio,21,0.0,0.0
+MBTA campus ratio,21,0.25,0.295
+MBTA campus ratio,21,0.5,1.034
+MBTA campus ratio,21,0.75,1.669
+MBTA campus ratio,21,1.0,2.061
+MBTA campus ratio,22,0.0,0.0
+MBTA campus ratio,22,0.25,0.392
+MBTA campus ratio,22,0.5,0.802
+MBTA campus ratio,22,0.75,1.531
+MBTA campus ratio,22,1.0,1.975
+MBTA campus ratio,23,0.0,0.0
+MBTA campus ratio,23,0.25,0.583
+MBTA campus ratio,23,0.5,1.246
+MBTA campus ratio,23,0.75,1.918
+MBTA campus ratio,23,1.0,2.656
+MBTA campus ratio,24,0.0,0.0
+MBTA campus ratio,24,0.25,0.302
+MBTA campus ratio,24,0.5,0.617
+MBTA campus ratio,24,0.75,0.945
+MBTA campus ratio,24,1.0,1.258
+MBTA campus ratio,25,0.0,0.0
+MBTA campus ratio,25,0.25,0.537
+MBTA campus ratio,25,0.5,1.066
+MBTA campus ratio,25,0.75,1.71
+MBTA campus ratio,25,1.0,2.156
+MBTA campus ratio,26,0.0,0.0
+MBTA campus ratio,26,0.25,0.277
+MBTA campus ratio,26,0.5,0.865
+MBTA campus ratio,26,0.75,1.038
+MBTA campus ratio,26,1.0,1.332
+MBTA campus ratio,27,0.0,0.0
+MBTA campus ratio,27,0.25,0.62
+MBTA campus ratio,27,0.5,1.417
+MBTA campus ratio,27,0.75,2.493
+MBTA campus ratio,27,1.0,3.466
+MBTA campus ratio,28,0.0,0.0
+MBTA campus ratio,28,0.25,0.451
+MBTA campus ratio,28,0.5,1.034
+MBTA campus ratio,28,0.75,1.506
+MBTA campus ratio,28,1.0,2.071
+MBTA campus ratio,29,0.0,0.0
+MBTA campus ratio,29,0.25,0.07
+MBTA campus ratio,29,0.5,0.417
+MBTA campus ratio,29,0.75,0.699
+MBTA campus ratio,29,1.0,1.089
+MBTA campus ratio,30,0.0,0.0
+MBTA campus ratio,30,0.25,0.721
+MBTA campus ratio,30,0.5,1.796
+MBTA campus ratio,30,0.75,2.77
+MBTA campus ratio,30,1.0,3.588
+MBTA campus ratio,31,0.0,0.0
+MBTA campus ratio,31,0.25,0.507
+MBTA campus ratio,31,0.5,1.045
+MBTA campus ratio,31,0.75,1.615
+MBTA campus ratio,31,1.0,2.208
+MBTA campus ratio,32,0.0,0.0
+MBTA campus ratio,32,0.25,0.259
+MBTA campus ratio,32,0.5,0.845
+MBTA campus ratio,32,0.75,1.404
+MBTA campus ratio,32,1.0,2.08
+MBTA campus ratio,33,0.0,0.0
+MBTA campus ratio,33,0.25,0.599
+MBTA campus ratio,33,0.5,1.557
+MBTA campus ratio,33,0.75,2.188
+MBTA campus ratio,33,1.0,2.913
+MBTA campus ratio,34,0.0,0.0
+MBTA campus ratio,34,0.25,0.926
+MBTA campus ratio,34,0.5,1.915
+MBTA campus ratio,34,0.75,3.177
+MBTA campus ratio,34,1.0,4.247
+MBTA campus ratio,35,0.0,0.0
+MBTA campus ratio,35,0.25,0.776
+MBTA campus ratio,35,0.5,1.579
+MBTA campus ratio,35,0.75,2.458
+MBTA campus ratio,35,1.0,3.3
+MBTA campus ratio,36,0.0,0.0
+MBTA campus ratio,36,0.25,0.414
+MBTA campus ratio,36,0.5,1.09
+MBTA campus ratio,36,0.75,1.609
+MBTA campus ratio,36,1.0,2.053
+MBTA campus ratio,37,0.0,0.0
+MBTA campus ratio,37,0.25,0.675
+MBTA campus ratio,37,0.5,1.373
+MBTA campus ratio,37,0.75,2.091
+MBTA campus ratio,37,1.0,2.824
+MBTA campus ratio,38,0.0,0.0
+MBTA campus ratio,38,0.25,0.594
+MBTA campus ratio,38,0.5,1.245
+MBTA campus ratio,38,0.75,1.887
+MBTA campus ratio,38,1.0,2.529
+MBTA campus ratio,39,0.0,0.0
+MBTA campus ratio,39,0.25,0.328
+MBTA campus ratio,39,0.5,0.828
+MBTA campus ratio,39,0.75,1.241
+MBTA campus ratio,39,1.0,1.433
+MBTA campus ratio,40,0.0,0.0
+MBTA campus ratio,40,0.25,0.338
+MBTA campus ratio,40,0.5,0.653
+MBTA campus ratio,40,0.75,1.021
+MBTA campus ratio,40,1.0,1.485
+MBTA campus ratio,41,0.0,0.0
+MBTA campus ratio,41,0.25,0.668
+MBTA campus ratio,41,0.5,1.417
+MBTA campus ratio,41,0.75,2.077
+MBTA campus ratio,41,1.0,2.893
+MBTA campus ratio,42,0.0,0.0
+MBTA campus ratio,42,0.25,0.602
+MBTA campus ratio,42,0.5,1.33
+MBTA campus ratio,42,0.75,1.926
+MBTA campus ratio,42,1.0,2.415
+MBTA campus ratio,43,0.0,0.0
+MBTA campus ratio,43,0.25,0.456
+MBTA campus ratio,43,0.5,1.007
+MBTA campus ratio,43,0.75,1.58
+MBTA campus ratio,43,1.0,2.143
+MBTA campus ratio,44,0.0,0.0
+MBTA campus ratio,44,0.25,0.805
+MBTA campus ratio,44,0.5,1.485
+MBTA campus ratio,44,0.75,2.179
+MBTA campus ratio,44,1.0,2.833
+MBTA campus ratio,45,0.0,0.0
+MBTA campus ratio,45,0.25,0.322
+MBTA campus ratio,45,0.5,0.677
+MBTA campus ratio,45,0.75,1.003
+MBTA campus ratio,45,1.0,1.49
+MBTA campus ratio,46,0.0,0.0
+MBTA campus ratio,46,0.25,0.599
+MBTA campus ratio,46,0.5,1.207
+MBTA campus ratio,46,0.75,1.968
+MBTA campus ratio,46,1.0,2.726
+MBTA campus ratio,47,0.0,0.0
+MBTA campus ratio,47,0.25,0.748
+MBTA campus ratio,47,0.5,1.725
+MBTA campus ratio,47,0.75,2.663
+MBTA campus ratio,47,1.0,3.317
+MBTA campus ratio,48,0.0,0.0
+MBTA campus ratio,48,0.25,0.564
+MBTA campus ratio,48,0.5,1.143
+MBTA campus ratio,48,0.75,1.738
+MBTA campus ratio,48,1.0,2.349
+MBTA campus ratio,49,0.0,0.0
+MBTA campus ratio,49,0.25,0.341
+MBTA campus ratio,49,0.5,1.006
+MBTA campus ratio,49,0.75,1.442
+MBTA campus ratio,49,1.0,1.912
+MBTA campus ratio,50,0.0,0.0
+MBTA campus ratio,50,0.25,0.178
+MBTA campus ratio,50,0.5,0.508
+MBTA campus ratio,50,0.75,0.746
+MBTA campus ratio,50,1.0,1.263
+MBTA campus ratio,51,0.0,0.0
+MBTA campus ratio,51,0.25,0.498
+MBTA campus ratio,51,0.5,1.09
+MBTA campus ratio,51,0.75,1.758
+MBTA campus ratio,51,1.0,2.45
+MBTA campus ratio,52,0.0,0.0
+MBTA campus ratio,52,0.25,0.353
+MBTA campus ratio,52,0.5,0.766
+MBTA campus ratio,52,0.75,1.205
+MBTA campus ratio,52,1.0,1.67
+MBTA campus ratio,53,0.0,0.0
+MBTA campus ratio,53,0.25,0.489
+MBTA campus ratio,53,0.5,1.064
+MBTA campus ratio,53,0.75,1.496
+MBTA campus ratio,53,1.0,2.014
+MBTA campus ratio,54,0.0,0.0
+MBTA campus ratio,54,0.25,0.4
+MBTA campus ratio,54,0.5,0.887
+MBTA campus ratio,54,0.75,1.591
+MBTA campus ratio,54,1.0,2.257
+MBTA campus ratio,55,0.0,0.0
+MBTA campus ratio,55,0.25,0.434
+MBTA campus ratio,55,0.5,1.123
+MBTA campus ratio,55,0.75,1.774
+MBTA campus ratio,55,1.0,2.327
+MBTA campus ratio,56,0.0,0.0
+MBTA campus ratio,56,0.25,0.497
+MBTA campus ratio,56,0.5,1.152
+MBTA campus ratio,56,0.75,1.821
+MBTA campus ratio,56,1.0,2.392
+MBTA campus ratio,57,0.0,0.0
+MBTA campus ratio,57,0.25,0.309
+MBTA campus ratio,57,0.5,0.79
+MBTA campus ratio,57,0.75,1.397
+MBTA campus ratio,57,1.0,1.932
+MBTA campus ratio,58,0.0,0.0
+MBTA campus ratio,58,0.25,0.084
+MBTA campus ratio,58,0.5,0.501
+MBTA campus ratio,58,0.75,0.776
+MBTA campus ratio,58,1.0,1.158
+MBTA campus ratio,59,0.0,0.0
+MBTA campus ratio,59,0.25,0.644
+MBTA campus ratio,59,0.5,1.351
+MBTA campus ratio,59,0.75,2.08
+MBTA campus ratio,59,1.0,2.868
+MBTA campus ratio,60,0.0,0.0
+MBTA campus ratio,60,0.25,0.547
+MBTA campus ratio,60,0.5,1.012
+MBTA campus ratio,60,0.75,1.513
+MBTA campus ratio,60,1.0,2.195
+MBTA campus ratio,61,0.0,0.0
+MBTA campus ratio,61,0.25,0.715
+MBTA campus ratio,61,0.5,1.534
+MBTA campus ratio,61,0.75,2.305
+MBTA campus ratio,61,1.0,3.076
+MBTA campus ratio,62,0.0,0.0
+MBTA campus ratio,62,0.25,-0.017
+MBTA campus ratio,62,0.5,0.134
+MBTA campus ratio,62,0.75,0.306
+MBTA campus ratio,62,1.0,0.478
+MBTA campus ratio,63,0.0,0.0
+MBTA campus ratio,63,0.25,0.341
+MBTA campus ratio,63,0.5,0.872
+MBTA campus ratio,63,0.75,1.118
+MBTA campus ratio,63,1.0,1.473
+MBTA campus ratio,64,0.0,0.0
+MBTA campus ratio,64,0.25,0.568
+MBTA campus ratio,64,0.5,1.167
+MBTA campus ratio,64,0.75,1.711
+MBTA campus ratio,64,1.0,2.384
+MBTA campus ratio,65,0.0,0.0
+MBTA campus ratio,65,0.25,0.773
+MBTA campus ratio,65,0.5,1.509
+MBTA campus ratio,65,0.75,2.324
+MBTA campus ratio,65,1.0,3.07
+MBTA campus ratio,66,0.0,0.0
+MBTA campus ratio,66,0.25,0.447
+MBTA campus ratio,66,0.5,1.007
+MBTA campus ratio,66,0.75,1.451
+MBTA campus ratio,66,1.0,1.981
+MBTA campus ratio,67,0.0,0.0
+MBTA campus ratio,67,0.25,0.535
+MBTA campus ratio,67,0.5,1.141
+MBTA campus ratio,67,0.75,1.771
+MBTA campus ratio,67,1.0,2.451
+MBTA campus ratio,68,0.0,0.0
+MBTA campus ratio,68,0.25,0.774
+MBTA campus ratio,68,0.5,1.622
+MBTA campus ratio,68,0.75,2.45
+MBTA campus ratio,68,1.0,3.259
+MBTA campus ratio,69,0.0,0.0
+MBTA campus ratio,69,0.25,0.717
+MBTA campus ratio,69,0.5,1.437
+MBTA campus ratio,69,0.75,2.073
+MBTA campus ratio,69,1.0,2.841
+MBTA campus ratio,70,0.0,0.0
+MBTA campus ratio,70,0.25,0.521
+MBTA campus ratio,70,0.5,1.346
+MBTA campus ratio,70,0.75,1.976
+MBTA campus ratio,70,1.0,2.78
+MBTA campus ratio,71,0.0,0.0
+MBTA campus ratio,71,0.25,0.188
+MBTA campus ratio,71,0.5,1.01
+MBTA campus ratio,71,0.75,1.853
+MBTA campus ratio,71,1.0,2.644
+MBTA campus ratio,72,0.0,0.0
+MBTA campus ratio,72,0.25,0.669
+MBTA campus ratio,72,0.5,1.408
+MBTA campus ratio,72,0.75,2.155
+MBTA campus ratio,72,1.0,2.825
+MBTA campus ratio,73,0.0,0.0
+MBTA campus ratio,73,0.25,0.385
+MBTA campus ratio,73,0.5,0.883
+MBTA campus ratio,73,0.75,1.331
+MBTA campus ratio,73,1.0,1.806
+MBTA campus ratio,74,0.0,0.0
+MBTA campus ratio,74,0.25,0.481
+MBTA campus ratio,74,0.5,0.968
+MBTA campus ratio,74,0.75,1.446
+MBTA campus ratio,74,1.0,1.879
+MBTA campus ratio,75,0.0,0.0
+MBTA campus ratio,75,0.25,0.308
+MBTA campus ratio,75,0.5,0.745
+MBTA campus ratio,75,0.75,1.199
+MBTA campus ratio,75,1.0,1.632
+MBTA campus ratio,76,0.0,0.0
+MBTA campus ratio,76,0.25,0.194
+MBTA campus ratio,76,0.5,0.426
+MBTA campus ratio,76,0.75,0.684
+MBTA campus ratio,76,1.0,0.926
+MBTA campus ratio,77,0.0,0.0
+MBTA campus ratio,77,0.25,0.16
+MBTA campus ratio,77,0.5,0.364
+MBTA campus ratio,77,0.75,0.568
+MBTA campus ratio,77,1.0,0.653
+MBTA campus ratio,78,0.0,0.0
+MBTA campus ratio,78,0.25,0.421
+MBTA campus ratio,78,0.5,1.035
+MBTA campus ratio,78,0.75,1.599
+MBTA campus ratio,78,1.0,2.214
+MBTA campus ratio,79,0.0,0.0
+MBTA campus ratio,79,0.25,0.31
+MBTA campus ratio,79,0.5,1.098
+MBTA campus ratio,79,0.75,1.496
+MBTA campus ratio,79,1.0,2.099
+MBTA campus ratio,80,0.0,0.0
+MBTA campus ratio,80,0.25,0.395
+MBTA campus ratio,80,0.5,1.117
+MBTA campus ratio,80,0.75,1.742
+MBTA campus ratio,80,1.0,2.355
+MBTA campus ratio,81,0.0,0.0
+MBTA campus ratio,81,0.25,0.565
+MBTA campus ratio,81,0.5,1.082
+MBTA campus ratio,81,0.75,1.616
+MBTA campus ratio,81,1.0,2.13
+MBTA campus ratio,82,0.0,0.0
+MBTA campus ratio,82,0.25,0.466
+MBTA campus ratio,82,0.5,0.954
+MBTA campus ratio,82,0.75,1.791
+MBTA campus ratio,82,1.0,2.468
+MBTA campus ratio,83,0.0,0.0
+MBTA campus ratio,83,0.25,0.468
+MBTA campus ratio,83,0.5,1.057
+MBTA campus ratio,83,0.75,1.711
+MBTA campus ratio,83,1.0,2.249
+MBTA campus ratio,84,0.0,0.0
+MBTA campus ratio,84,0.25,0.687
+MBTA campus ratio,84,0.5,1.43
+MBTA campus ratio,84,0.75,2.169
+MBTA campus ratio,84,1.0,3.017
+MBTA campus ratio,85,0.0,0.0
+MBTA campus ratio,85,0.25,0.2
+MBTA campus ratio,85,0.5,0.595
+MBTA campus ratio,85,0.75,0.888
+MBTA campus ratio,85,1.0,1.5
+MBTA campus ratio,86,0.0,0.0
+MBTA campus ratio,86,0.25,0.415
+MBTA campus ratio,86,0.5,0.905
+MBTA campus ratio,86,0.75,1.332
+MBTA campus ratio,86,1.0,1.893
+MBTA campus ratio,87,0.0,0.0
+MBTA campus ratio,87,0.25,0.394
+MBTA campus ratio,87,0.5,1.133
+MBTA campus ratio,87,0.75,1.728
+MBTA campus ratio,87,1.0,2.293
+MBTA campus ratio,88,0.0,0.0
+MBTA campus ratio,88,0.25,0.612
+MBTA campus ratio,88,0.5,1.509
+MBTA campus ratio,88,0.75,2.192
+MBTA campus ratio,88,1.0,3.117
+MBTA campus ratio,89,0.0,0.0
+MBTA campus ratio,89,0.25,0.395
+MBTA campus ratio,89,0.5,0.968
+MBTA campus ratio,89,0.75,1.718
+MBTA campus ratio,89,1.0,2.302
+MBTA campus ratio,90,0.0,0.0
+MBTA campus ratio,90,0.25,0.445
+MBTA campus ratio,90,0.5,0.991
+MBTA campus ratio,90,0.75,1.388
+MBTA campus ratio,90,1.0,1.936
+MBTA campus ratio,91,0.0,0.0
+MBTA campus ratio,91,0.25,0.668
+MBTA campus ratio,91,0.5,1.469
+MBTA campus ratio,91,0.75,2.142
+MBTA campus ratio,91,1.0,2.716
+MBTA campus ratio,92,0.0,0.0
+MBTA campus ratio,92,0.25,-0.048
+MBTA campus ratio,92,0.5,-0.089
+MBTA campus ratio,92,0.75,-0.118
+MBTA campus ratio,92,1.0,0.094
+MBTA campus ratio,93,0.0,0.0
+MBTA campus ratio,93,0.25,0.507
+MBTA campus ratio,93,0.5,1.244
+MBTA campus ratio,93,0.75,1.967
+MBTA campus ratio,93,1.0,2.605
+MBTA campus ratio,94,0.0,0.0
+MBTA campus ratio,94,0.25,0.118
+MBTA campus ratio,94,0.5,0.301
+MBTA campus ratio,94,0.75,0.471
+MBTA campus ratio,94,1.0,0.608
+MBTA campus ratio,95,0.0,0.0
+MBTA campus ratio,95,0.25,0.523
+MBTA campus ratio,95,0.5,1.11
+MBTA campus ratio,95,0.75,1.711
+MBTA campus ratio,95,1.0,2.3
+MBTA campus ratio,96,0.0,0.0
+MBTA campus ratio,96,0.25,0.244
+MBTA campus ratio,96,0.5,0.663
+MBTA campus ratio,96,0.75,1.102
+MBTA campus ratio,96,1.0,1.719
+MBTA campus ratio,97,0.0,0.0
+MBTA campus ratio,97,0.25,0.664
+MBTA campus ratio,97,0.5,1.416
+MBTA campus ratio,97,0.75,2.339
+MBTA campus ratio,97,1.0,3.101
+MBTA campus ratio,98,0.0,0.0
+MBTA campus ratio,98,0.25,0.735
+MBTA campus ratio,98,0.5,1.46
+MBTA campus ratio,98,0.75,2.006
+MBTA campus ratio,98,1.0,2.723
+MBTA campus ratio,99,0.0,0.0
+MBTA campus ratio,99,0.25,0.559
+MBTA campus ratio,99,0.5,1.214
+MBTA campus ratio,99,0.75,1.92
+MBTA campus ratio,99,1.0,2.522
+MBTA campus ratio,100,0.0,0.0
+MBTA campus ratio,100,0.25,0.307
+MBTA campus ratio,100,0.5,0.73
+MBTA campus ratio,100,0.75,1.15
+MBTA campus ratio,100,1.0,1.618
+Bluebikes total,1,0.0,0.0
+Bluebikes total,1,0.25,6.537
+Bluebikes total,1,0.5,13.436
+Bluebikes total,1,0.75,20.696
+Bluebikes total,1,1.0,28.343
+Bluebikes total,2,0.0,0.0
+Bluebikes total,2,0.25,8.838
+Bluebikes total,2,0.5,17.564
+Bluebikes total,2,0.75,26.968
+Bluebikes total,2,1.0,37.398
+Bluebikes total,3,0.0,0.0
+Bluebikes total,3,0.25,7.424
+Bluebikes total,3,0.5,14.523
+Bluebikes total,3,0.75,22.009
+Bluebikes total,3,1.0,30.059
+Bluebikes total,4,0.0,0.0
+Bluebikes total,4,0.25,6.637
+Bluebikes total,4,0.5,12.134
+Bluebikes total,4,0.75,17.64
+Bluebikes total,4,1.0,23.398
+Bluebikes total,5,0.0,0.0
+Bluebikes total,5,0.25,5.473
+Bluebikes total,5,0.5,10.881
+Bluebikes total,5,0.75,16.519
+Bluebikes total,5,1.0,22.619
+Bluebikes total,6,0.0,0.0
+Bluebikes total,6,0.25,6.552
+Bluebikes total,6,0.5,13.051
+Bluebikes total,6,0.75,20.519
+Bluebikes total,6,1.0,28.487
+Bluebikes total,7,0.0,0.0
+Bluebikes total,7,0.25,8.145
+Bluebikes total,7,0.5,16.269
+Bluebikes total,7,0.75,24.993
+Bluebikes total,7,1.0,34.286
+Bluebikes total,8,0.0,0.0
+Bluebikes total,8,0.25,6.288
+Bluebikes total,8,0.5,13.131
+Bluebikes total,8,0.75,20.188
+Bluebikes total,8,1.0,28.056
+Bluebikes total,9,0.0,0.0
+Bluebikes total,9,0.25,6.553
+Bluebikes total,9,0.5,13.585
+Bluebikes total,9,0.75,20.73
+Bluebikes total,9,1.0,28.789
+Bluebikes total,10,0.0,0.0
+Bluebikes total,10,0.25,6.196
+Bluebikes total,10,0.5,12.62
+Bluebikes total,10,0.75,19.263
+Bluebikes total,10,1.0,26.601
+Bluebikes total,11,0.0,0.0
+Bluebikes total,11,0.25,5.053
+Bluebikes total,11,0.5,10.2
+Bluebikes total,11,0.75,15.783
+Bluebikes total,11,1.0,21.627
+Bluebikes total,12,0.0,0.0
+Bluebikes total,12,0.25,5.162
+Bluebikes total,12,0.5,10.237
+Bluebikes total,12,0.75,15.5
+Bluebikes total,12,1.0,20.934
+Bluebikes total,13,0.0,0.0
+Bluebikes total,13,0.25,7.425
+Bluebikes total,13,0.5,15.119
+Bluebikes total,13,0.75,23.205
+Bluebikes total,13,1.0,31.886
+Bluebikes total,14,0.0,0.0
+Bluebikes total,14,0.25,6.548
+Bluebikes total,14,0.5,13.415
+Bluebikes total,14,0.75,20.174
+Bluebikes total,14,1.0,27.693
+Bluebikes total,15,0.0,0.0
+Bluebikes total,15,0.25,4.932
+Bluebikes total,15,0.5,9.595
+Bluebikes total,15,0.75,14.507
+Bluebikes total,15,1.0,19.331
+Bluebikes total,16,0.0,0.0
+Bluebikes total,16,0.25,7.806
+Bluebikes total,16,0.5,16.305
+Bluebikes total,16,0.75,25.441
+Bluebikes total,16,1.0,35.459
+Bluebikes total,17,0.0,0.0
+Bluebikes total,17,0.25,6.997
+Bluebikes total,17,0.5,13.415
+Bluebikes total,17,0.75,20.113
+Bluebikes total,17,1.0,26.911
+Bluebikes total,18,0.0,0.0
+Bluebikes total,18,0.25,7.01
+Bluebikes total,18,0.5,14.357
+Bluebikes total,18,0.75,21.978
+Bluebikes total,18,1.0,30.47
+Bluebikes total,19,0.0,0.0
+Bluebikes total,19,0.25,6.849
+Bluebikes total,19,0.5,13.252
+Bluebikes total,19,0.75,19.671
+Bluebikes total,19,1.0,27.285
+Bluebikes total,20,0.0,0.0
+Bluebikes total,20,0.25,7.363
+Bluebikes total,20,0.5,15.091
+Bluebikes total,20,0.75,22.796
+Bluebikes total,20,1.0,31.155
+Bluebikes total,21,0.0,0.0
+Bluebikes total,21,0.25,7.056
+Bluebikes total,21,0.5,14.044
+Bluebikes total,21,0.75,21.348
+Bluebikes total,21,1.0,28.864
+Bluebikes total,22,0.0,0.0
+Bluebikes total,22,0.25,5.703
+Bluebikes total,22,0.5,10.925
+Bluebikes total,22,0.75,16.77
+Bluebikes total,22,1.0,23.093
+Bluebikes total,23,0.0,0.0
+Bluebikes total,23,0.25,5.765
+Bluebikes total,23,0.5,11.518
+Bluebikes total,23,0.75,17.464
+Bluebikes total,23,1.0,23.747
+Bluebikes total,24,0.0,0.0
+Bluebikes total,24,0.25,8.076
+Bluebikes total,24,0.5,15.977
+Bluebikes total,24,0.75,23.918
+Bluebikes total,24,1.0,32.179
+Bluebikes total,25,0.0,0.0
+Bluebikes total,25,0.25,5.639
+Bluebikes total,25,0.5,11.355
+Bluebikes total,25,0.75,17.018
+Bluebikes total,25,1.0,22.941
+Bluebikes total,26,0.0,0.0
+Bluebikes total,26,0.25,7.363
+Bluebikes total,26,0.5,15.038
+Bluebikes total,26,0.75,23.059
+Bluebikes total,26,1.0,31.546
+Bluebikes total,27,0.0,0.0
+Bluebikes total,27,0.25,6.485
+Bluebikes total,27,0.5,12.659
+Bluebikes total,27,0.75,19.143
+Bluebikes total,27,1.0,26.374
+Bluebikes total,28,0.0,0.0
+Bluebikes total,28,0.25,7.138
+Bluebikes total,28,0.5,14.465
+Bluebikes total,28,0.75,22.214
+Bluebikes total,28,1.0,30.671
+Bluebikes total,29,0.0,0.0
+Bluebikes total,29,0.25,6.96
+Bluebikes total,29,0.5,13.851
+Bluebikes total,29,0.75,20.638
+Bluebikes total,29,1.0,28.395
+Bluebikes total,30,0.0,0.0
+Bluebikes total,30,0.25,6.37
+Bluebikes total,30,0.5,12.868
+Bluebikes total,30,0.75,19.69
+Bluebikes total,30,1.0,27.476
+Bluebikes total,31,0.0,0.0
+Bluebikes total,31,0.25,6.293
+Bluebikes total,31,0.5,11.792
+Bluebikes total,31,0.75,17.558
+Bluebikes total,31,1.0,23.671
+Bluebikes total,32,0.0,0.0
+Bluebikes total,32,0.25,7.345
+Bluebikes total,32,0.5,14.903
+Bluebikes total,32,0.75,22.637
+Bluebikes total,32,1.0,30.918
+Bluebikes total,33,0.0,0.0
+Bluebikes total,33,0.25,6.355
+Bluebikes total,33,0.5,13.418
+Bluebikes total,33,0.75,20.28
+Bluebikes total,33,1.0,28.152
+Bluebikes total,34,0.0,0.0
+Bluebikes total,34,0.25,6.913
+Bluebikes total,34,0.5,13.604
+Bluebikes total,34,0.75,20.363
+Bluebikes total,34,1.0,27.455
+Bluebikes total,35,0.0,0.0
+Bluebikes total,35,0.25,5.133
+Bluebikes total,35,0.5,10.508
+Bluebikes total,35,0.75,15.855
+Bluebikes total,35,1.0,21.507
+Bluebikes total,36,0.0,0.0
+Bluebikes total,36,0.25,8.518
+Bluebikes total,36,0.5,16.798
+Bluebikes total,36,0.75,25.706
+Bluebikes total,36,1.0,35.523
+Bluebikes total,37,0.0,0.0
+Bluebikes total,37,0.25,6.228
+Bluebikes total,37,0.5,12.844
+Bluebikes total,37,0.75,19.001
+Bluebikes total,37,1.0,25.547
+Bluebikes total,38,0.0,0.0
+Bluebikes total,38,0.25,8.337
+Bluebikes total,38,0.5,17.341
+Bluebikes total,38,0.75,26.974
+Bluebikes total,38,1.0,37.058
+Bluebikes total,39,0.0,0.0
+Bluebikes total,39,0.25,5.921
+Bluebikes total,39,0.5,12.079
+Bluebikes total,39,0.75,18.335
+Bluebikes total,39,1.0,25.159
+Bluebikes total,40,0.0,0.0
+Bluebikes total,40,0.25,6.619
+Bluebikes total,40,0.5,13.557
+Bluebikes total,40,0.75,20.855
+Bluebikes total,40,1.0,28.7
+Bluebikes total,41,0.0,0.0
+Bluebikes total,41,0.25,8.509
+Bluebikes total,41,0.5,17.669
+Bluebikes total,41,0.75,27.532
+Bluebikes total,41,1.0,38.167
+Bluebikes total,42,0.0,0.0
+Bluebikes total,42,0.25,7.344
+Bluebikes total,42,0.5,14.762
+Bluebikes total,42,0.75,22.57
+Bluebikes total,42,1.0,31.197
+Bluebikes total,43,0.0,0.0
+Bluebikes total,43,0.25,7.122
+Bluebikes total,43,0.5,13.963
+Bluebikes total,43,0.75,20.985
+Bluebikes total,43,1.0,28.711
+Bluebikes total,44,0.0,0.0
+Bluebikes total,44,0.25,6.812
+Bluebikes total,44,0.5,13.745
+Bluebikes total,44,0.75,21.13
+Bluebikes total,44,1.0,29.515
+Bluebikes total,45,0.0,0.0
+Bluebikes total,45,0.25,7.362
+Bluebikes total,45,0.5,15.176
+Bluebikes total,45,0.75,23.339
+Bluebikes total,45,1.0,31.905
+Bluebikes total,46,0.0,0.0
+Bluebikes total,46,0.25,7.592
+Bluebikes total,46,0.5,14.781
+Bluebikes total,46,0.75,22.929
+Bluebikes total,46,1.0,31.322
+Bluebikes total,47,0.0,0.0
+Bluebikes total,47,0.25,5.665
+Bluebikes total,47,0.5,11.295
+Bluebikes total,47,0.75,16.933
+Bluebikes total,47,1.0,22.781
+Bluebikes total,48,0.0,0.0
+Bluebikes total,48,0.25,5.532
+Bluebikes total,48,0.5,11.376
+Bluebikes total,48,0.75,17.2
+Bluebikes total,48,1.0,23.278
+Bluebikes total,49,0.0,0.0
+Bluebikes total,49,0.25,7.393
+Bluebikes total,49,0.5,15.193
+Bluebikes total,49,0.75,22.595
+Bluebikes total,49,1.0,31.02
+Bluebikes total,50,0.0,0.0
+Bluebikes total,50,0.25,6.91
+Bluebikes total,50,0.5,14.058
+Bluebikes total,50,0.75,21.487
+Bluebikes total,50,1.0,29.434
+Bluebikes total,51,0.0,0.0
+Bluebikes total,51,0.25,6.673
+Bluebikes total,51,0.5,14.136
+Bluebikes total,51,0.75,22.401
+Bluebikes total,51,1.0,30.505
+Bluebikes total,52,0.0,0.0
+Bluebikes total,52,0.25,7.327
+Bluebikes total,52,0.5,14.776
+Bluebikes total,52,0.75,22.554
+Bluebikes total,52,1.0,30.658
+Bluebikes total,53,0.0,0.0
+Bluebikes total,53,0.25,6.073
+Bluebikes total,53,0.5,13.153
+Bluebikes total,53,0.75,19.971
+Bluebikes total,53,1.0,27.201
+Bluebikes total,54,0.0,0.0
+Bluebikes total,54,0.25,8.155
+Bluebikes total,54,0.5,17.235
+Bluebikes total,54,0.75,26.44
+Bluebikes total,54,1.0,36.638
+Bluebikes total,55,0.0,0.0
+Bluebikes total,55,0.25,5.715
+Bluebikes total,55,0.5,11.897
+Bluebikes total,55,0.75,18.569
+Bluebikes total,55,1.0,25.294
+Bluebikes total,56,0.0,0.0
+Bluebikes total,56,0.25,6.259
+Bluebikes total,56,0.5,12.45
+Bluebikes total,56,0.75,18.155
+Bluebikes total,56,1.0,24.471
+Bluebikes total,57,0.0,0.0
+Bluebikes total,57,0.25,5.384
+Bluebikes total,57,0.5,11.066
+Bluebikes total,57,0.75,16.842
+Bluebikes total,57,1.0,23.089
+Bluebikes total,58,0.0,0.0
+Bluebikes total,58,0.25,6.148
+Bluebikes total,58,0.5,12.53
+Bluebikes total,58,0.75,19.394
+Bluebikes total,58,1.0,26.64
+Bluebikes total,59,0.0,0.0
+Bluebikes total,59,0.25,7.399
+Bluebikes total,59,0.5,14.337
+Bluebikes total,59,0.75,21.618
+Bluebikes total,59,1.0,29.41
+Bluebikes total,60,0.0,0.0
+Bluebikes total,60,0.25,6.815
+Bluebikes total,60,0.5,12.501
+Bluebikes total,60,0.75,19.219
+Bluebikes total,60,1.0,27.117
+Bluebikes total,61,0.0,0.0
+Bluebikes total,61,0.25,4.201
+Bluebikes total,61,0.5,8.051
+Bluebikes total,61,0.75,11.678
+Bluebikes total,61,1.0,15.418
+Bluebikes total,62,0.0,0.0
+Bluebikes total,62,0.25,8.197
+Bluebikes total,62,0.5,17.3
+Bluebikes total,62,0.75,26.949
+Bluebikes total,62,1.0,37.422
+Bluebikes total,63,0.0,0.0
+Bluebikes total,63,0.25,6.17
+Bluebikes total,63,0.5,12.656
+Bluebikes total,63,0.75,19.522
+Bluebikes total,63,1.0,26.777
+Bluebikes total,64,0.0,0.0
+Bluebikes total,64,0.25,6.866
+Bluebikes total,64,0.5,14.375
+Bluebikes total,64,0.75,22.029
+Bluebikes total,64,1.0,30.533
+Bluebikes total,65,0.0,0.0
+Bluebikes total,65,0.25,4.765
+Bluebikes total,65,0.5,9.398
+Bluebikes total,65,0.75,14.251
+Bluebikes total,65,1.0,19.139
+Bluebikes total,66,0.0,0.0
+Bluebikes total,66,0.25,7.363
+Bluebikes total,66,0.5,16.285
+Bluebikes total,66,0.75,25.202
+Bluebikes total,66,1.0,35.077
+Bluebikes total,67,0.0,0.0
+Bluebikes total,67,0.25,6.22
+Bluebikes total,67,0.5,12.375
+Bluebikes total,67,0.75,18.721
+Bluebikes total,67,1.0,25.246
+Bluebikes total,68,0.0,0.0
+Bluebikes total,68,0.25,6.198
+Bluebikes total,68,0.5,12.209
+Bluebikes total,68,0.75,18.446
+Bluebikes total,68,1.0,25.867
+Bluebikes total,69,0.0,0.0
+Bluebikes total,69,0.25,6.186
+Bluebikes total,69,0.5,12.614
+Bluebikes total,69,0.75,19.278
+Bluebikes total,69,1.0,26.141
+Bluebikes total,70,0.0,0.0
+Bluebikes total,70,0.25,6.159
+Bluebikes total,70,0.5,11.968
+Bluebikes total,70,0.75,17.993
+Bluebikes total,70,1.0,24.331
+Bluebikes total,71,0.0,0.0
+Bluebikes total,71,0.25,6.467
+Bluebikes total,71,0.5,13.181
+Bluebikes total,71,0.75,20.008
+Bluebikes total,71,1.0,27.492
+Bluebikes total,72,0.0,0.0
+Bluebikes total,72,0.25,5.504
+Bluebikes total,72,0.5,11.128
+Bluebikes total,72,0.75,16.914
+Bluebikes total,72,1.0,23.033
+Bluebikes total,73,0.0,0.0
+Bluebikes total,73,0.25,8.443
+Bluebikes total,73,0.5,16.641
+Bluebikes total,73,0.75,25.489
+Bluebikes total,73,1.0,35.276
+Bluebikes total,74,0.0,0.0
+Bluebikes total,74,0.25,6.939
+Bluebikes total,74,0.5,13.787
+Bluebikes total,74,0.75,21.25
+Bluebikes total,74,1.0,29.015
+Bluebikes total,75,0.0,0.0
+Bluebikes total,75,0.25,5.114
+Bluebikes total,75,0.5,10.307
+Bluebikes total,75,0.75,15.599
+Bluebikes total,75,1.0,21.157
+Bluebikes total,76,0.0,0.0
+Bluebikes total,76,0.25,7.851
+Bluebikes total,76,0.5,16.321
+Bluebikes total,76,0.75,25.011
+Bluebikes total,76,1.0,34.635
+Bluebikes total,77,0.0,0.0
+Bluebikes total,77,0.25,7.607
+Bluebikes total,77,0.5,16.03
+Bluebikes total,77,0.75,24.332
+Bluebikes total,77,1.0,33.334
+Bluebikes total,78,0.0,0.0
+Bluebikes total,78,0.25,7.378
+Bluebikes total,78,0.5,15.191
+Bluebikes total,78,0.75,23.509
+Bluebikes total,78,1.0,32.409
+Bluebikes total,79,0.0,0.0
+Bluebikes total,79,0.25,9.134
+Bluebikes total,79,0.5,18.558
+Bluebikes total,79,0.75,28.627
+Bluebikes total,79,1.0,39.247
+Bluebikes total,80,0.0,0.0
+Bluebikes total,80,0.25,8.712
+Bluebikes total,80,0.5,17.864
+Bluebikes total,80,0.75,27.91
+Bluebikes total,80,1.0,38.556
+Bluebikes total,81,0.0,0.0
+Bluebikes total,81,0.25,5.565
+Bluebikes total,81,0.5,11.163
+Bluebikes total,81,0.75,16.862
+Bluebikes total,81,1.0,22.727
+Bluebikes total,82,0.0,0.0
+Bluebikes total,82,0.25,4.554
+Bluebikes total,82,0.5,9.075
+Bluebikes total,82,0.75,13.653
+Bluebikes total,82,1.0,18.303
+Bluebikes total,83,0.0,0.0
+Bluebikes total,83,0.25,7.363
+Bluebikes total,83,0.5,15.223
+Bluebikes total,83,0.75,23.381
+Bluebikes total,83,1.0,32.112
+Bluebikes total,84,0.0,0.0
+Bluebikes total,84,0.25,7.922
+Bluebikes total,84,0.5,15.694
+Bluebikes total,84,0.75,24.192
+Bluebikes total,84,1.0,33.677
+Bluebikes total,85,0.0,0.0
+Bluebikes total,85,0.25,6.585
+Bluebikes total,85,0.5,13.243
+Bluebikes total,85,0.75,19.578
+Bluebikes total,85,1.0,26.697
+Bluebikes total,86,0.0,0.0
+Bluebikes total,86,0.25,5.617
+Bluebikes total,86,0.5,11.348
+Bluebikes total,86,0.75,17.359
+Bluebikes total,86,1.0,23.422
+Bluebikes total,87,0.0,0.0
+Bluebikes total,87,0.25,5.842
+Bluebikes total,87,0.5,12.159
+Bluebikes total,87,0.75,18.848
+Bluebikes total,87,1.0,26.103
+Bluebikes total,88,0.0,0.0
+Bluebikes total,88,0.25,6.036
+Bluebikes total,88,0.5,11.893
+Bluebikes total,88,0.75,17.928
+Bluebikes total,88,1.0,24.556
+Bluebikes total,89,0.0,0.0
+Bluebikes total,89,0.25,6.463
+Bluebikes total,89,0.5,13.209
+Bluebikes total,89,0.75,20.254
+Bluebikes total,89,1.0,27.6
+Bluebikes total,90,0.0,0.0
+Bluebikes total,90,0.25,7.087
+Bluebikes total,90,0.5,13.659
+Bluebikes total,90,0.75,20.639
+Bluebikes total,90,1.0,28.234
+Bluebikes total,91,0.0,0.0
+Bluebikes total,91,0.25,7.424
+Bluebikes total,91,0.5,14.102
+Bluebikes total,91,0.75,21.126
+Bluebikes total,91,1.0,28.238
+Bluebikes total,92,0.0,0.0
+Bluebikes total,92,0.25,4.533
+Bluebikes total,92,0.5,8.915
+Bluebikes total,92,0.75,13.767
+Bluebikes total,92,1.0,18.352
+Bluebikes total,93,0.0,0.0
+Bluebikes total,93,0.25,5.767
+Bluebikes total,93,0.5,11.798
+Bluebikes total,93,0.75,18.203
+Bluebikes total,93,1.0,24.944
+Bluebikes total,94,0.0,0.0
+Bluebikes total,94,0.25,8.163
+Bluebikes total,94,0.5,16.514
+Bluebikes total,94,0.75,25.317
+Bluebikes total,94,1.0,34.709
+Bluebikes total,95,0.0,0.0
+Bluebikes total,95,0.25,7.653
+Bluebikes total,95,0.5,15.239
+Bluebikes total,95,0.75,23.099
+Bluebikes total,95,1.0,31.723
+Bluebikes total,96,0.0,0.0
+Bluebikes total,96,0.25,8.205
+Bluebikes total,96,0.5,16.193
+Bluebikes total,96,0.75,24.604
+Bluebikes total,96,1.0,33.88
+Bluebikes total,97,0.0,0.0
+Bluebikes total,97,0.25,6.28
+Bluebikes total,97,0.5,12.603
+Bluebikes total,97,0.75,19.156
+Bluebikes total,97,1.0,26.07
+Bluebikes total,98,0.0,0.0
+Bluebikes total,98,0.25,5.569
+Bluebikes total,98,0.5,11.007
+Bluebikes total,98,0.75,16.92
+Bluebikes total,98,1.0,23.234
+Bluebikes total,99,0.0,0.0
+Bluebikes total,99,0.25,6.059
+Bluebikes total,99,0.5,11.914
+Bluebikes total,99,0.75,17.763
+Bluebikes total,99,1.0,24.052
+Bluebikes total,100,0.0,0.0
+Bluebikes total,100,0.25,5.857
+Bluebikes total,100,0.5,12.816
+Bluebikes total,100,0.75,20.559
+Bluebikes total,100,1.0,28.093
+MBTA total,1,0.0,0.0
+MBTA total,1,0.25,5.41
+MBTA total,1,0.5,10.278
+MBTA total,1,0.75,15.053
+MBTA total,1,1.0,20.964
+MBTA total,2,0.0,0.0
+MBTA total,2,0.25,3.265
+MBTA total,2,0.5,6.444
+MBTA total,2,0.75,9.944
+MBTA total,2,1.0,14.3
+MBTA total,3,0.0,0.0
+MBTA total,3,0.25,3.226
+MBTA total,3,0.5,7.069
+MBTA total,3,0.75,10.421
+MBTA total,3,1.0,15.764
+MBTA total,4,0.0,0.0
+MBTA total,4,0.25,4.619
+MBTA total,4,0.5,9.651
+MBTA total,4,0.75,14.822
+MBTA total,4,1.0,21.095
+MBTA total,5,0.0,0.0
+MBTA total,5,0.25,3.111
+MBTA total,5,0.5,5.882
+MBTA total,5,0.75,8.576
+MBTA total,5,1.0,13.094
+MBTA total,6,0.0,0.0
+MBTA total,6,0.25,4.138
+MBTA total,6,0.5,8.337
+MBTA total,6,0.75,12.583
+MBTA total,6,1.0,18.061
+MBTA total,7,0.0,0.0
+MBTA total,7,0.25,4.218
+MBTA total,7,0.5,8.38
+MBTA total,7,0.75,12.641
+MBTA total,7,1.0,17.783
+MBTA total,8,0.0,0.0
+MBTA total,8,0.25,4.91
+MBTA total,8,0.5,9.652
+MBTA total,8,0.75,14.127
+MBTA total,8,1.0,20.633
+MBTA total,9,0.0,0.0
+MBTA total,9,0.25,3.011
+MBTA total,9,0.5,6.308
+MBTA total,9,0.75,9.006
+MBTA total,9,1.0,14.082
+MBTA total,10,0.0,0.0
+MBTA total,10,0.25,4.324
+MBTA total,10,0.5,8.971
+MBTA total,10,0.75,13.502
+MBTA total,10,1.0,18.856
+MBTA total,11,0.0,0.0
+MBTA total,11,0.25,3.927
+MBTA total,11,0.5,6.984
+MBTA total,11,0.75,10.739
+MBTA total,11,1.0,15.566
+MBTA total,12,0.0,0.0
+MBTA total,12,0.25,4.311
+MBTA total,12,0.5,8.826
+MBTA total,12,0.75,13.027
+MBTA total,12,1.0,18.625
+MBTA total,13,0.0,0.0
+MBTA total,13,0.25,4.095
+MBTA total,13,0.5,7.775
+MBTA total,13,0.75,11.482
+MBTA total,13,1.0,16.714
+MBTA total,14,0.0,0.0
+MBTA total,14,0.25,3.896
+MBTA total,14,0.5,7.491
+MBTA total,14,0.75,11.326
+MBTA total,14,1.0,16.373
+MBTA total,15,0.0,0.0
+MBTA total,15,0.25,3.362
+MBTA total,15,0.5,7.608
+MBTA total,15,0.75,11.968
+MBTA total,15,1.0,17.049
+MBTA total,16,0.0,0.0
+MBTA total,16,0.25,4.737
+MBTA total,16,0.5,9.828
+MBTA total,16,0.75,14.859
+MBTA total,16,1.0,20.561
+MBTA total,17,0.0,0.0
+MBTA total,17,0.25,3.97
+MBTA total,17,0.5,7.901
+MBTA total,17,0.75,11.564
+MBTA total,17,1.0,16.047
+MBTA total,18,0.0,0.0
+MBTA total,18,0.25,4.284
+MBTA total,18,0.5,8.67
+MBTA total,18,0.75,13.504
+MBTA total,18,1.0,19.864
+MBTA total,19,0.0,0.0
+MBTA total,19,0.25,4.46
+MBTA total,19,0.5,8.83
+MBTA total,19,0.75,13.198
+MBTA total,19,1.0,18.723
+MBTA total,20,0.0,0.0
+MBTA total,20,0.25,3.473
+MBTA total,20,0.5,6.922
+MBTA total,20,0.75,10.25
+MBTA total,20,1.0,14.214
+MBTA total,21,0.0,0.0
+MBTA total,21,0.25,3.807
+MBTA total,21,0.5,7.822
+MBTA total,21,0.75,11.791
+MBTA total,21,1.0,16.85
+MBTA total,22,0.0,0.0
+MBTA total,22,0.25,3.723
+MBTA total,22,0.5,6.355
+MBTA total,22,0.75,8.822
+MBTA total,22,1.0,14.353
+MBTA total,23,0.0,0.0
+MBTA total,23,0.25,4.222
+MBTA total,23,0.5,8.609
+MBTA total,23,0.75,13.198
+MBTA total,23,1.0,18.674
+MBTA total,24,0.0,0.0
+MBTA total,24,0.25,6.033
+MBTA total,24,0.5,11.964
+MBTA total,24,0.75,17.76
+MBTA total,24,1.0,25.284
+MBTA total,25,0.0,0.0
+MBTA total,25,0.25,4.822
+MBTA total,25,0.5,9.708
+MBTA total,25,0.75,14.641
+MBTA total,25,1.0,20.905
+MBTA total,26,0.0,0.0
+MBTA total,26,0.25,3.14
+MBTA total,26,0.5,6.273
+MBTA total,26,0.75,9.394
+MBTA total,26,1.0,14.394
+MBTA total,27,0.0,0.0
+MBTA total,27,0.25,3.648
+MBTA total,27,0.5,7.453
+MBTA total,27,0.75,11.136
+MBTA total,27,1.0,15.876
+MBTA total,28,0.0,0.0
+MBTA total,28,0.25,3.713
+MBTA total,28,0.5,8.48
+MBTA total,28,0.75,12.655
+MBTA total,28,1.0,17.978
+MBTA total,29,0.0,0.0
+MBTA total,29,0.25,3.953
+MBTA total,29,0.5,6.907
+MBTA total,29,0.75,9.668
+MBTA total,29,1.0,14.365
+MBTA total,30,0.0,0.0
+MBTA total,30,0.25,3.058
+MBTA total,30,0.5,5.095
+MBTA total,30,0.75,8.011
+MBTA total,30,1.0,12.624
+MBTA total,31,0.0,0.0
+MBTA total,31,0.25,4.603
+MBTA total,31,0.5,7.798
+MBTA total,31,0.75,11.162
+MBTA total,31,1.0,16.05
+MBTA total,32,0.0,0.0
+MBTA total,32,0.25,3.867
+MBTA total,32,0.5,7.992
+MBTA total,32,0.75,12.136
+MBTA total,32,1.0,17.406
+MBTA total,33,0.0,0.0
+MBTA total,33,0.25,4.261
+MBTA total,33,0.5,7.986
+MBTA total,33,0.75,12.271
+MBTA total,33,1.0,17.54
+MBTA total,34,0.0,0.0
+MBTA total,34,0.25,2.782
+MBTA total,34,0.5,5.133
+MBTA total,34,0.75,7.551
+MBTA total,34,1.0,10.882
+MBTA total,35,0.0,0.0
+MBTA total,35,0.25,2.989
+MBTA total,35,0.5,6.293
+MBTA total,35,0.75,9.323
+MBTA total,35,1.0,13.391
+MBTA total,36,0.0,0.0
+MBTA total,36,0.25,3.376
+MBTA total,36,0.5,6.28
+MBTA total,36,0.75,9.533
+MBTA total,36,1.0,14.37
+MBTA total,37,0.0,0.0
+MBTA total,37,0.25,4.171
+MBTA total,37,0.5,8.618
+MBTA total,37,0.75,13.282
+MBTA total,37,1.0,18.721
+MBTA total,38,0.0,0.0
+MBTA total,38,0.25,4.432
+MBTA total,38,0.5,8.994
+MBTA total,38,0.75,13.806
+MBTA total,38,1.0,19.874
+MBTA total,39,0.0,0.0
+MBTA total,39,0.25,4.153
+MBTA total,39,0.5,8.164
+MBTA total,39,0.75,12.003
+MBTA total,39,1.0,16.927
+MBTA total,40,0.0,0.0
+MBTA total,40,0.25,4.186
+MBTA total,40,0.5,8.568
+MBTA total,40,0.75,12.731
+MBTA total,40,1.0,18.718
+MBTA total,41,0.0,0.0
+MBTA total,41,0.25,3.685
+MBTA total,41,0.5,7.731
+MBTA total,41,0.75,12.18
+MBTA total,41,1.0,16.968
+MBTA total,42,0.0,0.0
+MBTA total,42,0.25,3.74
+MBTA total,42,0.5,7.74
+MBTA total,42,0.75,11.772
+MBTA total,42,1.0,16.819
+MBTA total,43,0.0,0.0
+MBTA total,43,0.25,4.67
+MBTA total,43,0.5,8.235
+MBTA total,43,0.75,11.649
+MBTA total,43,1.0,16.704
+MBTA total,44,0.0,0.0
+MBTA total,44,0.25,4.974
+MBTA total,44,0.5,10.232
+MBTA total,44,0.75,15.451
+MBTA total,44,1.0,21.972
+MBTA total,45,0.0,0.0
+MBTA total,45,0.25,5.625
+MBTA total,45,0.5,11.482
+MBTA total,45,0.75,17.558
+MBTA total,45,1.0,23.861
+MBTA total,46,0.0,0.0
+MBTA total,46,0.25,5.122
+MBTA total,46,0.5,9.815
+MBTA total,46,0.75,14.666
+MBTA total,46,1.0,20.758
+MBTA total,47,0.0,0.0
+MBTA total,47,0.25,3.986
+MBTA total,47,0.5,7.94
+MBTA total,47,0.75,11.385
+MBTA total,47,1.0,15.551
+MBTA total,48,0.0,0.0
+MBTA total,48,0.25,3.725
+MBTA total,48,0.5,8.008
+MBTA total,48,0.75,11.629
+MBTA total,48,1.0,16.702
+MBTA total,49,0.0,0.0
+MBTA total,49,0.25,3.904
+MBTA total,49,0.5,7.89
+MBTA total,49,0.75,11.678
+MBTA total,49,1.0,16.583
+MBTA total,50,0.0,0.0
+MBTA total,50,0.25,4.16
+MBTA total,50,0.5,8.561
+MBTA total,50,0.75,12.692
+MBTA total,50,1.0,18.185
+MBTA total,51,0.0,0.0
+MBTA total,51,0.25,3.387
+MBTA total,51,0.5,7.335
+MBTA total,51,0.75,10.908
+MBTA total,51,1.0,15.415
+MBTA total,52,0.0,0.0
+MBTA total,52,0.25,4.302
+MBTA total,52,0.5,8.415
+MBTA total,52,0.75,12.195
+MBTA total,52,1.0,17.574
+MBTA total,53,0.0,0.0
+MBTA total,53,0.25,4.758
+MBTA total,53,0.5,9.605
+MBTA total,53,0.75,14.647
+MBTA total,53,1.0,20.173
+MBTA total,54,0.0,0.0
+MBTA total,54,0.25,3.746
+MBTA total,54,0.5,7.052
+MBTA total,54,0.75,9.663
+MBTA total,54,1.0,13.877
+MBTA total,55,0.0,0.0
+MBTA total,55,0.25,4.554
+MBTA total,55,0.5,9.308
+MBTA total,55,0.75,13.868
+MBTA total,55,1.0,18.828
+MBTA total,56,0.0,0.0
+MBTA total,56,0.25,4.114
+MBTA total,56,0.5,8.291
+MBTA total,56,0.75,12.002
+MBTA total,56,1.0,16.523
+MBTA total,57,0.0,0.0
+MBTA total,57,0.25,4.204
+MBTA total,57,0.5,8.761
+MBTA total,57,0.75,13.075
+MBTA total,57,1.0,18.541
+MBTA total,58,0.0,0.0
+MBTA total,58,0.25,4.329
+MBTA total,58,0.5,9.345
+MBTA total,58,0.75,13.602
+MBTA total,58,1.0,19.068
+MBTA total,59,0.0,0.0
+MBTA total,59,0.25,4.535
+MBTA total,59,0.5,8.673
+MBTA total,59,0.75,13.123
+MBTA total,59,1.0,18.458
+MBTA total,60,0.0,0.0
+MBTA total,60,0.25,3.399
+MBTA total,60,0.5,7.128
+MBTA total,60,0.75,10.508
+MBTA total,60,1.0,15.538
+MBTA total,61,0.0,0.0
+MBTA total,61,0.25,3.781
+MBTA total,61,0.5,8.31
+MBTA total,61,0.75,11.81
+MBTA total,61,1.0,17.334
+MBTA total,62,0.0,0.0
+MBTA total,62,0.25,3.255
+MBTA total,62,0.5,6.92
+MBTA total,62,0.75,11.05
+MBTA total,62,1.0,15.948
+MBTA total,63,0.0,0.0
+MBTA total,63,0.25,4.07
+MBTA total,63,0.5,8.201
+MBTA total,63,0.75,12.432
+MBTA total,63,1.0,16.757
+MBTA total,64,0.0,0.0
+MBTA total,64,0.25,3.202
+MBTA total,64,0.5,7.028
+MBTA total,64,0.75,10.172
+MBTA total,64,1.0,15.476
+MBTA total,65,0.0,0.0
+MBTA total,65,0.25,3.3
+MBTA total,65,0.5,6.941
+MBTA total,65,0.75,9.864
+MBTA total,65,1.0,15.221
+MBTA total,66,0.0,0.0
+MBTA total,66,0.25,3.879
+MBTA total,66,0.5,8.08
+MBTA total,66,0.75,12.019
+MBTA total,66,1.0,16.87
+MBTA total,67,0.0,0.0
+MBTA total,67,0.25,3.816
+MBTA total,67,0.5,7.767
+MBTA total,67,0.75,11.114
+MBTA total,67,1.0,16.178
+MBTA total,68,0.0,0.0
+MBTA total,68,0.25,3.583
+MBTA total,68,0.5,7.256
+MBTA total,68,0.75,11.089
+MBTA total,68,1.0,16.423
+MBTA total,69,0.0,0.0
+MBTA total,69,0.25,3.09
+MBTA total,69,0.5,6.73
+MBTA total,69,0.75,9.774
+MBTA total,69,1.0,15.053
+MBTA total,70,0.0,0.0
+MBTA total,70,0.25,4.283
+MBTA total,70,0.5,8.663
+MBTA total,70,0.75,13.081
+MBTA total,70,1.0,17.943
+MBTA total,71,0.0,0.0
+MBTA total,71,0.25,4.554
+MBTA total,71,0.5,8.689
+MBTA total,71,0.75,12.238
+MBTA total,71,1.0,18.263
+MBTA total,72,0.0,0.0
+MBTA total,72,0.25,3.706
+MBTA total,72,0.5,6.147
+MBTA total,72,0.75,8.818
+MBTA total,72,1.0,13.016
+MBTA total,73,0.0,0.0
+MBTA total,73,0.25,4.381
+MBTA total,73,0.5,9.512
+MBTA total,73,0.75,13.462
+MBTA total,73,1.0,19.616
+MBTA total,74,0.0,0.0
+MBTA total,74,0.25,3.801
+MBTA total,74,0.5,7.553
+MBTA total,74,0.75,11.404
+MBTA total,74,1.0,16.137
+MBTA total,75,0.0,0.0
+MBTA total,75,0.25,2.779
+MBTA total,75,0.5,5.975
+MBTA total,75,0.75,8.963
+MBTA total,75,1.0,13.929
+MBTA total,76,0.0,0.0
+MBTA total,76,0.25,4.493
+MBTA total,76,0.5,9.112
+MBTA total,76,0.75,13.491
+MBTA total,76,1.0,18.915
+MBTA total,77,0.0,0.0
+MBTA total,77,0.25,5.009
+MBTA total,77,0.5,9.932
+MBTA total,77,0.75,14.44
+MBTA total,77,1.0,20.954
+MBTA total,78,0.0,0.0
+MBTA total,78,0.25,4.752
+MBTA total,78,0.5,9.692
+MBTA total,78,0.75,14.482
+MBTA total,78,1.0,20.084
+MBTA total,79,0.0,0.0
+MBTA total,79,0.25,4.884
+MBTA total,79,0.5,9.699
+MBTA total,79,0.75,14.463
+MBTA total,79,1.0,20.307
+MBTA total,80,0.0,0.0
+MBTA total,80,0.25,3.637
+MBTA total,80,0.5,7.151
+MBTA total,80,0.75,10.498
+MBTA total,80,1.0,14.642
+MBTA total,81,0.0,0.0
+MBTA total,81,0.25,4.989
+MBTA total,81,0.5,9.973
+MBTA total,81,0.75,14.977
+MBTA total,81,1.0,21.233
+MBTA total,82,0.0,0.0
+MBTA total,82,0.25,3.136
+MBTA total,82,0.5,6.303
+MBTA total,82,0.75,9.566
+MBTA total,82,1.0,13.269
+MBTA total,83,0.0,0.0
+MBTA total,83,0.25,3.256
+MBTA total,83,0.5,7.361
+MBTA total,83,0.75,11.477
+MBTA total,83,1.0,17.164
+MBTA total,84,0.0,0.0
+MBTA total,84,0.25,4.388
+MBTA total,84,0.5,7.97
+MBTA total,84,0.75,11.671
+MBTA total,84,1.0,17.045
+MBTA total,85,0.0,0.0
+MBTA total,85,0.25,5.024
+MBTA total,85,0.5,10.433
+MBTA total,85,0.75,16.04
+MBTA total,85,1.0,23.061
+MBTA total,86,0.0,0.0
+MBTA total,86,0.25,3.844
+MBTA total,86,0.5,7.362
+MBTA total,86,0.75,10.516
+MBTA total,86,1.0,15.621
+MBTA total,87,0.0,0.0
+MBTA total,87,0.25,4.218
+MBTA total,87,0.5,7.705
+MBTA total,87,0.75,11.878
+MBTA total,87,1.0,16.774
+MBTA total,88,0.0,0.0
+MBTA total,88,0.25,4.615
+MBTA total,88,0.5,9.442
+MBTA total,88,0.75,14.028
+MBTA total,88,1.0,19.883
+MBTA total,89,0.0,0.0
+MBTA total,89,0.25,3.437
+MBTA total,89,0.5,7.017
+MBTA total,89,0.75,10.104
+MBTA total,89,1.0,14.842
+MBTA total,90,0.0,0.0
+MBTA total,90,0.25,4.378
+MBTA total,90,0.5,9.16
+MBTA total,90,0.75,13.573
+MBTA total,90,1.0,19.245
+MBTA total,91,0.0,0.0
+MBTA total,91,0.25,3.322
+MBTA total,91,0.5,6.857
+MBTA total,91,0.75,9.818
+MBTA total,91,1.0,14.015
+MBTA total,92,0.0,0.0
+MBTA total,92,0.25,1.777
+MBTA total,92,0.5,3.361
+MBTA total,92,0.75,5.118
+MBTA total,92,1.0,6.947
+MBTA total,93,0.0,0.0
+MBTA total,93,0.25,3.389
+MBTA total,93,0.5,7.074
+MBTA total,93,0.75,10.779
+MBTA total,93,1.0,15.86
+MBTA total,94,0.0,0.0
+MBTA total,94,0.25,3.508
+MBTA total,94,0.5,7.05
+MBTA total,94,0.75,9.847
+MBTA total,94,1.0,14.105
+MBTA total,95,0.0,0.0
+MBTA total,95,0.25,3.568
+MBTA total,95,0.5,7.32
+MBTA total,95,0.75,10.992
+MBTA total,95,1.0,16.668
+MBTA total,96,0.0,0.0
+MBTA total,96,0.25,3.483
+MBTA total,96,0.5,6.853
+MBTA total,96,0.75,10.34
+MBTA total,96,1.0,14.252
+MBTA total,97,0.0,0.0
+MBTA total,97,0.25,4.266
+MBTA total,97,0.5,8.662
+MBTA total,97,0.75,12.971
+MBTA total,97,1.0,17.996
+MBTA total,98,0.0,0.0
+MBTA total,98,0.25,3.698
+MBTA total,98,0.5,7.664
+MBTA total,98,0.75,11.222
+MBTA total,98,1.0,16.116
+MBTA total,99,0.0,0.0
+MBTA total,99,0.25,2.921
+MBTA total,99,0.5,5.775
+MBTA total,99,0.75,8.788
+MBTA total,99,1.0,12.555
+MBTA total,100,0.0,0.0
+MBTA total,100,0.25,3.897
+MBTA total,100,0.5,7.057
+MBTA total,100,0.75,10.509
+MBTA total,100,1.0,15.665
