@@ -1,0 +1,121 @@
+target,inputs,model,kind,reference,rmse,typical_error_pct,typical_error_pct_not_in_session,rmse_change_pct,rmse_change_pct_low,rmse_change_pct_high
+Bluebikes campus ratio,the comparison's,linear,single,gradient boosting,0.0914,9.5695,9.6222,48.6858,30.3736,69.3758
+Bluebikes campus ratio,the comparison's,ridge,single,gradient boosting,0.0917,9.6079,9.6772,49.2548,30.7251,70.0283
+Bluebikes campus ratio,the comparison's,gradient boosting,single,gradient boosting,0.0615,6.3393,6.8168,0.0,0.0,0.0
+Bluebikes campus ratio,the comparison's,"gradient boosting, tuned",single,gradient boosting,0.0603,6.2117,6.6469,-1.9532,-5.7667,2.5085
+Bluebikes campus ratio,the comparison's,random forest,single,gradient boosting,0.0704,7.2918,7.9384,14.5082,7.6503,22.3817
+Bluebikes campus ratio,the comparison's,extra trees,single,gradient boosting,0.0648,6.6972,7.3225,5.4669,-2.3333,14.0651
+Bluebikes campus ratio,the comparison's,neural network,single,gradient boosting,0.0582,5.9887,6.111,-5.3721,-14.7545,4.1489
+Bluebikes campus ratio,the comparison's,Gaussian process,single,gradient boosting,0.0685,7.086,7.6217,11.3836,-0.8204,25.8031
+Bluebikes campus ratio,the comparison's,support vector machine,single,gradient boosting,0.0686,7.1041,7.4293,11.659,-0.7138,26.485
+Bluebikes campus ratio,the comparison's,"ridge, then trees",single,gradient boosting,0.0612,6.3108,6.6836,-0.4363,-10.7002,12.0146
+Bluebikes campus ratio,the comparison's,"ridge, then neural network",single,gradient boosting,0.057,5.8703,6.0226,-7.1918,-16.65,2.6612
+Bluebikes campus ratio,the comparison's,"stacked, all",combined,gradient boosting,0.0538,5.5246,5.803,-12.5127,-20.3701,-4.767
+Bluebikes campus ratio,the comparison's,"stacked: ridge, tuned trees, neural network",combined,gradient boosting,0.0552,5.6792,5.9594,-10.131,-17.3278,-3.3782
+Bluebikes campus ratio,the comparison's,mean of all,combined,gradient boosting,0.0567,5.8382,6.1467,-7.6849,-15.0462,-1.0647
+Bluebikes campus ratio,the comparison's,"mean: ridge, tuned trees, neural network",combined,gradient boosting,0.0591,6.0835,6.3225,-3.919,-11.9428,3.636
+Bluebikes campus ratio,more inputs,linear,single,gradient boosting,0.0927,9.7119,9.7042,50.7984,31.7572,72.7666
+Bluebikes campus ratio,more inputs,ridge,single,gradient boosting,0.0933,9.7802,9.7998,51.8105,32.5034,72.8237
+Bluebikes campus ratio,more inputs,gradient boosting,single,gradient boosting,0.0627,6.4746,6.8924,2.0684,-1.3727,6.2143
+Bluebikes campus ratio,more inputs,"gradient boosting, tuned",single,gradient boosting,0.0601,6.1957,6.6198,-2.1981,-6.1928,3.2308
+Bluebikes campus ratio,more inputs,random forest,single,gradient boosting,0.0696,7.2109,7.6333,13.2804,6.8992,20.1016
+Bluebikes campus ratio,more inputs,extra trees,single,gradient boosting,0.0625,6.4511,6.8577,1.7098,-3.4356,7.4097
+Bluebikes campus ratio,more inputs,neural network,single,gradient boosting,0.054,5.5519,5.616,-12.0913,-19.8993,-4.9428
+Bluebikes campus ratio,more inputs,Gaussian process,single,gradient boosting,0.0619,6.3859,6.8308,0.7125,-7.6775,9.9257
+Bluebikes campus ratio,more inputs,support vector machine,single,gradient boosting,0.065,6.7143,7.1596,5.7278,-3.497,15.9514
+Bluebikes campus ratio,more inputs,"ridge, then trees",single,gradient boosting,0.0662,6.8486,7.0612,7.7735,-2.612,18.0834
+Bluebikes campus ratio,more inputs,"ridge, then neural network",single,gradient boosting,0.0583,6.0019,6.161,-5.1703,-13.931,3.1861
+Bluebikes campus ratio,more inputs,"stacked, all",combined,gradient boosting,0.0525,5.3911,5.606,-14.5726,-21.0243,-8.3772
+Bluebikes campus ratio,more inputs,"stacked: ridge, tuned trees, neural network",combined,gradient boosting,0.0528,5.4167,5.5918,-14.1764,-21.2296,-7.886
+Bluebikes campus ratio,more inputs,mean of all,combined,gradient boosting,0.0561,5.7673,5.9922,-8.7744,-15.7535,-2.3185
+Bluebikes campus ratio,more inputs,"mean: ridge, tuned trees, neural network",combined,gradient boosting,0.058,5.971,6.1311,-5.644,-13.9245,1.9086
+MBTA campus ratio,the comparison's,linear,single,linear,0.0387,3.9448,4.0543,0.0,0.0,0.0
+MBTA campus ratio,the comparison's,ridge,single,linear,0.0389,3.9693,4.0591,0.6077,-1.035,2.3153
+MBTA campus ratio,the comparison's,gradient boosting,single,linear,0.045,4.6044,4.7423,16.3493,-11.1193,47.8768
+MBTA campus ratio,the comparison's,"gradient boosting, tuned",single,linear,0.0443,4.5285,4.5208,14.4742,-8.7719,40.762
+MBTA campus ratio,the comparison's,random forest,single,linear,0.046,4.7059,4.8539,18.8548,-5.0757,46.6732
+MBTA campus ratio,the comparison's,extra trees,single,linear,0.0457,4.6745,4.5065,18.0802,-0.0996,38.3922
+MBTA campus ratio,the comparison's,neural network,single,linear,0.0411,4.1935,4.467,6.1767,-2.6888,15.1939
+MBTA campus ratio,the comparison's,Gaussian process,single,linear,0.0409,4.1749,4.3208,5.7154,-5.1134,16.6129
+MBTA campus ratio,the comparison's,support vector machine,single,linear,0.0393,4.0118,4.1318,1.6647,-7.1358,9.6697
+MBTA campus ratio,the comparison's,"ridge, then trees",single,linear,0.0385,3.9218,3.9922,-0.5717,-5.4021,5.0587
+MBTA campus ratio,the comparison's,"ridge, then neural network",single,linear,0.04,4.0861,4.3944,3.5107,-5.296,12.4657
+MBTA campus ratio,the comparison's,"stacked, all",combined,linear,0.0375,3.8197,3.8881,-3.1131,-9.4495,3.9372
+MBTA campus ratio,the comparison's,"stacked: ridge, tuned trees, neural network",combined,linear,0.0376,3.833,3.9023,-2.782,-9.1684,4.1082
+MBTA campus ratio,the comparison's,mean of all,combined,linear,0.0365,3.7206,3.758,-5.5807,-12.791,2.5513
+MBTA campus ratio,the comparison's,"mean: ridge, tuned trees, neural network",combined,linear,0.0366,3.7259,3.7734,-5.4502,-12.4172,2.5854
+MBTA campus ratio,more inputs,linear,single,linear,0.0397,4.0459,4.2065,2.5124,0.1118,4.914
+MBTA campus ratio,more inputs,ridge,single,linear,0.0386,3.938,4.022,-0.1703,-2.7582,2.0174
+MBTA campus ratio,more inputs,gradient boosting,single,linear,0.0442,4.5188,4.6367,14.2337,-12.2514,44.1111
+MBTA campus ratio,more inputs,"gradient boosting, tuned",single,linear,0.0425,4.3419,4.2894,9.8538,-13.6339,35.2576
+MBTA campus ratio,more inputs,random forest,single,linear,0.0458,4.6823,4.8073,18.2723,-6.0967,46.0225
+MBTA campus ratio,more inputs,extra trees,single,linear,0.0457,4.6794,4.4742,18.2013,-1.2749,38.753
+MBTA campus ratio,more inputs,neural network,single,linear,0.0406,4.1434,4.4796,4.9328,-4.5884,14.9654
+MBTA campus ratio,more inputs,Gaussian process,single,linear,0.0399,4.075,4.2097,3.2356,-5.6109,12.4494
+MBTA campus ratio,more inputs,support vector machine,single,linear,0.0403,4.1154,4.199,4.2393,-4.6918,13.1487
+MBTA campus ratio,more inputs,"ridge, then trees",single,linear,0.0382,3.8948,3.8809,-1.2436,-6.0003,4.1898
+MBTA campus ratio,more inputs,"ridge, then neural network",single,linear,0.0394,4.0158,4.2455,1.7638,-5.7726,9.7082
+MBTA campus ratio,more inputs,"stacked, all",combined,linear,0.0373,3.7974,3.7903,-3.6688,-10.261,3.0168
+MBTA campus ratio,more inputs,"stacked: ridge, tuned trees, neural network",combined,linear,0.0371,3.7842,3.8475,-3.9975,-10.7483,2.7669
+MBTA campus ratio,more inputs,mean of all,combined,linear,0.0364,3.7034,3.7321,-6.0104,-13.4532,1.8826
+MBTA campus ratio,more inputs,"mean: ridge, tuned trees, neural network",combined,linear,0.0362,3.684,3.7557,-6.4935,-14.0485,1.7982
+Bluebikes total,the comparison's,linear,single,linear,0.1233,13.1195,12.9461,0.0,0.0,0.0
+Bluebikes total,the comparison's,ridge,single,linear,0.1233,13.1219,13.0096,0.0175,-0.3496,0.3912
+Bluebikes total,the comparison's,gradient boosting,single,linear,0.1695,18.4687,15.8298,37.4812,18.2425,53.7805
+Bluebikes total,the comparison's,"gradient boosting, tuned",single,linear,0.1632,17.7312,15.0816,32.4149,14.405,48.5082
+Bluebikes total,the comparison's,random forest,single,linear,0.2147,23.9435,22.5619,74.1285,51.3731,95.9564
+Bluebikes total,the comparison's,extra trees,single,linear,0.1823,19.9979,17.836,47.8848,24.5637,67.5357
+Bluebikes total,the comparison's,neural network,single,linear,0.1149,12.1815,11.8207,-6.7546,-16.7699,2.7155
+Bluebikes total,the comparison's,Gaussian process,single,linear,0.1165,12.3568,12.0215,-5.4876,-14.9938,3.0356
+Bluebikes total,the comparison's,support vector machine,single,linear,0.129,13.7737,12.554,4.678,-15.0305,22.2873
+Bluebikes total,the comparison's,"ridge, then trees",single,linear,0.1131,11.9714,10.8594,-8.2747,-14.9987,-2.5055
+Bluebikes total,the comparison's,"ridge, then neural network",single,linear,0.109,11.5127,10.6782,-11.605,-19.2039,-5.0433
+Bluebikes total,the comparison's,"stacked, all",combined,linear,0.1068,11.271,10.4977,-13.3652,-22.28,-5.8967
+Bluebikes total,the comparison's,"stacked: ridge, tuned trees, neural network",combined,linear,0.1088,11.4947,10.9415,-11.7361,-20.0701,-5.0743
+Bluebikes total,the comparison's,mean of all,combined,linear,0.1192,12.6606,11.0562,-3.2969,-17.5734,10.3206
+Bluebikes total,the comparison's,"mean: ridge, tuned trees, neural network",combined,linear,0.1154,12.2363,11.104,-6.3578,-17.5417,3.9326
+Bluebikes total,more inputs,linear,single,linear,0.1201,12.7664,13.2952,-2.5362,-6.9445,2.7923
+Bluebikes total,more inputs,ridge,single,linear,0.1202,12.7755,13.3211,-2.4703,-6.9341,2.8103
+Bluebikes total,more inputs,gradient boosting,single,linear,0.1645,17.8753,14.9014,33.4077,15.8063,48.2354
+Bluebikes total,more inputs,"gradient boosting, tuned",single,linear,0.1581,17.1321,14.6696,28.2765,12.4278,42.0695
+Bluebikes total,more inputs,random forest,single,linear,0.2138,23.8411,22.3968,73.4578,50.9855,94.4838
+Bluebikes total,more inputs,extra trees,single,linear,0.1781,19.4953,16.632,44.48,21.2263,64.8665
+Bluebikes total,more inputs,neural network,single,linear,0.1081,11.4195,11.3597,-12.2832,-21.197,-4.3848
+Bluebikes total,more inputs,Gaussian process,single,linear,0.1158,12.2822,11.5635,-6.0267,-20.5523,8.0817
+Bluebikes total,more inputs,support vector machine,single,linear,0.1548,16.7457,13.0273,25.5964,-10.7372,61.7606
+Bluebikes total,more inputs,"ridge, then trees",single,linear,0.1066,11.2486,11.3011,-13.5285,-17.969,-7.8156
+Bluebikes total,more inputs,"ridge, then neural network",single,linear,0.1069,11.2781,11.0362,-13.3137,-21.0178,-5.9983
+Bluebikes total,more inputs,"stacked, all",combined,linear,0.1005,10.5673,10.1769,-18.5113,-26.5292,-11.3774
+Bluebikes total,more inputs,"stacked: ridge, tuned trees, neural network",combined,linear,0.1021,10.7485,10.5565,-17.1832,-24.2541,-11.0786
+Bluebikes total,more inputs,mean of all,combined,linear,0.115,12.1886,10.5703,-6.7027,-21.5536,8.3099
+Bluebikes total,more inputs,"mean: ridge, tuned trees, neural network",combined,linear,0.1085,11.4647,10.645,-11.9541,-21.4148,-3.4779
+MBTA total,the comparison's,linear,single,linear,0.0604,6.2306,6.4601,0.0,0.0,0.0
+MBTA total,the comparison's,ridge,single,linear,0.0605,6.2404,6.4643,0.1529,-0.7975,0.9295
+MBTA total,the comparison's,gradient boosting,single,linear,0.0653,6.7523,6.8723,8.105,-2.8592,21.4865
+MBTA total,the comparison's,"gradient boosting, tuned",single,linear,0.0621,6.4029,6.3674,2.6818,-7.7824,14.0922
+MBTA total,the comparison's,random forest,single,linear,0.0821,8.5517,9.6378,35.761,20.2094,55.5995
+MBTA total,the comparison's,extra trees,single,linear,0.0838,8.7378,9.4901,38.595,22.4161,61.9704
+MBTA total,the comparison's,neural network,single,linear,0.0611,6.3009,6.8719,1.0943,-8.2264,9.7499
+MBTA total,the comparison's,Gaussian process,single,linear,0.0653,6.744,7.2624,7.9771,-3.0226,20.3587
+MBTA total,the comparison's,support vector machine,single,linear,0.0623,6.4315,7.1412,3.1257,-7.0362,11.7721
+MBTA total,the comparison's,"ridge, then trees",single,linear,0.0612,6.3065,6.4585,1.1824,-5.1891,5.9438
+MBTA total,the comparison's,"ridge, then neural network",single,linear,0.061,6.2887,6.4137,0.9046,-6.3707,9.0239
+MBTA total,the comparison's,"stacked, all",combined,linear,0.0565,5.81,6.0184,-6.5632,-14.7263,0.1284
+MBTA total,the comparison's,"stacked: ridge, tuned trees, neural network",combined,linear,0.0552,5.6745,5.9211,-8.6844,-15.601,-3.8061
+MBTA total,the comparison's,mean of all,combined,linear,0.0559,5.7481,5.9853,-7.5323,-15.7482,-1.064
+MBTA total,the comparison's,"mean: ridge, tuned trees, neural network",combined,linear,0.0549,5.6422,5.8664,-9.1895,-16.2017,-4.0463
+MBTA total,more inputs,linear,single,linear,0.0572,5.8854,6.3036,-5.3856,-9.5646,-0.4721
+MBTA total,more inputs,ridge,single,linear,0.0569,5.8499,6.2793,-5.939,-10.6438,-1.7959
+MBTA total,more inputs,gradient boosting,single,linear,0.0633,6.5307,6.484,4.668,-5.2422,16.4008
+MBTA total,more inputs,"gradient boosting, tuned",single,linear,0.0598,6.1669,5.934,-0.9924,-10.7186,11.1029
+MBTA total,more inputs,random forest,single,linear,0.0799,8.3171,9.1724,32.1814,17.7274,50.5053
+MBTA total,more inputs,extra trees,single,linear,0.0816,8.4982,9.0257,34.9445,18.3728,57.821
+MBTA total,more inputs,neural network,single,linear,0.0562,5.7774,6.5973,-7.074,-15.7022,0.9184
+MBTA total,more inputs,Gaussian process,single,linear,0.061,6.2923,7.1433,0.9611,-8.5054,10.4719
+MBTA total,more inputs,support vector machine,single,linear,0.0656,6.7806,7.6231,8.544,-3.3278,18.5109
+MBTA total,more inputs,"ridge, then trees",single,linear,0.0553,5.6902,6.0857,-8.4382,-14.1872,-2.3082
+MBTA total,more inputs,"ridge, then neural network",single,linear,0.057,5.8679,6.4869,-5.6592,-12.6805,2.3637
+MBTA total,more inputs,"stacked, all",combined,linear,0.0521,5.3431,5.6878,-13.8805,-19.0432,-8.8465
+MBTA total,more inputs,"stacked: ridge, tuned trees, neural network",combined,linear,0.0516,5.2964,5.6379,-14.6145,-20.5402,-9.5483
+MBTA total,more inputs,mean of all,combined,linear,0.0531,5.4484,5.7973,-12.2281,-19.0101,-6.2322
+MBTA total,more inputs,"mean: ridge, tuned trees, neural network",combined,linear,0.0511,5.2478,5.5676,-15.3776,-21.2694,-10.2327
