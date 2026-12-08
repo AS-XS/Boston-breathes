@@ -21,16 +21,16 @@ Outputs in data/processed/:
 """
 
 import functools
-import multiprocessing
-import os
+import sys
 import warnings
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import polars as pl
 from sklearn.exceptions import ConvergenceWarning
 from threadpoolctl import threadpool_limits
 
+from boston_breathes import checkpoint
+from boston_breathes import ensembles as en
 from boston_breathes import model_comparison as mc
 from boston_breathes import model_search as ms
 from boston_breathes import stack_checks as sc
@@ -93,9 +93,9 @@ def effects(results: dict[tuple[str, int], dict[str, np.ndarray]]) -> pl.DataFra
 
 def main() -> None:
     tasks = [(target, k) for k in range(DRAWS + 1) for target in mc.TARGETS]
-    # Spawned, not forked: a worker forked after this process has read tables can hang inside polars.
-    with ProcessPoolExecutor(max_workers=os.cpu_count(), mp_context=multiprocessing.get_context("spawn")) as pool:
-        results = dict(zip(tasks, pool.map(mean_predictions, *zip(*tasks))))
+    sources = [checkpoint, mc, ms, en, sc, sys.modules[__name__]]
+    run_version = checkpoint.version(sources, [PROCESSED / f for f in ms.TABLE_FILES])
+    results = checkpoint.run("stack_effects", run_version, mean_predictions, tasks)
     out = effects(results).with_columns(pl.selectors.float().round(3))
     out.write_csv(PROCESSED / "stack_effects.csv")
     pl.DataFrame([{"target": target, "draw": k + 1, "index": value, "effect_pct": round(float(e), 3)}

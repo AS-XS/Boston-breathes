@@ -36,10 +36,8 @@ Outputs in data/processed/:
 """
 
 import functools
-import multiprocessing
-import os
+import sys
 import warnings
-from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 
 import numpy as np
@@ -47,6 +45,8 @@ import polars as pl
 from sklearn.exceptions import ConvergenceWarning
 from threadpoolctl import threadpool_limits
 
+from boston_breathes import checkpoint
+from boston_breathes import ensembles as en
 from boston_breathes import model_comparison as mc
 from boston_breathes import model_search as ms
 from boston_breathes.paths import PROCESSED
@@ -99,9 +99,9 @@ def predictions() -> pl.DataFrame:
     tables = {target: mc.prepare(ms.weekly_table(), target) for target in mc.TARGETS}
     tasks = [(target, inputs, month) for target, df in tables.items() for inputs in SETS
              for month in df["block"].unique().sort()]
-    # Spawned, not forked: a worker forked after this process has read tables can hang inside polars.
-    with ProcessPoolExecutor(max_workers=os.cpu_count(), mp_context=multiprocessing.get_context("spawn")) as pool:
-        results = dict(zip(tasks, pool.map(month_predictions, *zip(*tasks))))
+    sources = [checkpoint, mc, ms, en, sys.modules[__name__]]
+    run_version = checkpoint.version(sources, [PROCESSED / f for f in ms.TABLE_FILES])
+    results = checkpoint.run("stack_checks", run_version, month_predictions, tasks)
     frames = []
     for target, df in tables.items():
         months = df["block"].to_numpy()

@@ -46,9 +46,9 @@ Outputs in data/processed/:
   * model_search_signals.csv  R² and mean absolute error of each model, set of inputs and split, for each signal
 """
 
-import os
+import functools
+import sys
 import warnings
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import polars as pl
@@ -65,6 +65,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVR
 from threadpoolctl import threadpool_limits
 
+from boston_breathes import checkpoint
 from boston_breathes import ensembles as en
 from boston_breathes import model_comparison as mc
 from boston_breathes import travel_models as tm
@@ -89,6 +90,8 @@ THREE = ["ridge", "gradient boosting, tuned", "neural network"]
 COMBINED = ["stacked, all", "stacked: ridge, tuned trees, neural network", "mean of all",
             "mean: ridge, tuned trees, neural network"]
 SIGNALS = en.SIGNALS
+SIGNAL_INPUTS = ["students, everyone", "everything", "everything and universities"]
+TABLE_FILES = ["modeling_weekly.csv", "student_presence_by_institution.csv"]  # what weekly_table() reads
 NETWORKS = {"neural network (8)": (8,), "neural network (32, 16)": (32, 16),
             "neural network (64, 32, 16)": (64, 32, 16)}
 SIGNAL_ALPHAS = [0.3, 1.0, 3.0, 10.0]
@@ -254,20 +257,31 @@ def held_out_month(d: dict[str, np.ndarray], y: np.ndarray, weeks: np.ndarray, m
     return {**p, **c}, w
 
 
-def target_predictions(target: str, inputs: str) -> tuple[pl.DataFrame, np.ndarray]:
-    """Held-out predictions of every model for every week, and the mean stacking weights."""
+@functools.cache
+def prepared(target: str, inputs: str) -> tuple[pl.DataFrame, dict[str, np.ndarray]]:
+    df = mc.prepare(weekly_table(), target)
+    return df, designs(df, input_columns(df, inputs))
+
+
+def month_result(target: str, inputs: str, month: str) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """Every model's predictions for one held-out month, and the stacking weights fitted without it."""
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
     with threadpool_limits(limits=1):
-        df = mc.prepare(weekly_table(), target)
-        d = designs(df, input_columns(df, inputs))
-        y, weeks, months = df["y"].to_numpy(), df["week_start"].to_numpy(), df["block"].to_numpy()
-        pred = {n: np.empty(len(y)) for n in [*SINGLES, *COMBINED]}
-        weights = []
-        for month in np.unique(months):
-            p, w = held_out_month(d, y, weeks, months, month)
-            for name, v in p.items():
-                pred[name][months == month] = v
-            weights.append(w)
+        df, d = prepared(target, inputs)
+        return held_out_month(d, df["y"].to_numpy(), df["week_start"].to_numpy(), df["block"].to_numpy(), month)
+
+
+def target_predictions(target: str, inputs: str, results: dict) -> tuple[pl.DataFrame, np.ndarray]:
+    """Held-out predictions of every model for every week, and the mean stacking weights, from the months' results."""
+    df = mc.prepare(weekly_table(), target)
+    months = df["block"].to_numpy()
+    pred = {n: np.empty(len(df)) for n in [*SINGLES, *COMBINED]}
+    weights = []
+    for month in np.unique(months):
+        p, w = results[("month", target, inputs, month)]
+        for name, v in p.items():
+            pred[name][months == month] = v
+        weights.append(w)
     return (df.select("week_start", "y", "block", (pl.col("presence_index") >= mc.IN_SESSION).alias("in_session"))
             .with_columns(**{n: pl.Series(v) for n, v in pred.items()}), np.mean(weights, axis=0))
 
@@ -298,7 +312,8 @@ def target_rows(target: str, runs: dict[str, pl.DataFrame]) -> list[dict]:
     return rows
 
 
-def signal_rows(signal: str) -> list[dict]:
+def signal_rows(signal: str, inputs: str) -> list[dict]:
+    """Every model's scores on one weekly signal of the population model, with one set of inputs."""
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
     universities = weekly_table()
     columns = university_columns(universities)
@@ -315,59 +330,66 @@ def signal_rows(signal: str) -> list[dict]:
                "gradient boosting": lambda: scaled(trees()),
                "Gaussian process": lambda: gaussian_process(3.0, 0.5)}
     rows = []
+    cols = sets[inputs]
     with threadpool_limits(limits=1):
-        for inputs, cols in sets.items():
-            df = tm.target_data(table, signal, cols)
-            for evaluation, train, test in tm.splits(df):
-                months = train["week_start"].dt.strftime("%Y-%m").to_numpy()
-                x, y = train.select(cols).to_numpy(), train[signal].to_numpy()
-                x_test = test.select(cols).to_numpy()
-                folds = list(GroupKFold(tm.FOLDS).split(x, y, months))
-                pred, oof = {}, {}
+        df = tm.target_data(table, signal, cols)
+        for evaluation, train, test in tm.splits(df):
+            months = train["week_start"].dt.strftime("%Y-%m").to_numpy()
+            x, y = train.select(cols).to_numpy(), train[signal].to_numpy()
+            x_test = test.select(cols).to_numpy()
+            folds = list(GroupKFold(tm.FOLDS).split(x, y, months))
+            pred, oof = {}, {}
 
-                def out_of_fold(fn):
-                    out = np.empty(len(y))
-                    for a, b in folds:
-                        out[b] = fn(a, b)
-                    return out
-                for name, make in singles.items():
-                    pred[name] = fit_predict(make, x, y, x_test)
-                    oof[name] = out_of_fold(lambda a, b, make=make: fit_predict(make, x[a], y[a], x[b]))
-                for name, layers in NETWORKS.items():
-                    k, oof[name] = choose([lambda a=a: network(a, layers) for a in SIGNAL_ALPHAS], x, y, months,
-                                          tm.FOLDS)
-                    pred[name] = bagged(SIGNAL_ALPHAS[k], layers, SIGNAL_SEEDS, x, y, x_test)
-                r = singles["ridge"]().fit(x, y)
-                residual = y - r.predict(x)
-                k, _ = choose([lambda a=a: network(a) for a in SIGNAL_ALPHAS], x, residual, months, tm.FOLDS)
-                pred["ridge, then neural network"] = r.predict(x_test) + bagged(SIGNAL_ALPHAS[k], (32, 16),
-                                                                                SIGNAL_SEEDS, x, residual, x_test)
-                pred["ridge, then trees"] = r.predict(x_test) + fit_predict(trees, x, residual, x_test)
-                for name, make in (("ridge, then neural network", lambda: network(SIGNAL_ALPHAS[k])),
-                                   ("ridge, then trees", trees)):
-                    def fn(a, b, make=make):
-                        ra = singles["ridge"]().fit(x[a], y[a])
-                        return ra.predict(x[b]) + fit_predict(make, x[a], y[a] - ra.predict(x[a]), x[b])
-                    oof[name] = out_of_fold(fn)
-                names = list(pred)
-                p, o = np.column_stack([pred[n] for n in names]), np.column_stack([oof[n] for n in names])
-                pred["stacked, all"], pred["mean of all"] = p @ en.stack_weights(o, y), p.mean(axis=1)
-                for name, v in pred.items():
-                    s = tm.scores(test[signal].to_numpy(), v, np.inf)
-                    rows.append({"signal": signal, "inputs": inputs, "model": name,
-                                 "kind": "combined" if name in ("stacked, all", "mean of all") else "single",
-                                 "evaluation": evaluation, "test_year": int(test["week_start"].dt.year()[0]),
-                                 "weeks": len(test), "r2": s["r2"], "mae": s["mae"]})
+            def out_of_fold(fn):
+                out = np.empty(len(y))
+                for a, b in folds:
+                    out[b] = fn(a, b)
+                return out
+            for name, make in singles.items():
+                pred[name] = fit_predict(make, x, y, x_test)
+                oof[name] = out_of_fold(lambda a, b, make=make: fit_predict(make, x[a], y[a], x[b]))
+            for name, layers in NETWORKS.items():
+                k, oof[name] = choose([lambda a=a: network(a, layers) for a in SIGNAL_ALPHAS], x, y, months,
+                                      tm.FOLDS)
+                pred[name] = bagged(SIGNAL_ALPHAS[k], layers, SIGNAL_SEEDS, x, y, x_test)
+            r = singles["ridge"]().fit(x, y)
+            residual = y - r.predict(x)
+            k, _ = choose([lambda a=a: network(a) for a in SIGNAL_ALPHAS], x, residual, months, tm.FOLDS)
+            pred["ridge, then neural network"] = r.predict(x_test) + bagged(SIGNAL_ALPHAS[k], (32, 16),
+                                                                            SIGNAL_SEEDS, x, residual, x_test)
+            pred["ridge, then trees"] = r.predict(x_test) + fit_predict(trees, x, residual, x_test)
+            for name, make in (("ridge, then neural network", lambda: network(SIGNAL_ALPHAS[k])),
+                               ("ridge, then trees", trees)):
+                def fn(a, b, make=make):
+                    ra = singles["ridge"]().fit(x[a], y[a])
+                    return ra.predict(x[b]) + fit_predict(make, x[a], y[a] - ra.predict(x[a]), x[b])
+                oof[name] = out_of_fold(fn)
+            names = list(pred)
+            p, o = np.column_stack([pred[n] for n in names]), np.column_stack([oof[n] for n in names])
+            pred["stacked, all"], pred["mean of all"] = p @ en.stack_weights(o, y), p.mean(axis=1)
+            for name, v in pred.items():
+                s = tm.scores(test[signal].to_numpy(), v, np.inf)
+                rows.append({"signal": signal, "inputs": inputs, "model": name,
+                             "kind": "combined" if name in ("stacked, all", "mean of all") else "single",
+                             "evaluation": evaluation, "test_year": int(test["week_start"].dt.year()[0]),
+                             "weeks": len(test), "r2": s["r2"], "mae": s["mae"]})
     return rows
 
 
+def task(kind: str, *args: str) -> object:
+    return signal_rows(*args) if kind == "signal" else month_result(*args)
+
+
 def main() -> None:
-    jobs = [(target, inputs) for target in mc.TARGETS for inputs in INPUTS]
-    with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
-        runs = {job: pool.submit(target_predictions, *job) for job in jobs}  # the long ones first
-        signals = [pool.submit(signal_rows, signal) for signal in SIGNALS]
-        runs = {job: f.result() for job, f in runs.items()}
-        signal_results = [f.result() for f in signals]
+    months = {target: mc.prepare(weekly_table(), target)["block"].unique().sort().to_list() for target in mc.TARGETS}
+    tasks = [("signal", signal, inputs) for signal in SIGNALS for inputs in SIGNAL_INPUTS]  # the long ones first
+    tasks += [("month", target, inputs, month)
+              for target in mc.TARGETS for inputs in INPUTS for month in months[target]]
+    data = [*TABLE_FILES, "presence_signals_weekly.csv"]
+    run_version = checkpoint.version([checkpoint, mc, en, tm, sys.modules[__name__]], [PROCESSED / f for f in data])
+    results = checkpoint.run("model_search", run_version, task, tasks)
+    runs = {(target, inputs): target_predictions(target, inputs, results) for target in mc.TARGETS for inputs in INPUTS}
+    signal_results = [results[("signal", signal, inputs)] for signal in SIGNALS for inputs in SIGNAL_INPUTS]
     rows, weights = [], []
     for target in mc.TARGETS:
         rows += target_rows(target, {inputs: runs[(target, inputs)][0] for inputs in INPUTS})

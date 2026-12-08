@@ -32,16 +32,16 @@ Outputs in data/processed/:
 
 import functools
 import math
-import multiprocessing
-import os
+import sys
 import warnings
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import polars as pl
 from sklearn.exceptions import ConvergenceWarning
 from threadpoolctl import threadpool_limits
 
+from boston_breathes import checkpoint
+from boston_breathes import ensembles as en
 from boston_breathes import model_comparison as mc
 from boston_breathes import model_search as ms
 from boston_breathes import stack_checks as sc
@@ -78,9 +78,9 @@ def stack_month(target: str, month: str) -> np.ndarray:
 def predictions() -> pl.DataFrame:
     """Held-out predictions of each subway week by every model, without and with the closures."""
     tasks = [(target, month) for target in TARGETS for month in table(target)["block"].unique().sort()]
-    # Spawned, not forked: a worker forked after this process has read tables can hang inside polars.
-    with ProcessPoolExecutor(max_workers=os.cpu_count(), mp_context=multiprocessing.get_context("spawn")) as pool:
-        stacked = dict(zip(tasks, pool.map(stack_month, *zip(*tasks))))
+    sources = [checkpoint, mc, ms, en, sc, sys.modules[__name__]]
+    run_version = checkpoint.version(sources, [PROCESSED / f for f in ms.TABLE_FILES])
+    stacked = checkpoint.run("closures_check", run_version, stack_month, tasks)
     checks = pl.read_csv(PROCESSED / "stack_checks_predictions.csv", try_parse_dates=True).filter(
         pl.col("inputs") == sc.SETS[0])
     frames = []

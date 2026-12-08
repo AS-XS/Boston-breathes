@@ -182,7 +182,7 @@ make test       # run the tests
 | `make figures` | The PNG images and HTML pages in `figures/` | About a minute |
 | `make test` | The tests in `tests/`; GitHub Actions runs them on every push | Under a minute |
 
-The processed tables and figures are committed, so `make analysis`, `make figures` and `make test` work on a fresh clone without `make data`. Every step can also be run on its own (the Makefile lists them in order, with what each needs). Downloads go to `data/raw/` and intermediate files to `data/interim/`; neither is committed.
+The processed tables and figures are committed, so `make analysis`, `make figures` and `make test` work on a fresh clone without `make data`. The long steps (the model search, its checks, the effects and the closures check) save each fit to `data/interim/checkpoints/` as it finishes, so a step that is stopped part-way resumes where it stopped when run again, with the same results. Every step can also be run on its own (the Makefile lists them in order, with what each needs). Downloads go to `data/raw/` and intermediate files to `data/interim/`; neither is committed.
 
 ---
 
