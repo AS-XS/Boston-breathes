@@ -30,8 +30,9 @@ Network size is, for Bluebikes, the ratio of campus- to away-zone stations in
 use (campus ratio) or all stations in use (total); for MBTA, the number of
 gated stations with entries. The MBTA targets also take station closures,
 since a station shut for part of a week still has entries: the share of
-study-area station-days closed (mbta.py's flag), for the campus ratio at
-campus and at away stations, its two halves. The flag is read from the
+study-area station-days closed (mbta.py's flag), each station weighted by its
+median weekly entries over the year before, for the campus ratio at campus
+and at away stations, its two halves. The flag is read from the
 entries themselves (a day below half of the station's usual level, after the
 whole system's change that day), so it stands for a schedule of closures
 rather than being known in advance; closures_check.py shows what it changes.

@@ -19,8 +19,10 @@ Columns, by source:
     study-area gated stations): entries in total and by campus zone, the
     number of stations with entries that week, since stations close for
     repairs and the Green Line Extension opened in 2022, and the share of
-    station-days closed (mbta.py's flag), in all and at campus and away
-    stations, since a station shut for part of a week still has entries;
+    station-days closed (mbta.py's flag, which also covers days without
+    counted entries), in all and at campus and away stations, each station
+    weighted by its median weekly entries over the year before (its own first
+    year when it has none), so a closure counts by the entries it loses;
   * students (student_presence_weekly.csv): the Student Presence Index and
     the housing-weighted index, the summer-break share, students in
     session, beds out of session, flagged enrollment and the COVID-19
@@ -91,16 +93,30 @@ def bluebikes(weekly_by_zone: pl.DataFrame) -> pl.DataFrame:
     ).drop("bluebikes_age_known_trips", "bluebikes_college_age_trips")
 
 
+def station_weights(weekly_by_station: pl.DataFrame) -> pl.DataFrame:
+    """Each station's usual size in each year: its median weekly entries over the year before, or over its own
+    first year when it has none."""
+    median = weekly_by_station.group_by("stop_id", pl.col("week_start").dt.year().alias("year")).agg(
+        pl.col("entries").median().alias("own"))
+    before = median.select("stop_id", (pl.col("year") + 1).alias("year"), pl.col("own").alias("weight"))
+    return median.join(before, on=["stop_id", "year"], how="left").select(
+        "stop_id", "year", pl.col("weight").fill_null(pl.col("own")))
+
+
 def closed_share(zone: str | None = None) -> pl.Expr:
-    """Share of the station-days closed in a week, at the stations of one campus zone or all of them."""
-    days = pl.col("closed_days") if zone is None else pl.col("closed_days").filter(pl.col("campus_zone") == zone)
-    stations = pl.len() if zone is None else (pl.col("campus_zone") == zone).sum()
-    return (days.sum() / (7 * stations)).round(4).alias("mbta_closed_share" + ("" if zone is None else f"_{zone}"))
+    """Share of the station-days closed in a week, each station weighted by its usual entries, at the stations of
+    one campus zone or all of them."""
+    rows = pl.lit(True) if zone is None else pl.col("campus_zone") == zone
+    closed = (pl.col("weight") * pl.col("closed_days")).filter(rows).sum()
+    return (closed / (7 * pl.col("weight").filter(rows).sum())).round(4).alias(
+        "mbta_closed_share" + ("" if zone is None else f"_{zone}"))
 
 
 def mbta(weekly_by_zone: pl.DataFrame, weekly_by_station: pl.DataFrame, stations: pl.DataFrame) -> pl.DataFrame:
-    in_area = weekly_by_station.join(stations.filter(pl.col("in_study_area")).select("stop_id", "campus_zone"),
-                                     on="stop_id")
+    in_area = (weekly_by_station.join(stations.filter(pl.col("in_study_area")).select("stop_id", "campus_zone"),
+                                      on="stop_id")
+               .with_columns(pl.col("week_start").dt.year().alias("year"))
+               .join(station_weights(weekly_by_station), on=["stop_id", "year"], how="left"))
     open_stations = in_area.filter(pl.col("entries") > 0).group_by("week_start").agg(
         pl.len().cast(pl.Int64).alias("mbta_stations"))
     closed = in_area.group_by("week_start").agg(closed_share(), closed_share("campus"), closed_share("away"))

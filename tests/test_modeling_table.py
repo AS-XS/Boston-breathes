@@ -37,15 +37,16 @@ def test_college_age_share_is_null_once_rider_ages_stop():
 def test_mbta_counts_study_area_stations_with_entries_and_closed_days():
     zones = pl.DataFrame({"week_start": [W1] * 3, "campus_zone": mt.ZONES, "entries": [5, 6, 7],
                           "complete_week": [True] * 3})
-    by_station = pl.DataFrame({"week_start": [W1] * 4, "stop_id": ["a", "b", "c", "d"], "entries": [100, 0, 50, 9],
-                               "closed_days": [0, 7, 7, 2]})
+    w0 = date(2018, 9, 3)  # the year before gives each station its weight
+    by_station = pl.DataFrame({"week_start": [w0] * 4 + [W1] * 4, "stop_id": ["a", "b", "c", "d"] * 2,
+                               "entries": [100, 50, 40, 10, 100, 0, 50, 9], "closed_days": [0, 0, 0, 0, 0, 7, 7, 2]})
     stations = pl.DataFrame({"stop_id": ["a", "b", "c", "d"], "in_study_area": [True, True, False, True],
                              "campus_zone": ["campus", "away", "away", "near"]})
-    row = mt.mbta(zones, by_station, stations).row(0, named=True)
+    row = mt.mbta(zones, by_station, stations).filter(pl.col("week_start") == W1).row(0, named=True)
     # b had no entries (closed all week) and c is outside the study area.
     assert (row["mbta_entries"], row["mbta_entries_near"], row["mbta_stations"]) == (18, 6, 2)
-    # Closed days count at every study-area station, near-campus ones included in the share in all.
-    assert row["mbta_closed_share"] == round(9 / 21, 4)
+    # Closed days are weighted by last year's entries (a 100, b 50, d 10); near-campus d counts in the share in all.
+    assert row["mbta_closed_share"] == round((50 * 7 + 10 * 2) / (7 * 160), 4)
     assert (row["mbta_closed_share_campus"], row["mbta_closed_share_away"]) == (0.0, 1.0)
 
 
