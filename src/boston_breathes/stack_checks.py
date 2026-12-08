@@ -3,8 +3,8 @@ errors fall, and how wide must honest intervals be?
 
 The best model of model_search.py for weekly travel, the stack of all eleven models, is refitted for each held-out
 month as there (each calendar month predicted from the other weeks, without the week on either side), with three
-sets of inputs added to weather, holidays, network size and the season (a level for each week of the year, or the
-day of the year):
+sets of inputs added to weather, holidays, network size, closures (for the subway) and the season (a level for each
+week of the year, or the day of the year):
   * all: the Student Presence Index, the student detail (the summer-break share, the housing presence index, the
     shares out of session at Thanksgiving, in winter and in spring, the change in the index from the week before
     and to the week after, and the ten largest universities' calendars) and the weather detail (maximum and minimum
@@ -65,7 +65,7 @@ LEVELS = [0.8, 0.95]
 
 
 def set_columns(df: pl.DataFrame, inputs: str) -> list[str]:
-    """The inputs a set adds to model_comparison.py's weather, holidays and network size."""
+    """The inputs a set adds to model_comparison.py's weather, holidays, network size and closures."""
     return {SETS[0]: ms.input_columns(df, ms.INPUTS[1]), SETS[1]: ["presence_index", *WEATHER_DETAIL],
             SETS[2]: WEATHER_DETAIL}[inputs]
 

@@ -2,7 +2,7 @@
 
 Travel targets of model_comparison.py (the four logarithms; each calendar month predicted from the other weeks,
 without the week on either side), with two sets of inputs:
-  * the comparison's: weather, holidays, network size and the Student Presence Index;
+  * the comparison's: weather, holidays, network size (and for the subway, closures) and the Student Presence Index;
   * more inputs: also the summer-break share; the housing presence index (the share of residence-hall beds in
     session); the shares out of session at Thanksgiving, in winter and in spring; the change in the index from the
     week before and to the week after; maximum and minimum temperature, total rain and snow; last week's mean
@@ -135,7 +135,7 @@ def designs(df: pl.DataFrame, columns: list[str]) -> dict[str, np.ndarray]:
     machine)."""
     linear = mc.design(df, mc.WEEKS, columns)
     trees = mc.design(df, mc.TREES, columns)
-    x = df.select(*mc.WEATHER, *mc.CALENDAR, "network", *columns).cast(pl.Float64).to_numpy()
+    x = df.select(*mc.WEATHER, *mc.CALENDAR, "network", *mc.closures(df), *columns).cast(pl.Float64).to_numpy()
     angle = (df["day_of_year"].to_numpy() - 1) * 2 * np.pi / 365.25
     season = np.column_stack([f(k * angle) for k in range(1, 5) for f in (np.sin, np.cos)])
     return {"linear": linear, "trees": trees, "smooth": np.column_stack([x, season, *mc.levels(df, "year")])}

@@ -34,14 +34,19 @@ def test_college_age_share_is_null_once_rider_ages_stop():
     assert out["bluebikes_college_age_share"].is_null().all()
 
 
-def test_mbta_counts_study_area_stations_with_entries():
+def test_mbta_counts_study_area_stations_with_entries_and_closed_days():
     zones = pl.DataFrame({"week_start": [W1] * 3, "campus_zone": mt.ZONES, "entries": [5, 6, 7],
                           "complete_week": [True] * 3})
-    by_station = pl.DataFrame({"week_start": [W1] * 3, "stop_id": ["a", "b", "c"], "entries": [100, 0, 50]})
-    stations = pl.DataFrame({"stop_id": ["a", "b", "c"], "in_study_area": [True, True, False]})
+    by_station = pl.DataFrame({"week_start": [W1] * 4, "stop_id": ["a", "b", "c", "d"], "entries": [100, 0, 50, 9],
+                               "closed_days": [0, 7, 7, 2]})
+    stations = pl.DataFrame({"stop_id": ["a", "b", "c", "d"], "in_study_area": [True, True, False, True],
+                             "campus_zone": ["campus", "away", "away", "near"]})
     row = mt.mbta(zones, by_station, stations).row(0, named=True)
-    # b had no entries (closed for repairs) and c is outside the study area.
-    assert (row["mbta_entries"], row["mbta_entries_near"], row["mbta_stations"]) == (18, 6, 1)
+    # b had no entries (closed all week) and c is outside the study area.
+    assert (row["mbta_entries"], row["mbta_entries_near"], row["mbta_stations"]) == (18, 6, 2)
+    # Closed days count at every study-area station, near-campus ones included in the share in all.
+    assert row["mbta_closed_share"] == round(9 / 21, 4)
+    assert (row["mbta_closed_share_campus"], row["mbta_closed_share_away"]) == (0.0, 1.0)
 
 
 def test_build_keeps_every_week_and_leaves_missing_sources_null():
@@ -50,8 +55,8 @@ def test_build_keeps_every_week_and_leaves_missing_sources_null():
     weather = pl.DataFrame({"week_start": [W1, W2], **{c: [1.0, 2.0] for c in mt.WEATHER},
                             "complete_week": [True, True]})
     mbta_zone = bike_zones().select("week_start", "campus_zone", pl.col("trips").alias("entries"), "complete_week")
-    by_station = pl.DataFrame({"week_start": [W1], "stop_id": ["a"], "entries": [1]})
-    stations = pl.DataFrame({"stop_id": ["a"], "in_study_area": [True]})
+    by_station = pl.DataFrame({"week_start": [W1], "stop_id": ["a"], "entries": [1], "closed_days": [0]})
+    stations = pl.DataFrame({"stop_id": ["a"], "in_study_area": [True], "campus_zone": ["campus"]})
     presence = pl.DataFrame({"week_start": [W1, W2, W3], **{c: [0.5] * 3 for c in mt.STUDENTS}})
     away = pl.DataFrame({"week_start": [W1, W2, W3], **{c: [1] * 3 for c in mt.POPULATION}})
     out = mt.build(weeks, weather, bike_zones(), mbta_zone, by_station, stations, presence, away)

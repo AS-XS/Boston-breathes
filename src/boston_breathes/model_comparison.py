@@ -28,7 +28,13 @@ Targets, as logarithms so that effects are proportional:
   * total: all study-area Bluebikes trips, and MBTA entries.
 Network size is, for Bluebikes, the ratio of campus- to away-zone stations in
 use (campus ratio) or all stations in use (total); for MBTA, the number of
-gated stations with entries.
+gated stations with entries. The MBTA targets also take station closures,
+since a station shut for part of a week still has entries: the share of
+study-area station-days closed (mbta.py's flag), for the campus ratio at
+campus and at away stations, its two halves. The flag is read from the
+entries themselves (a day below half of the station's usual level, after the
+whole system's change that day), so it stands for a schedule of closures
+rather than being known in advance; closures_check.py shows what it changes.
 
 Weeks: complete weather and travel data, outside the COVID-19 period (the
 spring 2020 lockdown and the 2020-21 academic year).
@@ -98,28 +104,33 @@ def log_ratio(a: str, b: str) -> pl.Expr:
     return (pl.col(a) / pl.col(b)).log()
 
 
-TARGETS = {  # name: (target, network size, completeness flag)
+TARGETS = {  # name: (target, network size, completeness flag, closures: {input: column of the modeling table})
     "Bluebikes campus ratio": (log_ratio("bluebikes_trips_campus", "bluebikes_trips_away"),
                                log_ratio("bluebikes_stations_campus", "bluebikes_stations_away"),
-                               "bluebikes_complete"),
+                               "bluebikes_complete", {}),
     "MBTA campus ratio": (log_ratio("mbta_entries_campus", "mbta_entries_away"), pl.col("mbta_stations").log(),
-                          "mbta_complete"),
-    "Bluebikes total": (pl.col("bluebikes_trips").log(), pl.col("bluebikes_stations").log(), "bluebikes_complete"),
-    "MBTA total": (pl.col("mbta_entries").log(), pl.col("mbta_stations").log(), "mbta_complete"),
+                          "mbta_complete",
+                          {"closed_campus": "mbta_closed_share_campus", "closed_away": "mbta_closed_share_away"}),
+    "Bluebikes total": (pl.col("bluebikes_trips").log(), pl.col("bluebikes_stations").log(), "bluebikes_complete",
+                        {}),
+    "MBTA total": (pl.col("mbta_entries").log(), pl.col("mbta_stations").log(), "mbta_complete",
+                   {"closed_all": "mbta_closed_share"}),
 }
+CLOSURES = ["closed_all", "closed_campus", "closed_away"]
 
 
 def prepare(table: pl.DataFrame, target: str) -> pl.DataFrame:
-    """The weeks used for one target, with its y, network size, squared temperature, season terms, day and
-    week of the year (of the week's Thursday) and year."""
-    y, network, complete = TARGETS[target]
+    """The weeks used for one target, with its y, network size, closures (MBTA), squared temperature, season
+    terms, day and week of the year (of the week's Thursday) and year."""
+    y, network, complete, closures = TARGETS[target]
     thursday = pl.col("week_start") + pl.duration(days=3)
     day = thursday.dt.ordinal_day()
     angle = (day - 1) * (2 * math.pi / 365.25)
     return (
         table.filter((pl.col("covid_period") == "normal") & pl.col("weather_complete") & pl.col(complete))
         .with_columns(
-            y.alias("y"), network.alias("network"), (pl.col("tmean_c") ** 2).alias("tmean_sq"),
+            y.alias("y"), network.alias("network"), *[pl.col(c).alias(name) for name, c in closures.items()],
+            (pl.col("tmean_c") ** 2).alias("tmean_sq"),
             thursday.dt.year().alias("year"), thursday.dt.strftime("%Y-%m").alias("block"),
             day.alias("day_of_year"),
             # The rare 53rd week (a Thursday on December 30 or 31) joins the 52nd.
@@ -131,6 +142,16 @@ def prepare(table: pl.DataFrame, target: str) -> pl.DataFrame:
     )
 
 
+def closures(df: pl.DataFrame) -> list[str]:
+    """The closure inputs of a prepared target (none for Bluebikes); dropping them gives the model without."""
+    return [c for c in CLOSURES if c in df.columns]
+
+
+def features(df: pl.DataFrame, family: str) -> list[str]:
+    """The family's columns before the extra ones: FEATURES, then the target's closures."""
+    return [*FEATURES[family], *closures(df)]
+
+
 def levels(df: pl.DataFrame, col: str) -> list[np.ndarray]:
     return [(df[col] == v).cast(pl.Float64).to_numpy() for v in sorted(df[col].unique())]
 
@@ -138,7 +159,7 @@ def levels(df: pl.DataFrame, col: str) -> list[np.ndarray]:
 def design(df: pl.DataFrame, family: str, extra: list[str]) -> np.ndarray:
     """The family's columns, then the extra ones; for the linear families, a level per calendar year and,
     for the week-of-year family, a level per week of the year."""
-    columns = [df[c].cast(pl.Float64).to_numpy() for c in [*FEATURES[family], *extra]]
+    columns = [df[c].cast(pl.Float64).to_numpy() for c in [*features(df, family), *extra]]
     if family != TREES:
         columns += levels(df, "year")
     if family == WEEKS:
@@ -224,7 +245,7 @@ def effect_rows(target: str, family: str, model: str, df: pl.DataFrame, x: np.nd
     se = newey_west(x, y - x @ beta)
     effect = lambda b: (math.exp(b) - 1) * 100  # noqa: E731
     rows = []
-    for i, name in enumerate(extra, start=len(FEATURES[family])):
+    for i, name in enumerate(extra, start=len(features(df, family))):
         r = lambda metric, value: row(target, family, model, "all weeks", metric, value, len(df))  # noqa: E731
         rows += [r(f"{name}_coef", beta[i]), r(f"{name}_se", se[i]), r(f"{name}_effect_pct", effect(beta[i])),
                  r(f"{name}_effect_pct_low", effect(beta[i] - 1.96 * se[i])),
@@ -248,10 +269,10 @@ def compare(table: pl.DataFrame, target: str,
         for model in models:
             extra = EXTRA[model]
             x = design(df, family, extra)
-            names = [*FEATURES[family], *extra]
+            names = [*features(df, family), *extra]
             shuffled = list(range(len(names))) if family == TREES and extra else []
             pred, pred_shuffled = held_out_predictions(df, x, family, shuffled)
-            index_col = len(FEATURES[family]) if shuffled else None
+            index_col = len(features(df, family)) if shuffled else None
             for subset, mask in subsets.items():
                 n = int(mask.sum())
                 s = scores(y[mask], pred[mask])

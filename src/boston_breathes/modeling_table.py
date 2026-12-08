@@ -16,9 +16,11 @@ Columns, by source:
     April 2020), and network size (average stations in use per day) in
     total and by zone;
   * MBTA (mbta_weekly_by_campus_zone.csv and mbta_weekly_by_station.csv,
-    study-area gated stations): entries in total and by campus zone, and the
+    study-area gated stations): entries in total and by campus zone, the
     number of stations with entries that week, since stations close for
-    repairs and the Green Line Extension opened in 2022;
+    repairs and the Green Line Extension opened in 2022, and the share of
+    station-days closed (mbta.py's flag), in all and at campus and away
+    stations, since a station shut for part of a week still has entries;
   * students (student_presence_weekly.csv): the Student Presence Index and
     the housing-weighted index, the summer-break share, students in
     session, beds out of session, flagged enrollment and the COVID-19
@@ -89,14 +91,21 @@ def bluebikes(weekly_by_zone: pl.DataFrame) -> pl.DataFrame:
     ).drop("bluebikes_age_known_trips", "bluebikes_college_age_trips")
 
 
+def closed_share(zone: str | None = None) -> pl.Expr:
+    """Share of the station-days closed in a week, at the stations of one campus zone or all of them."""
+    days = pl.col("closed_days") if zone is None else pl.col("closed_days").filter(pl.col("campus_zone") == zone)
+    stations = pl.len() if zone is None else (pl.col("campus_zone") == zone).sum()
+    return (days.sum() / (7 * stations)).round(4).alias("mbta_closed_share" + ("" if zone is None else f"_{zone}"))
+
+
 def mbta(weekly_by_zone: pl.DataFrame, weekly_by_station: pl.DataFrame, stations: pl.DataFrame) -> pl.DataFrame:
-    study_area = stations.filter(pl.col("in_study_area")).select("stop_id")
-    open_stations = (
-        weekly_by_station.join(study_area, on="stop_id").filter(pl.col("entries") > 0)
-        .group_by("week_start").agg(pl.len().cast(pl.Int64).alias("mbta_stations"))
-    )
+    in_area = weekly_by_station.join(stations.filter(pl.col("in_study_area")).select("stop_id", "campus_zone"),
+                                     on="stop_id")
+    open_stations = in_area.filter(pl.col("entries") > 0).group_by("week_start").agg(
+        pl.len().cast(pl.Int64).alias("mbta_stations"))
+    closed = in_area.group_by("week_start").agg(closed_share(), closed_share("campus"), closed_share("away"))
     return by_zone(weekly_by_zone, "mbta", {"entries": "entries"}, {"entries": "entries"}) \
-        .join(open_stations, on="week_start", how="left")
+        .join(open_stations, on="week_start", how="left").join(closed, on="week_start", how="left")
 
 
 def build(weeks: pl.DataFrame, weather_weekly: pl.DataFrame, bike_zone: pl.DataFrame, mbta_zone: pl.DataFrame,
