@@ -21,7 +21,7 @@ own effect.
 The stack with the closures is read from stack_checks.py's held-out predictions, which make stack-checks writes
 first.
 
-Run time: about 50 minutes on 4 cores.
+Run time: about 45 minutes on 4 cores.
 
 Outputs in data/processed/:
   * closures_accuracy.csv  typical error of each model without and with the closures, by kind of week and period,

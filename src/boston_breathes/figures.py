@@ -2385,9 +2385,9 @@ SECTION_F = {
             "notes": ["Typical error on held-out months (the RMSE of the logarithm of weekly travel, as a percentage) "
                       "and the share of the week-to-week variance explained (R²), each model family with the Student "
                       "Presence Index, each calendar month held out in turn.",
-                      "Gradient-boosted trees fit the campus ratios best but the Bluebikes total worst: trees cannot "
-                      "carry the network's growth into a held-out month the way a linear term in network size can. "
-                      "Campus stations of the subway also serve commuters, so little explains the MBTA campus ratio."],
+                      "Gradient-boosted trees fit the Bluebikes campus ratio best but the Bluebikes total worst: trees "
+                      "cannot carry the network's growth into a held-out month the way a linear term in network size "
+                      "can. The subway models take station closures, which explain most of the MBTA campus ratio."],
             "chart": family_accuracy_chart, "table": family_accuracy_table,
         },
         {
@@ -2450,8 +2450,8 @@ SECTION_F = {
             "question": "Does the best model still need the student calendars, and in which weeks?",
             "notes": ["Typical error on held-out months of the stack of eleven models with all inputs, with the index "
                       "and the weather detail only, and with the weather detail alone, which has no input from the "
-                      "student calendars (the season, holidays and weather stay); grey: the comparison's better model "
-                      "with the index.",
+                      "student calendars (the season, holidays, weather and the subway's closures stay); grey: the "
+                      "comparison's better model with the index.",
                       "Kinds of week by the Student Presence Index: fully in session at 0.9 or more, out of session "
                       "at 0.1 or less. The table gives the change in error against all inputs with its 95% interval "
                       "from resampling months."],
@@ -2477,7 +2477,8 @@ SECTION_F = {
             "notes": ["Each model's mean prediction over every week with the Student Presence Index set to 1, "
                       "against 0, everything else as observed (its partial dependence on the index); for the "
                       "comparison's linear models, the index's coefficient, the same quantity. The search's models "
-                      "are fitted on every week with the index and the weather detail.",
+                      "are fitted on every week with the index and the weather detail; the subway's models take "
+                      "closures.",
                       "An index of 1 in August or 0 in October is never observed, so the flexible models must "
                       "extrapolate there; the trees, which cannot, imply much smaller effects on the totals than "
                       "the linear models. The stack's interval is the middle 95% of 100 refits on calendar months "

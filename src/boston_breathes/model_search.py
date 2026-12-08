@@ -36,7 +36,7 @@ everything with the ten universities. Models: linear regression, ridge, lasso, r
 Gaussian process, three neural networks (hidden layers of 8; 32 and 16; 64, 32 and 16 units; L2 penalty chosen from
 0.3 to 10; the mean of 5 fits), ridge then trees, ridge then a neural network, and the stack and mean of all.
 
-Run time: about 3 hours on 4 cores.
+Run time: about 2 hours on 4 cores.
 
 Outputs in data/processed/:
   * model_search_targets.csv  typical error of each model and set of inputs for each travel target (all weeks, and

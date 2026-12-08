@@ -23,7 +23,7 @@ weeks of the same kind, of the same period, or both, and scored by how often the
 groupings by period were added after a first run showed the pooled intervals too narrow after the pandemic for the
 subway.
 
-Run time: about 4 hours on 4 cores.
+Run time: about 3 hours on 4 cores.
 
 Outputs in data/processed/:
   * stack_checks_predictions.csv  held-out prediction of every week by every model and set of inputs, and by the

@@ -12,7 +12,7 @@ the models of the stack disagree, the data do not pin the effect down.
 
 Interval: the stack refitted on calendar months drawn with replacement (100 draws), the same draws for every target.
 
-Run time: about 1 hour on 4 cores.
+Run time: about 45 minutes on 4 cores.
 
 Outputs in data/processed/:
   * stack_effects.csv        for each target, model and value of the index, the implied change in weekly travel
