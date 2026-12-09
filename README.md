@@ -2,13 +2,13 @@
 
 [![Tests](https://github.com/AS-XS/Boston-breathes/actions/workflows/tests.yml/badge.svg)](https://github.com/AS-XS/Boston-breathes/actions/workflows/tests.yml)
 
-**Video presentation (10 minutes): [watch on YouTube](https://youtu.be/VIDEO_ID)**
+**Video presentation: [watch on YouTube](https://youtu.be/VIDEO_ID)**
 
 The U.S. Census counts college students at the address where they live during the school year. Greater Boston is home to about 228,000 of them, and many leave when their school is on break. This project estimates how many people actually live in the area in each week from 2015 to 2026. It combines the academic calendars of 22 universities, enrollment and housing records, 32.7 million Bluebikes trips, and daily entries at the subway's gated stations.
 
 **Main result.** In a typical mid-summer week about 150,000 students are away, and the population drops by about 8%, from 1.84 million to 1.69 million (July 2019). The lowest point of the year is the week after Christmas, with about 164,000 students away (9% of residents). In an average week of 2019, 3.6% of residents are away.
 
-![Resident population when students leave: possible range and estimate](figures/b7_population_bounds.png)
+![Greater Boston's resident population, week by week, through the 2024–25 academic year](figures/g29_population_year.gif)
 
 ## Contents
 
@@ -33,25 +33,25 @@ You need **Python 3.11 or later**, **`make`**, and an internet connection. Run e
 ```bash
 git clone https://github.com/AS-XS/Boston-breathes.git
 cd Boston-breathes
-make install     # create a virtual environment in .venv and install the exact package versions in requirements.txt
-make test        # run the tests
-make figures     # draw every chart and interactive page again from the processed data
+make install
+make test
+make figures
 ```
 
 The cleaned weekly data tables are stored in the repository (`data/processed/`). For this reason, the three commands above reproduce every figure in this report without any downloads.
 
-To rebuild everything from the original public sources, run:
+To rebuild everything from the original public sources, run `make all`, which runs `make data`, `make analysis` and `make figures` in that order:
 
 ```bash
-make all         # make data, then make analysis, then make figures
+make all
 ```
 
 | Command | What it does | Time |
 |---|---|---|
-| `make install` | Creates the virtual environment `.venv` and installs all packages | A few minutes |
+| `make install` | Creates the virtual environment `.venv` and installs the exact package versions in `requirements.txt` | A few minutes |
 | `make data` | Downloads every source (about 2 GB) and writes the cleaned weekly tables to `data/processed/` | Long on the first run (mostly downloading); later runs reuse the downloaded files |
 | `make analysis` | Fits all models, tests them on held-out data, and writes the estimate, the scenarios and the forecast | About 7 hours on 4 CPU cores |
-| `make figures` | Writes the PNG images and the six interactive HTML pages to `figures/` | About a minute |
+| `make figures` | Writes the PNG images, the three animated GIFs and the six interactive HTML pages to `figures/` | About 2 minutes |
 | `make test` | Runs all tests | Under a minute |
 
 Each step can also run on its own, for example `make population-estimate`. The `Makefile` lists the steps in order, with a comment on what each one does and needs. The long model runs save every finished fit to `data/interim/checkpoints/`. If a run stops, the same command continues where it stopped and gives the same results. Downloads go to `data/raw/` and temporary files to `data/interim/`.
@@ -60,7 +60,7 @@ Each step can also run on its own, for example `make population-estimate`. The `
 
 ## 2. Tests and the GitHub Workflow
 
-`make test` runs 247 tests with [pytest](https://docs.pytest.org/). The workflow file [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs them on GitHub after every push and every pull request: GitHub starts a new Ubuntu machine with Python 3.11, runs `make install`, then `make test`. The badge at the top of this page shows the result for the latest commit.
+`make test` runs 250 tests with [pytest](https://docs.pytest.org/). The workflow file [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs them on GitHub after every push and every pull request: GitHub starts a new Ubuntu machine with Python 3.11, runs `make install`, then `make test`. The badge at the top of this page shows the result for the latest commit.
 
 The tests focus on the steps where a mistake would change the answer:
 
@@ -73,6 +73,7 @@ The tests focus on the steps where a mistake would change the answer:
 | Population model | On made-up data with a known answer, the model finds the true shares again; a held-out month never sees its own weeks or the weeks next to it, so no information leaks from the test data into the fit. |
 | Population estimate | The population equals the Census population minus the students away, and its 95% band comes from the model's refits. |
 | Long runs | A stopped run reads back its saved fits instead of fitting them again. |
+| Animations | Each part of the academic year is drawn exactly as measured before it blends into the next one; every frame and its display time are kept in the GIF. |
 
 ---
 
@@ -190,6 +191,10 @@ The project uses two kinds of models that answer two different questions.
 
 The weekday slopes, together with the calendars, measure k: how much the slope changes when students are missing. The weekend slopes then show how many students left. The fit uses the 67 study-area stations in the passenger survey from 2022 to 2025 (209 weeks), and leaves out any station-week with a closed day.
 
+The animation shows this evidence for each part of the academic year, averaged over 2022–2025. During the term, stations with more student riders are busier than in their average week, so the line rises. In summer and on breaks they are quieter, so the line falls, on weekdays and on weekends.
+
+![Stations with more student riders lose more entries when students are away](figures/g31_student_share.gif)
+
 **Choosing who leaves, on years the model did not see.** Five versions of "who leaves when out of session" were compared. Each version was fitted on earlier years and then predicted the weekend slopes of later years:
 
 * *validation*: 2023 from 2022, 2024 from 2022–2023, 2025 from 2022–2024, and 2022–2025 from 2016–2019;
@@ -213,7 +218,7 @@ The fitted model is also run with changed inputs. The **scenarios** take the 202
 
 ## 8. Visualizations
 
-`make figures` writes six interactive pages to `figures/`. Each page is one HTML file that works without an internet connection. Hover over any point to see its value, and open the table under each chart to see all its values. To open a page, click its link, or download the file and open it in any web browser.
+`make figures` writes six interactive pages and three animated GIFs to `figures/`. Each page is one HTML file that works without an internet connection. Hover over any point to see its value, and open the table under each chart to see all its values. To open a page, click its link, or download the file and open it in any web browser.
 
 | Interactive page | What it shows |
 |---|---|
@@ -224,7 +229,13 @@ The fitted model is also run with changed inputs. The **scenarios** take the 202
 | [Model performance](https://as-xs.github.io/Boston-breathes/figures/f_model_performance.html) (`f_model_performance.html`) | How well every model predicts data it was not fitted on, and how the final estimate was reached |
 | [Data overview](https://as-xs.github.io/Boston-breathes/figures/a_data_overview.html) (`a_data_overview.html`) | Which data cover which years; Bluebikes trips; the academic calendars; enrollment |
 
-![The year explorer](figures/e15_year_explorer.png)
+The animated GIFs play directly in this report and in presentations:
+
+| Animation | What it shows |
+|---|---|
+| [`g29_population_year.gif`](figures/g29_population_year.gif) (top of this report) | The year explorer played through the 2024–25 academic year, one frame per week |
+| [`g30_station_map.gif`](figures/g30_station_map.gif) ([Results](#92-goal-2-travel-follows-the-students)) | A map of weekday entries at every central subway station, for each part of the academic year |
+| [`g31_student_share.gif`](figures/g31_student_share.gif) ([Modeling](#72-the-population-model)) | Station entries against the share of student riders, on weekdays and weekends, for each part of the academic year |
 
 The academic calendar repeats with small changes every year. The Student Presence Index falls to zero in summer and in the winter break, and drops partly at Thanksgiving and spring break, when schools take their breaks in different weeks:
 
@@ -236,7 +247,11 @@ The academic calendar repeats with small changes every year. The Student Presenc
 
 ### 9.1 Goal 1: the weekly population
 
-About **66% of students out of session leave in summer** (95% interval 52–82%) and **72% leave on other breaks** (95% interval 41–100%). Applied to every week, this gives the population in the figure at the top of this report. Key weeks of 2019:
+About **66% of students out of session leave in summer** (95% interval 52–82%) and **72% leave on other breaks** (95% interval 41–100%). Applied to every week from 2015 to 2026, this gives the population below.
+
+![Resident population when students leave: possible range and estimate](figures/b7_population_bounds.png)
+
+Key weeks of 2019:
 
 | Week of 2019 | Students in session | Students away (95% interval) | Population (95% interval) |
 |---|---|---|---|
@@ -261,6 +276,10 @@ The pattern is the same in every year outside the COVID-19 period (2015–2019 a
 * In September, weekday bicycle counts near campuses are 17.5% higher than in June, against 1% higher far from campuses, while car counts change by 3% or less.
 
 ![Bluebikes: campus trips per away trip, and the index](figures/c8_bluebikes_ratio.png)
+
+**Subway stations with more student riders lose more entries when students are away.** In summer, the three stations with the largest weekday drops of all 67, Ruggles, JFK/UMass and Community College, are among the five stations with the most Semester Pass riders. Each is about 18% below its average week, after removing the change that every station shared. Across the 67 stations, the summer drop grows with the share of Semester Pass riders (correlation −0.48).
+
+![Where subway entries fall when students are away](figures/g30_station_map.gif)
 
 **Each campus follows its own university's calendar.** A campus-level regression with a level for every week compares campuses in the same week, so weather and citywide events cancel out. With verified calendars, Bluebikes trips at a campus are **21% higher** when its own university is in session (95% interval 15–28%), and subway entries are **11% higher**. Other universities' calendars, used as a comparison, give at most 7%. The effect is largest at residential campuses: Northeastern +46%, MIT +34%.
 
@@ -316,7 +335,7 @@ Further evidence for the model:
 
 ### 9.5 Goal 3: interactive exploration
 
-The [year explorer](https://as-xs.github.io/Boston-breathes/figures/e_year_explorer.html) shows any academic year from 2015–16 to 2025–26, week by week, with the calendars of the ten largest universities below the population chart. The other five pages show every chart in this report with hover values and data tables ([Visualizations](#8-visualizations)).
+The [year explorer](https://as-xs.github.io/Boston-breathes/figures/e_year_explorer.html) shows any academic year from 2015–16 to 2025–26, week by week, with the calendars of the ten largest universities below the population chart. The other five pages show every chart in this report with hover values and data tables, and three animated GIFs play the year inside this report ([Visualizations](#8-visualizations)).
 
 ---
 
@@ -334,6 +353,6 @@ The model measures leaving through subway and Bluebikes riders, and it cannot tr
 | `src/boston_breathes/` | The Python code: one module per step |
 | `tests/` | The tests run by `make test` and GitHub Actions |
 | `data/processed/` | The cleaned weekly tables and model results (CSV) |
-| `figures/` | PNG images and the six interactive HTML pages |
+| `figures/` | PNG images, animated GIFs and the six interactive HTML pages |
 | `docs/technical_notes.md` | The full record of every processing decision, model and check |
 | `.github/workflows/tests.yml` | The GitHub workflow that runs the tests |

@@ -33,7 +33,7 @@ Every source is processed onto a common **Monday-to-Sunday weekly timeline** cov
 | 13. Street counts | City of Boston street counts of bicycles and motor vehicles (rideshare and statewide traffic counts not used: neither is published weekly or monthly for the study area) | Done | `boston_street_counts.csv` |
 | 14. Student Presence Index | Combination of steps 5–11 | Done | `student_presence_weekly.csv`, `student_presence_by_institution.csv`, `presence_evaluation.csv` |
 | 15. Students away: weekly range | Steps 11 and 14 | Done | `students_away_weekly.csv` |
-| 16. Figures and year explorer | Steps 1–15 | Done | `figures/*.png`, `figures/*.html` (see [Visualizations](../README.md#8-visualizations)) |
+| 16. Figures and year explorer | Steps 1–15 | Done | `figures/*.png`, `figures/*.html`, and the animated `figures/g29_population_year.gif`, `g30_station_map.gif` and `g31_student_share.gif` (`animations.py`) (see [Visualizations](../README.md#8-visualizations)) |
 | 17. Modeling table | Weekly tables of steps 1–15 | Done | `modeling_weekly.csv`: one row per week with travel records, weather, calendar, and student columns |
 | 18. Model comparison (goal 2) | Step 17 | Done | `model_comparison.csv`: held-out error of three model families with and without the index, and the index's effect; `model_coefficients.csv` (with the combined effect of warming from 0 to 20 °C), `model_feature_importance.csv`: what each input does (see [Travel Models in Detail](#travel-models-in-detail)) |
 | 19. Pooled campus model | Steps 8, 10, 12, and 14 | Done | `campus_panel.csv`: travel at each campus against its own university's calendar (all universities with assumed calendars, and verified calendars only), by university, with a placebo |

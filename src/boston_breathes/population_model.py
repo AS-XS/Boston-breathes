@@ -137,12 +137,18 @@ def station_weeks(by_station: pl.DataFrame, survey: pl.DataFrame, inputs: pl.Dat
     )
 
 
+def station_deviations(sw: pl.DataFrame) -> pl.DataFrame:
+    """Each station-week with its log weekday and weekend entries after a level for each station in each year
+    and for each week (columns weekday and weekend)."""
+    groups = [cp.codes(sw, "stop_id", "year"), cp.codes(sw, "week_start")]
+    y = cp.demean(np.log(sw.select("weekday_entries", "weekend_entries").to_numpy().astype(float)), groups)
+    return sw.with_columns(pl.Series("weekday", y[:, 0]), pl.Series("weekend", y[:, 1]))
+
+
 def weekly_slopes(sw: pl.DataFrame, measure: str) -> pl.DataFrame:
     """For each week, the slope across stations of log entries (after station-year and week levels) on the
     station's share of student riders, on weekdays and on weekends."""
-    groups = [cp.codes(sw, "stop_id", "year"), cp.codes(sw, "week_start")]
-    y = cp.demean(np.log(sw.select("weekday_entries", "weekend_entries").to_numpy().astype(float)), groups)
-    df = sw.select("week_start", measure).with_columns(pl.Series("weekday", y[:, 0]), pl.Series("weekend", y[:, 1]))
+    df = station_deviations(sw).select("week_start", measure, "weekday", "weekend")
     x = pl.col(measure) - pl.col(measure).mean()
     slope = lambda c: ((x * pl.col(c)).sum() / (x * x).sum()).alias(c)  # noqa: E731
     return df.group_by("week_start").agg(slope("weekday"), slope("weekend")).sort("week_start")

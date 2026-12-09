@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 RUN := PYTHONPATH=src $(PYTHON) -m
 
-.PHONY: all analysis install data weeks bluebikes bluebikes-weekly municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table evaluate models campus-panel population-model population-pooled population-estimate scenarios forecast checks boston-311 presence-signals travel-models ensembles model-search stack-checks stack-effects closures-check misses-check closure-flag-check joint-population population-accuracy bluebikes-ages weekend-riders figures test clean-interim
+.PHONY: all analysis install data weeks bluebikes bluebikes-weekly municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table evaluate models campus-panel population-model population-pooled population-estimate scenarios forecast checks boston-311 presence-signals travel-models ensembles model-search stack-checks stack-effects closures-check misses-check closure-flag-check joint-population population-accuracy bluebikes-ages weekend-riders figures animations test clean-interim
 
 # Everything, from the downloads to the figures.
 all: data analysis figures
@@ -193,9 +193,14 @@ checks:
 closure-flag-check:
 	$(RUN) boston_breathes.closure_flag_check
 
-# Figures as PNG images and interactive HTML pages in figures/ (after data).
+# Figures as PNG images, animated GIFs and interactive HTML pages in figures/ (after data).
 figures:
 	$(RUN) boston_breathes.figures
+	$(RUN) boston_breathes.animations
+
+# The animated GIFs alone: one academic year, week by week, and the subway stations by part of the year.
+animations:
+	$(RUN) boston_breathes.animations
 
 test:
 	$(PYTHON) -m pytest -q
