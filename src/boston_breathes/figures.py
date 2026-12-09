@@ -63,7 +63,7 @@ from boston_breathes import http
 from boston_breathes.campus import CAMPUS_M, MAJOR_MIN_STUDENTS, NEAR_M
 from boston_breathes.municipalities import MA_CRS, load_towns
 from boston_breathes.paths import PROCESSED, RAW, ROOT, STUDY_AREA
-from boston_breathes.presence import COVID_END, COVID_START, COVID_YEAR_END, fall_year
+from boston_breathes.presence import COVID_END, COVID_ONSET, COVID_START, COVID_YEAR_END, fall_year
 
 FIGURES = ROOT / "figures"
 VENDOR_DIR = RAW / "vendor"
@@ -552,9 +552,10 @@ def presence_data() -> pl.DataFrame:
 def covid_bands(t: dict, height: int):
     """The lockdown and the 2020-21 academic year as labelled gray bands."""
     bands = pl.DataFrame({
-        "start": [COVID_START.isoformat(), (COVID_END + timedelta(days=1)).isoformat()],
+        "start": [(COVID_ONSET - timedelta(days=COVID_ONSET.weekday())).isoformat(),
+                  (COVID_END + timedelta(days=1)).isoformat()],
         "end": [COVID_END.isoformat(), COVID_YEAR_END.isoformat()],
-        "label": ["COVID-19: lockdown, then the 2020–21 academic year", ""],
+        "label": ["COVID-19: onset and lockdown, then the 2020–21 academic year", ""],
         "opacity": [0.9, 0.45],
     })
     rect = alt.Chart(bands).mark_rect(color=t["neutral"]).encode(
@@ -2323,6 +2324,193 @@ def final_choice_table() -> pl.DataFrame:
         pl.col("high_pct").alias("95% high (%)"))
 
 
+CLOSURE_MODELS = {"linear, smooth season": "Linear, smooth season", "linear, week of year": "Linear, week of year",
+                  "gradient boosting": "Gradient boosting", "stacked, all": "Stacked, all eleven"}
+CLOSURE_KINDS = {"all weeks": "All weeks", "before the pandemic": "Before the pandemic",
+                 "after the pandemic": "After the pandemic"}
+
+
+def closures_data() -> pl.DataFrame:
+    """Typical error of each subway model without and with the closure inputs, and the change between them."""
+    return (read("closures_accuracy.csv")
+            .filter(pl.col("kind_of_week").is_in(list(CLOSURE_KINDS)))
+            .with_columns(pl.col("model").replace_strict(CLOSURE_MODELS).alias("label"),
+                          pl.col("kind_of_week").replace_strict(CLOSURE_KINDS).alias("kind"),
+                          pl.col("typical_error_without_pct").round(1).alias("without_pct"),
+                          pl.col("typical_error_with_pct").round(1).alias("with_pct"),
+                          pl.col("change_pct").round(1), pl.col("change_pct_low").round(1).alias("low_pct"),
+                          pl.col("change_pct_high").round(1).alias("high_pct")))
+
+
+def interval_panels(t: dict, df: pl.DataFrame, panels_by: str, panel_order: list[str], rows: str, row_order: list[str],
+                    series: str, series_order: list[str], colors: list[str], x_title: str, tooltip: list,
+                    columns: int = 2) -> alt.TopLevelMixin:
+    """Panels of dots with 95% intervals of a change in error (%), one row per category and an offset per series,
+    with a dashed line at no change."""
+    low = math.floor(min(df["low_pct"].min(), 0) / 10) * 10
+    high = math.ceil(max(df["high_pct"].max(), 0) / 10) * 10
+    step = 20 if high - low > 60 else 10  # ticks on multiples of the step, so that 0 is always labelled
+    ticks = list(range(math.ceil(low / step) * step, high + 1, step))
+    scale = alt.Scale(domain=series_order, range=colors)
+    panels = []
+    for i, name in enumerate(panel_order):
+        data = df.filter(pl.col(panels_by) == name)
+        x = alt.X("change_pct:Q", title=x_title, scale=alt.Scale(domain=[low, high], nice=False),
+                  axis=alt.Axis(values=ticks, labelExpr=SIGNED_PCT))
+        y = alt.Y(f"{rows}:N", sort=row_order, title=None,
+                  axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8, labelLimit=260)
+                  if i % columns == 0 else None)
+        offset = alt.YOffset(f"{series}:N", sort=series_order, scale=alt.Scale(paddingOuter=0.5))
+        color = alt.Color(f"{series}:N", scale=scale, sort=series_order,
+                          legend=alt.Legend(title=None, orient="top", direction="horizontal") if i == 0 else None)
+        zero = alt.Chart(pl.DataFrame({"x": [0]})).mark_rule(color=t["muted"], strokeDash=[4, 3]).encode(x="x:Q")
+        interval = alt.Chart(data).mark_rule(strokeWidth=2, strokeCap="round").encode(
+            x="low_pct:Q", x2="high_pct:Q", y=y, yOffset=offset, color=color, tooltip=tooltip)
+        dots = alt.Chart(data).mark_circle(size=55, opacity=1, stroke=t["surface"], strokeWidth=1.5).encode(
+            x=x, y=y, yOffset=offset, color=color, tooltip=tooltip)
+        panels.append(alt.layer(zero, interval, dots).properties(
+            width=(WIDTH - 280) // columns, height=alt.Step(11),  # the step of each series within a row
+            title=alt.Title(name, fontSize=12, anchor="start")))
+    rows_of_panels = [alt.hconcat(*panels[j:j + columns], spacing=24) for j in range(0, len(panels), columns)]
+    return alt.vconcat(*rows_of_panels, spacing=16) if len(rows_of_panels) > 1 else rows_of_panels[0]
+
+
+def closures_chart(t: dict) -> alt.TopLevelMixin:
+    df = closures_data()
+    models = list(CLOSURE_MODELS.values())
+    tooltip = [alt.Tooltip("target:N", title="Target"), alt.Tooltip("kind:N", title="Weeks"),
+               alt.Tooltip("label:N", title="Model"),
+               alt.Tooltip("without_pct:Q", title="Typical error without closures (%)", format=".1f"),
+               alt.Tooltip("with_pct:Q", title="Typical error with closures (%)", format=".1f"),
+               alt.Tooltip("change_pct:Q", title="Change in error (%)", format="+.1f"),
+               alt.Tooltip("low_pct:Q", title="95% low (%)", format="+.1f"),
+               alt.Tooltip("high_pct:Q", title="95% high (%)", format="+.1f")]
+    return interval_panels(t, df, "target", ["MBTA campus ratio", "MBTA total"], "kind", list(CLOSURE_KINDS.values()),
+                           "label", models, [t["muted"], t["series1"], t["series3"], t["series2"]],
+                           "Change in held-out error with the closures (%)", tooltip)
+
+
+def closures_table() -> pl.DataFrame:
+    return closures_data().select(
+        pl.col("target").alias("Target"), pl.col("kind").alias("Weeks"), pl.col("label").alias("Model"),
+        pl.col("without_pct").alias("Typical error without closures (%)"),
+        pl.col("with_pct").alias("Typical error with closures (%)"),
+        pl.col("change_pct").alias("Change in error (%)"), pl.col("low_pct").alias("95% low (%)"),
+        pl.col("high_pct").alias("95% high (%)"))
+
+
+MISSES_INPUTS = {"trend: a bend every 52 weeks": "Trend, a bend every 52 weeks",
+                 "trend: a bend every 26 weeks": "Trend, a bend every 26 weeks",
+                 "trend: a bend every 13 weeks": "Trend, a bend every 13 weeks",
+                 "trend: the time itself": "Trend: the time (trees)",
+                 "snow depth": "Snow depth", "days with snow on the ground": "Days with snow on the ground",
+                 "COVID-19 admissions": "COVID-19 hospital admissions"}
+MISSES_FAMILIES = {"linear, smooth season": "Linear, smooth season", "linear, week of year": "Linear, week of year",
+                   "gradient boosting": "Gradient boosting"}
+
+
+def misses_data() -> pl.DataFrame:
+    """Change in held-out error when each candidate input is added to each family of the comparison."""
+    return (read("misses_check.csv").filter(pl.col("input") != "without")
+            .with_columns(pl.col("input").replace_strict(MISSES_INPUTS).alias("label"),
+                          pl.col("family").replace_strict(MISSES_FAMILIES).alias("family_label"),
+                          pl.col("typical_error_pct").round(1).alias("error_pct"),
+                          pl.col("change_pct").round(1), pl.col("change_pct_low").round(1).alias("low_pct"),
+                          pl.col("change_pct_high").round(1).alias("high_pct"),
+                          pl.col("typical_error_winter_2015_pct").round(1).alias("winter_2015_pct"),
+                          pl.col("typical_error_january_2022_pct").round(1).alias("january_2022_pct")))
+
+
+def misses_chart(t: dict) -> alt.TopLevelMixin:
+    df = misses_data()
+    tooltip = [alt.Tooltip("target:N", title="Target"), alt.Tooltip("family_label:N", title="Family"),
+               alt.Tooltip("label:N", title="Input added"),
+               alt.Tooltip("change_pct:Q", title="Change in error (%)", format="+.1f"),
+               alt.Tooltip("low_pct:Q", title="95% low (%)", format="+.1f"),
+               alt.Tooltip("high_pct:Q", title="95% high (%)", format="+.1f"),
+               alt.Tooltip("error_pct:Q", title="Typical error with it (%)", format=".1f"),
+               alt.Tooltip("winter_2015_pct:Q", title="Winter 2015 (%)", format=".1f"),
+               alt.Tooltip("january_2022_pct:Q", title="January 2022 (%)", format=".1f")]
+    return interval_panels(t, df, "target", TARGETS, "label", list(MISSES_INPUTS.values()), "family_label",
+                           list(MISSES_FAMILIES.values()), [t["series1"], t["series2"], t["series3"]],
+                           "Change in held-out error with the input (%)", tooltip)
+
+
+def misses_table() -> pl.DataFrame:
+    return misses_data().select(
+        pl.col("target").alias("Target"), pl.col("family_label").alias("Family"), pl.col("label").alias("Input added"),
+        pl.col("error_pct").alias("Typical error with it (%)"), pl.col("change_pct").alias("Change in error (%)"),
+        pl.col("low_pct").alias("95% low (%)"), pl.col("high_pct").alias("95% high (%)"),
+        pl.col("winter_2015_pct").alias("Typical error, winter 2015 (%)"),
+        pl.col("january_2022_pct").alias("Typical error, January 2022 (%)"))
+
+
+POOLED_FITS = {"2022-2025 alone": "Subway, 2022–2025 (the model's years)", "2016-2019 alone": "Subway, 2016–2019",
+               "both periods, a k for each": "Subway, both periods, a slope for each",
+               "both periods, one k": "Subway, both periods, one slope",
+               "subway and bikes": "Subway and Bluebikes, 2022–2025 (the estimate, widened)"}
+POOLED_PARTS = {"summer": "Summer", "breaks": "Other breaks"}
+
+
+def pooled_data() -> pl.DataFrame:
+    """Shares away fitted on the subway in each period and both together, and the subway-and-Bluebikes shares the
+    estimate uses (before the weekend correction)."""
+    pooled = read("population_pooled_shares.csv").filter(
+        pl.col("fit").is_in(list(POOLED_FITS)) & pl.col("parameter").is_in(list(POOLED_PARTS)))
+    joint = (read("joint_population_shares.csv")
+             .filter((pl.col("weather_model") == jp.NO_MODEL) & (pl.col("signals") == "subway and bikes")
+                     & pl.col("parameter").is_in(["share_summer", "share_breaks"]))
+             .select(pl.col("signals").alias("fit"), pl.col("parameter").str.replace("share_", ""),
+                     "estimate", "low", "high"))
+    pct = lambda c: (pl.col(c) * 100).round(0).cast(pl.Int64)  # noqa: E731
+    return (pl.concat([pooled.select("fit", "parameter", "estimate", "low", "high"), joint])
+            .with_columns(pl.col("fit").replace_strict(POOLED_FITS).alias("step"),
+                          pl.col("parameter").replace_strict(POOLED_PARTS).alias("part"),
+                          (pl.col("fit") == "subway and bikes").alias("estimate_used"),
+                          pct("estimate").alias("estimate_pct"), pct("low").alias("low_pct"),
+                          pct("high").alias("high_pct"))
+            .with_columns(pl.format("{}% ({}–{}%)", "estimate_pct", "low_pct", "high_pct").alias("label")))
+
+
+def pooled_chart(t: dict) -> alt.TopLevelMixin:
+    df = pooled_data()
+    most = round(most_who_could_leave() * 100)
+    high = max(140, math.ceil(df["high_pct"].max() / 20) * 20)
+    order = list(POOLED_FITS.values())
+    kind = alt.Scale(domain=[False, True], range=[t["series1"], t["series2"]])
+    panels = []
+    for i, part in enumerate(POOLED_PARTS.values()):
+        data = df.filter(pl.col("part") == part)
+        x = alt.X("estimate_pct:Q", title=f"{part}: share of students out of session who leave (%)",
+                  scale=alt.Scale(domain=[0, high]), axis=alt.Axis(tickCount=5, labelExpr="datum.value + '%'"))
+        y = alt.Y("step:N", sort=order, title=None,
+                  axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8, labelLimit=300)
+                  if i == 0 else None)
+        color = alt.Color("estimate_used:N", scale=kind, legend=None)
+        tooltip = [alt.Tooltip("step:N", title="Fit"), alt.Tooltip("label:N", title=f"{part}, 95% interval")]
+        interval = alt.Chart(data).mark_rule(strokeWidth=3, strokeCap="round").encode(
+            x="low_pct:Q", x2="high_pct:Q", y=y, color=color, tooltip=tooltip)
+        dots = alt.Chart(data).mark_circle(size=110, opacity=1, stroke=t["surface"], strokeWidth=2).encode(
+            x=x, y=y, color=color, tooltip=tooltip)
+        label = lambda **style: alt.Chart(data).mark_text(dy=-13, fontSize=10, **style).encode(  # noqa: E731
+            x=x, y=y, text="label:N")
+        limit = alt.Chart(pl.DataFrame({"x": [most], "label": [f"most who could leave ({most}%)"]}))
+        rule = limit.mark_rule(color=t["muted"], strokeDash=[4, 3], strokeWidth=1).encode(x="x:Q")
+        rule_text = limit.mark_text(align="left", dx=4, baseline="bottom", fontSize=10, color=t["muted"]).encode(
+            x="x:Q", y=alt.value(len(order) * 46), text="label:N")
+        panels.append(alt.layer(rule, rule_text, interval, dots,
+                                label(color=t["surface"], stroke=t["surface"], strokeWidth=4),
+                                label(color=t["ink2"])).properties(width=(WIDTH - 320) // 2, height=alt.Step(46)))
+    return alt.hconcat(*panels, spacing=24)
+
+
+def pooled_table() -> pl.DataFrame:
+    return pooled_data().select(
+        pl.col("part").alias("Break"), pl.col("step").alias("Fit"),
+        pl.col("estimate_pct").alias("Share who leave (%)"), pl.col("low_pct").alias("95% low (%)"),
+        pl.col("high_pct").alias("95% high (%)"))
+
+
 SECTION_E = {
     "slug": "e_year_explorer",
     "title": "A year in Greater Boston",
@@ -2354,7 +2542,8 @@ SECTION_F = {
              "baseline, the steps to the final shares away, and combinations of models. Values come from "
              "data/processed/population_model_forward.csv, model_comparison.csv, joint_population_shares.csv, "
              "population_estimate_shares.csv, ensemble_targets_accuracy.csv, ensemble_signals_accuracy.csv, "
-             "model_search_targets.csv, stack_checks_accuracy.csv, stack_checks_intervals.csv and stack_effects.csv.",
+             "model_search_targets.csv, stack_checks_accuracy.csv, stack_checks_intervals.csv, stack_effects.csv, "
+             "closures_accuracy.csv, misses_check.csv and population_pooled_shares.csv.",
     "charts": [
         {
             "name": "f16_population_model_tests",
@@ -2486,6 +2675,49 @@ SECTION_F = {
                       "the linear models. The stack's interval is the middle 95% of 100 refits on calendar months "
                       "drawn with replacement."],
             "chart": stack_effects_chart, "table": stack_effects_table,
+        },
+        {
+            "name": "f26_station_closures",
+            "title": "Travel models: what station closures change",
+            "question": "How much of the subway models' error do station closures explain?",
+            "notes": ["Change in held-out error (RMSE of the logarithm of weekly travel, each calendar month held out "
+                      "in turn) when the subway models are given the share of study-area station-days closed each "
+                      "week, each station weighted by its usual entries; lower is better, with a 95% interval from "
+                      "resampling months. Every subway result in these figures is with closures.",
+                      "A station-day counts as closed when its entries fall below half of their usual level. The flag "
+                      "finds at least as many days as the 2024 Track Improvement Program planned on every line, and "
+                      "also counts gates left open (the fare-free Blue Line in July 2024), a loss of counted entries "
+                      "all the same. The table gives each model's typical error without and with closures."],
+            "chart": closures_chart, "table": closures_table,
+        },
+        {
+            "name": "f27_remaining_misses",
+            "title": "Travel models: can a missing input explain the largest misses?",
+            "question": "Do a trend within the year, snow on the ground or COVID-19 waves explain what the models miss?",
+            "notes": ["Change in held-out error when each input is added to the comparison's three families with the "
+                      "index, with a 95% interval from resampling months; lower is better. Each input was fixed before "
+                      "it was run: a trend within the year (time, bending every 52, 26 or 13 weeks; for the trees, the "
+                      "time itself), snow depth at Blue Hill Observatory, and confirmed COVID-19 hospital admissions in "
+                      "Massachusetts (CDC).",
+                      "None is adopted: each helps one or two targets and families and hurts others. With the trend, "
+                      "the linear models match the trees on the Bluebikes campus ratio, so the trees' lead there is "
+                      "drift within the year. The largest misses, the Omicron wave of January 2022 and the snows of "
+                      "February 2015, stay; the table gives the errors in those months."],
+            "chart": misses_chart, "table": misses_table,
+        },
+        {
+            "name": "f28_pooled_shares",
+            "title": "Population model: do the years before the pandemic agree?",
+            "question": "Fitted on 2016-2019 and 2022-2025 together, what share of students out of session leave?",
+            "notes": ["The population model's summer-and-breaks version on the subway (Semester Pass measure), fitted on "
+                      "2022–2025, the years it uses, on 2016–2019, and on both together with a slope per student for "
+                      "each period or one for both; 95% intervals from refitting on calendar months drawn with "
+                      "replacement, not widened. Orange: the subway and Bluebikes together in 2022–2025, the shares the "
+                      "estimate divides by the weekend factor, with the interval widened as calibrated.",
+                      "The two periods agree within chance, and together the intervals narrow. The summer share lands "
+                      "on the chosen version (every student not living with their parents, the dashed line); the "
+                      "break share is lower than the estimate's, which leans on Bluebikes."],
+            "chart": pooled_chart, "table": pooled_table,
         },
     ],
 }
