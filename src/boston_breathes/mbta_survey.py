@@ -29,7 +29,6 @@ Outputs in data/processed/:
   * mbta_survey_by_station.csv  the same shares for each gated station that has a group
 """
 
-import io
 
 import polars as pl
 

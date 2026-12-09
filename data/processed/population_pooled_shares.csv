@@ -1,0 +1,16 @@
+fit,parameter,weeks,estimate,low,high
+2022-2025 alone,summer,209,0.8957,0.711,1.1162
+2022-2025 alone,breaks,209,0.7351,0.4094,1.1734
+2022-2025 alone,k 2022-2025,209,-6.7467,-7.9727,-5.6236
+2016-2019 alone,summer,209,0.7346,0.4634,0.9871
+2016-2019 alone,breaks,209,0.6895,0.2106,1.1214
+2016-2019 alone,k 2016-2019,209,-6.8616,-7.5452,-6.2499
+"both periods, a k for each",summer,418,0.8171,0.6546,0.986
+"both periods, a k for each",breaks,418,0.7131,0.4543,0.9812
+"both periods, a k for each",k 2022-2025,418,-6.9813,-8.1113,-5.8584
+"both periods, a k for each",k 2016-2019,418,-6.6128,-7.4212,-5.6991
+"both periods, one k",summer,418,0.8149,0.6399,0.9819
+"both periods, one k",breaks,418,0.7123,0.4625,1.0043
+"both periods, one k",k,418,-6.804,-7.4724,-6.1343
+2022-2025 minus 2016-2019,summer,,0.1611,-0.1387,0.5219
+2022-2025 minus 2016-2019,breaks,,0.0456,-0.5183,0.6536

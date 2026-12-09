@@ -1,6 +1,5 @@
 from datetime import date
 
-import polars as pl
 import pytest
 
 from boston_breathes import weather

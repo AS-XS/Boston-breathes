@@ -4,7 +4,6 @@ import pytest
 
 from boston_breathes import model_comparison as mc
 from boston_breathes import model_search as ms
-from boston_breathes import travel_models as tm
 from boston_breathes.paths import PROCESSED
 
 

@@ -1,7 +1,7 @@
 PYTHON := .venv/bin/python
 RUN := PYTHONPATH=src $(PYTHON) -m
 
-.PHONY: all analysis install data weeks bluebikes bluebikes-weekly municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table evaluate models campus-panel population-model population-estimate scenarios forecast checks boston-311 presence-signals travel-models ensembles model-search stack-checks stack-effects closures-check misses-check closure-flag-check joint-population population-accuracy bluebikes-ages weekend-riders figures test clean-interim
+.PHONY: all analysis install data weeks bluebikes bluebikes-weekly municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table evaluate models campus-panel population-model population-pooled population-estimate scenarios forecast checks boston-311 presence-signals travel-models ensembles model-search stack-checks stack-effects closures-check misses-check closure-flag-check joint-population population-accuracy bluebikes-ages weekend-riders figures test clean-interim
 
 # Everything, from the downloads to the figures.
 all: data analysis figures
@@ -15,7 +15,7 @@ install:
 # exploration of models and signals, the joint model, the accuracy test (whose calibration sets the interval constants
 # in joint_population.py; a test checks they match), the weekend factor, then the estimate, scenarios and forecast,
 # which use the weekend factor's outputs.
-analysis: evaluate models campus-panel population-model travel-models ensembles model-search stack-checks stack-effects closures-check misses-check joint-population population-accuracy weekend-riders population-estimate scenarios forecast
+analysis: evaluate models campus-panel population-model population-pooled travel-models ensembles model-search stack-checks stack-effects closures-check misses-check joint-population population-accuracy weekend-riders population-estimate scenarios forecast
 
 data: weeks bluebikes municipalities weather universities town-gown boston-housing campus population calendars student-residents living-arrangements presence students-away mbta mbta-survey street-counts modeling-table boston-311 presence-signals bluebikes-ages
 
@@ -111,6 +111,9 @@ campus-panel:
 # Population model: the weekly population, with weekday and weekend subway travel as evidence (after data).
 population-model:
 	$(RUN) boston_breathes.population_model
+
+population-pooled:
+	$(RUN) boston_breathes.population_pooled
 
 # The weekly population estimate and its band from the subway and Bluebikes, corrected with the weekend factor.
 population-estimate: weekend-riders
