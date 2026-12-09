@@ -51,7 +51,7 @@ make all
 | `make install` | Creates the virtual environment `.venv` and installs the exact package versions in `requirements.txt` | A few minutes |
 | `make data` | Downloads every source (about 2 GB) and writes the cleaned weekly tables to `data/processed/` | Long on the first run (mostly downloading); later runs reuse the downloaded files |
 | `make analysis` | Fits all models, tests them on held-out data, and writes the estimate, the scenarios and the forecast | About 7 hours on 4 CPU cores |
-| `make figures` | Writes the PNG images, the three animated GIFs and the six interactive HTML pages to `figures/` | About 2 minutes |
+| `make figures` | Draws every chart and the three animated GIFs into `figures/` | About 2 minutes |
 | `make test` | Runs all tests | Under a minute |
 
 Each step can also run on its own, for example `make population-estimate`. The `Makefile` lists the steps in order, with a comment on what each one does and needs. The long model runs save every finished fit to `data/interim/checkpoints/`. If a run stops, the same command continues where it stopped and gives the same results. Downloads go to `data/raw/` and temporary files to `data/interim/`.
@@ -97,7 +97,7 @@ The academic calendars, enrollment, and housing records tell us how many student
 
 1. **Estimate the population for every week since 2015**, with a 95% interval.
 2. **Show that travel follows the students**: after removing the effects of weather, season, holidays and network growth, weeks with more students in session should have more trips near campuses.
-3. **Make the results easy to explore** with interactive charts.
+3. **Show the results clearly** with charts and animations.
 
 ---
 
@@ -218,22 +218,11 @@ The fitted model is also run with changed inputs. The **scenarios** take the 202
 
 ## 8. Visualizations
 
-`make figures` writes six interactive pages and three animated GIFs to `figures/`. Each page is one HTML file that works without an internet connection. Hover over any point to see its value, and open the table under each chart to see all its values. To open a page, click its link, or download the file and open it in any web browser.
-
-| Interactive page | What it shows |
-|---|---|
-| [**Year explorer**](https://as-xs.github.io/Boston-breathes/figures/e_year_explorer.html) (`e_year_explorer.html`) | One academic year, week by week: choose a year, then move the slider or press Play to watch the population fall and rise with the university calendars |
-| [Student presence](https://as-xs.github.io/Boston-breathes/figures/b_student_presence.html) (`b_student_presence.html`) | The Student Presence Index, the typical academic year, and the weekly population with its possible range |
-| [Travel and students](https://as-xs.github.io/Boston-breathes/figures/c_activity_vs_presence.html) (`c_activity_vs_presence.html`) | Bluebikes, subway and street counts near campuses compared with the index |
-| [Map](https://as-xs.github.io/Boston-breathes/figures/d_map.html) (`d_map.html`) | Campus zones and the Bluebikes and subway stations |
-| [Model performance](https://as-xs.github.io/Boston-breathes/figures/f_model_performance.html) (`f_model_performance.html`) | How well every model predicts data it was not fitted on, and how the final estimate was reached |
-| [Data overview](https://as-xs.github.io/Boston-breathes/figures/a_data_overview.html) (`a_data_overview.html`) | Which data cover which years; Bluebikes trips; the academic calendars; enrollment |
-
-The animated GIFs play directly in this report and in presentations:
+`make figures` draws every chart in this report and three animated GIFs into `figures/`. The animations play directly in this report and in presentations:
 
 | Animation | What it shows |
 |---|---|
-| [`g29_population_year.gif`](figures/g29_population_year.gif) (top of this report) | The year explorer played through the 2024–25 academic year, one frame per week |
+| [`g29_population_year.gif`](figures/g29_population_year.gif) (top of this report) | The population and the university calendars through the 2024–25 academic year, one frame per week |
 | [`g30_station_map.gif`](figures/g30_station_map.gif) ([Results](#92-goal-2-travel-follows-the-students)) | A map of weekday entries at every central subway station, for each part of the academic year |
 | [`g31_student_share.gif`](figures/g31_student_share.gif) ([Modeling](#72-the-population-model)) | Station entries against the share of student riders, on weekdays and weekends, for each part of the academic year |
 
@@ -333,9 +322,9 @@ Further evidence for the model:
 
 **Forecast for 2026–27.** The published calendars put more spring breaks in the same week: **83,681 students away in the week of March 8, 2027** (95% interval 47,696–98,946), against 57,619 in the busiest week of spring 2026.
 
-### 9.5 Goal 3: interactive exploration
+### 9.5 Goal 3: showing the results
 
-The [year explorer](https://as-xs.github.io/Boston-breathes/figures/e_year_explorer.html) shows any academic year from 2015–16 to 2025–26, week by week, with the calendars of the ten largest universities below the population chart. The other five pages show every chart in this report with hover values and data tables, and three animated GIFs play the year inside this report ([Visualizations](#8-visualizations)).
+Three animations play the academic year inside this report: the population week by week, with the university calendars (top of this report); the map of subway stations ([above](#92-goal-2-travel-follows-the-students)); and station entries against the share of student riders ([Modeling](#72-the-population-model)). Every other chart is a PNG image in `figures/` ([Visualizations](#8-visualizations)).
 
 ---
 
@@ -353,6 +342,6 @@ The model measures leaving through subway and Bluebikes riders, and it cannot tr
 | `src/boston_breathes/` | The Python code: one module per step |
 | `tests/` | The tests run by `make test` and GitHub Actions |
 | `data/processed/` | The cleaned weekly tables and model results (CSV) |
-| `figures/` | PNG images, animated GIFs and the six interactive HTML pages |
+| `figures/` | Every chart of this report and the animated GIFs |
 | `docs/technical_notes.md` | The full record of every processing decision, model and check |
 | `.github/workflows/tests.yml` | The GitHub workflow that runs the tests |
