@@ -60,7 +60,7 @@ Each step can also run on its own, for example `make population-estimate`. The `
 
 ## 2. Tests and the GitHub Workflow
 
-`make test` runs 250 tests with [pytest](https://docs.pytest.org/). The workflow file [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs them on GitHub after every push and every pull request: GitHub starts a new Ubuntu machine with Python 3.11, runs `make install`, then `make test`. The badge at the top of this page shows the result for the latest commit.
+`make test` runs 252 tests with [pytest](https://docs.pytest.org/). The workflow file [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs them on GitHub after every push and every pull request: GitHub starts a new Ubuntu machine with Python 3.11, runs `make install`, then `make test`. The badge at the top of this page shows the result for the latest commit.
 
 The tests focus on the steps where a mistake would change the answer:
 
@@ -155,6 +155,10 @@ Each step is one Python module in `src/boston_breathes/` and one `make` target. 
 10. **Passenger survey** (`mbta_survey.py`). Matches 69 of the 72 gated stations to the survey and reads the share of Semester Pass riders at each one. It runs from 0% to 6.6%.
 11. **Modeling table** (`modeling_table.py`). Joins everything into one row per week.
 
+The figure below works through the Student Presence Index for one week of spring break, when some of the largest universities are on break and others are in session:
+
+![How the Student Presence Index is computed](figures/b32_presence_index_function.png)
+
 ---
 
 ## 7. Modeling
@@ -179,6 +183,8 @@ The project uses two kinds of models that answer two different questions.
 **How they are tested.** Each calendar month is held out in turn, together with one week on each side, and predicted from all the other weeks. Months are used instead of later years because travel levels change a lot between years: the Bluebikes network grew about five times larger, and subway entries are still about a third below 2019.
 
 **A wider search.** Later steps add 24 more inputs (calendar details, last week's weather, and the calendars of the ten largest universities) and eleven model types. Besides the families above, these include ridge regression (linear regression that keeps the slopes small), random forests (many decision trees averaged), neural networks (flexible models built from layers of simple calculations), a support vector machine and a Gaussian process (two other flexible curve-fitting methods). The best results come from **combined models**: a stack of all eleven models for Bluebikes, and the average of ridge regression, tuned gradient boosting and a neural network for the subway.
+
+**Choosing the model.** For each target, the model with the lowest typical error on held-out months is chosen. Every setting and every stacking weight is learned from the training weeks only, so the held-out months stay unseen until they are scored.
 
 ### 7.2 The population model
 
@@ -286,7 +292,9 @@ The pattern is the same in every year outside the COVID-19 period (2015–2019 a
 
 ![Travel models: what the Student Presence Index adds](figures/f17_travel_models_index.png)
 
-![Travel models: more inputs and more models](figures/f22_model_search.png)
+![Choosing the travel model: the lowest error on months it never saw](figures/f33_model_choice.png)
+
+* **Why the combined models win.** The single models miss different weeks. Linear models follow the year-to-year growth of the networks, which trees cannot carry into a month they never saw. Trees and neural networks follow relationships that are not straight lines. Combining them cancels part of each model's errors, so a combined model has the lowest error for every target.
 
 ![Travel models: what station closures change](figures/f26_station_closures.png)
 

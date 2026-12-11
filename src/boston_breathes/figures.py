@@ -666,6 +666,98 @@ def typical_year_table() -> pl.DataFrame:
     )
 
 
+# ------------------------------------------------------------------ B the index, worked through
+
+INDEX_EXAMPLE_WEEK = date(2025, 3, 10)  # spring break at some of the largest universities and not at others
+INDEX_EXAMPLE_ROWS = 10  # the largest institutions one by one; the others together
+WEEK_IN, WEEK_OUT = "In session that week", "Out of session that week"
+
+
+def index_function_data() -> pl.DataFrame:
+    """The example week at the largest institutions, the others together: in-person students, students in
+    session (in-person students times the share of the week in session) and students out of session."""
+    week = read("student_presence_by_institution.csv").filter(pl.col("week_start") == INDEX_EXAMPLE_WEEK)
+    top = week.sort("in_person", "name", descending=[True, False]).head(INDEX_EXAMPLE_ROWS)
+    rest = week.join(top.select("unitid"), on="unitid", how="anti")
+    rows = pl.concat([
+        top.select(pl.col("name").replace(SHORT_NAMES), pl.col("in_person").cast(pl.Float64), "students_in_session"),
+        pl.DataFrame({"name": [f"{rest.height} other institutions"], "in_person": [float(rest["in_person"].sum())],
+                      "students_in_session": [rest["students_in_session"].sum()]}),
+    ])
+    return rows.with_columns(
+        pl.int_range(pl.len()).alias("order"),
+        (pl.col("in_person") - pl.col("students_in_session")).alias("students_out"),
+        (pl.col("students_in_session") / pl.col("in_person")).alias("session_share"))
+
+
+def index_function_chart(t: dict) -> alt.TopLevelMixin:
+    df = index_function_data()
+    total, present = df["in_person"].sum(), df["students_in_session"].sum()
+    width = WIDTH - 230
+    lines = [("Student Presence Index = Σ (in-person students × share of the week in session) ÷ Σ in-person "
+              "students", 0, 15, 700),
+             (f"Week of {INDEX_EXAMPLE_WEEK:%B} {INDEX_EXAMPLE_WEEK.day}, {INDEX_EXAMPLE_WEEK.year}: "
+              f"{present:,.0f} of {total:,.0f} in-person students in session, so the index is {present / total:.2f}",
+              26, 13, 400)]
+    formula = alt.layer(*[
+        alt.Chart(pl.DataFrame({"text": [text]})).mark_text(
+            align="left", baseline="top", color=t["ink"], fontSize=size, fontWeight=weight).encode(
+            x=alt.value(-220), y=alt.value(y), text="text:N")
+        for text, y, size, weight in lines]).properties(width=width, height=44)
+
+    long = df.unpivot(index=["name", "order", "in_person", "session_share"],
+                      on=["students_in_session", "students_out"], variable_name="part", value_name="students") \
+        .with_columns(pl.col("part").replace_strict({"students_in_session": WEEK_IN, "students_out": WEEK_OUT}),
+                      (pl.col("part") == "students_out").cast(pl.Int64).alias("part_order"))
+    y = alt.Y("name:N", sort=df["name"].to_list(), title=None,
+              axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=8, labelLimit=210,
+                            minExtent=220, maxExtent=220))
+    x = alt.X("students:Q", title="In-person students", stack="zero",
+              axis=alt.Axis(labelExpr=COMPACT, tickCount=5))
+    color = alt.Color("part:N", title=None, sort=[WEEK_IN, WEEK_OUT],
+                      scale=alt.Scale(domain=[WEEK_IN, WEEK_OUT], range=[t["series1"], t["neutral"]]),
+                      legend=alt.Legend(orient="top", direction="horizontal"))
+    bars = alt.Chart(long).mark_bar(height=14, stroke=t["surface"], strokeWidth=2).encode(
+        x=x, y=y, color=color, order=alt.Order("part_order:Q"),
+        tooltip=[alt.Tooltip("name:N", title="Institution"), alt.Tooltip("part:N", title="Students"),
+                 alt.Tooltip("students:Q", title="Number", format=",.0f"),
+                 alt.Tooltip("session_share:Q", title="Share of the week in session", format=".0%")])
+    shares = alt.Chart(df).mark_text(align="left", dx=6, fontSize=11, color=t["ink2"]).encode(
+        x=alt.X("in_person:Q"), y=y, text=alt.Text("session_share:Q", format=".0%"))
+    breakdown = alt.layer(bars, shares).properties(
+        width=width, height=alt.Step(20),
+        title=alt.Title("Each institution: in-person students, and the share of the week in session", fontSize=12,
+                        fontWeight=600, color=t["ink"], anchor="start", offset=10))
+
+    year = iso(presence_data().with_columns(academic_year_columns())
+               .filter(pl.col("fy") == fall_year(pl.lit(INDEX_EXAMPLE_WEEK))), "week_start")
+    example = year.filter(pl.col("week_start") == INDEX_EXAMPLE_WEEK.isoformat())
+    tx = alt.X("week_start:T", title=None, axis=month_axis())
+    ty = alt.Y("presence_index:Q", title=None, scale=alt.Scale(domain=[0, 1]),
+               axis=alt.Axis(tickCount=5, domain=False, ticks=False, minExtent=220, maxExtent=220))
+    line = alt.Chart(year).mark_line(color=t["series1"], strokeWidth=2, strokeJoin="round").encode(
+        x=tx, y=ty, tooltip=[alt.Tooltip("week_start:T", title="Week of", format="%b %-d, %Y"),
+                             alt.Tooltip("presence_index:Q", title=INDEX, format=".2f")])
+    dot = alt.Chart(example).mark_circle(size=90, color=t["series1"], stroke=t["surface"], strokeWidth=2,
+                                         opacity=1).encode(x=tx, y=ty)
+    label = alt.Chart(example).mark_text(align="left", dx=10, dy=12, fontSize=11, fontWeight=600,
+                                         color=t["ink"]).encode(
+        x=tx, y=ty, text=alt.Text("presence_index:Q", format=".2f"))
+    name = year["academic_year"][0].replace("-", "–")
+    through_year = alt.layer(line, dot, label).properties(
+        width=width, height=150,
+        title=alt.Title(f"The index every week of the {name} academic year", fontSize=12, fontWeight=600,
+                        color=t["ink"], anchor="start", offset=10))
+    return alt.vconcat(formula, breakdown, through_year, spacing=22).resolve_scale(color="independent")
+
+
+def index_function_table() -> pl.DataFrame:
+    return index_function_data().select(
+        pl.col("name").alias("Institution"), pl.col("in_person").cast(pl.Int64).alias("In-person students"),
+        pl.col("session_share").round(3).alias("Share of the week in session"),
+        pl.col("students_in_session").round(0).cast(pl.Int64).alias("Students in session"))
+
+
 def away_data() -> pl.DataFrame:
     """The weekly range of students away and of the population, with the population model's estimate and its
     95% interval inside it."""
@@ -1621,6 +1713,17 @@ SECTION_B = {
             "chart": typical_year_chart, "table": typical_year_table,
         },
         {
+            "name": "b32_presence_index_function",
+            "title": "How the Student Presence Index is computed",
+            "question": "How is the index built from the universities' calendars?",
+            "notes": ["Each institution counts its in-person students times the share of the week it is in "
+                      "session; the index adds these up over every institution in the study area and divides by "
+                      "all in-person students. Example: a week in March 2025, when some of the largest universities "
+                      "had spring break and others did not. Institutions without a collected calendar follow the "
+                      "average of those with one."],
+            "chart": index_function_chart, "table": index_function_table,
+        },
+        {
             "name": "b7_population_bounds",
             "title": "Resident population when students leave: possible range and estimate",
             "question": "How large is the seasonal swing?",
@@ -2071,6 +2174,58 @@ def model_search_table() -> pl.DataFrame:
         pl.col("error_pct").alias("Typical error on held-out months (%)"),
         pl.col("change_pct").alias("Change against the best existing model (%)"),
         pl.col("low_pct").alias("95% low (%)"), pl.col("high_pct").alias("95% high (%)"))
+
+
+CHOSEN, NOT_CHOSEN = "Chosen: the lowest error", "Other models"
+
+
+def model_choice_data() -> pl.DataFrame:
+    """Every model of the search with the extra inputs and each target's best model of the first comparison;
+    the model with the lowest typical error on held-out months is chosen."""
+    df = model_search_data()
+    reference = df.filter((pl.col("model") == pl.col("reference")) & (pl.col("inputs") == "the comparison's")) \
+        .select("target", pl.col("error_pct").alias("reference_pct"),
+                pl.col("reference").replace_strict(SEARCH_MODELS).alias("reference_label"))
+    return (df.filter(pl.col("inputs") == "more inputs").join(reference, on="target")
+            .with_columns((pl.col("typical_error_pct") == pl.col("typical_error_pct").min().over("target"))
+                          .alias("chosen"))
+            .with_columns(pl.when("chosen").then(pl.lit(CHOSEN)).otherwise(pl.lit(NOT_CHOSEN)).alias("choice")))
+
+
+def model_choice_chart(t: dict) -> alt.TopLevelMixin:
+    df = model_choice_data()
+    color = alt.Scale(domain=[CHOSEN, NOT_CHOSEN], range=[t["series1"], t["axis"]])
+    panels = []
+    for i, target in enumerate(TARGETS):
+        data = df.filter(pl.col("target") == target).sort("typical_error_pct")
+        ref = data.row(0, named=True)
+        step = next(s for s in (1, 2, 5, 10) if data["error_pct"].max() * 1.15 / s <= 4)
+        high = math.ceil(data["error_pct"].max() * 1.15 / step) * step
+        x = alt.X("error_pct:Q", title="Typical error on held-out months (%)", scale=alt.Scale(domain=[0, high]),
+                  axis=alt.Axis(values=list(range(0, high + 1, step)), labelExpr="datum.value + '%'"))
+        y = alt.Y("label:N", title=None, sort=data["label"].to_list(),
+                  axis=alt.Axis(ticks=False, domain=False, labelColor=t["ink2"], labelPadding=6, labelLimit=240))
+        legend = alt.Legend(title=None, orient="top", direction="horizontal") if i == 0 else None
+        bars = alt.Chart(data).mark_bar(height=11, cornerRadiusEnd=4).encode(
+            x=x, y=y, color=alt.Color("choice:N", scale=color, legend=legend),
+            tooltip=[alt.Tooltip("target:N", title="Target"), alt.Tooltip("label:N", title="Model"),
+                     alt.Tooltip("error_pct:Q", title="Typical error (%)", format=".2f")])
+        values = alt.Chart(data).mark_text(align="left", dx=4, fontSize=10, color=t["ink2"]).encode(
+            x=x, y=y, text=alt.Text("error_pct:Q", format=".2f"))
+        rule = alt.Chart(data.head(1)).mark_rule(color=t["muted"], strokeDash=[4, 3]).encode(x="reference_pct:Q")
+        subtitle = (f"dashed: best model of the first comparison ({ref['reference_label'].lower()}, "
+                    f"{ref['reference_pct']:.1f}%)")
+        panels.append(alt.layer(rule, bars, values).properties(
+            width=190, height=alt.Step(15),
+            title=alt.Title(target, subtitle=subtitle, fontSize=12, subtitleFontSize=10, anchor="start")))
+    return alt.vconcat(alt.hconcat(*panels[:2], spacing=30), alt.hconcat(*panels[2:], spacing=30), spacing=20)
+
+
+def model_choice_table() -> pl.DataFrame:
+    return model_choice_data().sort("target", "typical_error_pct").select(
+        pl.col("target").alias("Target"), pl.col("label").alias("Model"),
+        pl.col("error_pct").alias("Typical error on held-out months (%)"),
+        pl.col("chosen").alias("Chosen"))
 
 
 CHECK_KINDS = {"all weeks": "All weeks", "fully in session": "Fully in session",
@@ -2634,6 +2789,16 @@ SECTION_F = {
                       "single one's lead is partly luck. The table gives each change in error with its 95% interval "
                       "from resampling months."],
             "chart": model_search_chart, "table": model_search_table,
+        },
+        {
+            "name": "f33_model_choice",
+            "title": "Choosing the travel model: the lowest error on months it never saw",
+            "question": "Which model predicts weekly travel best on data it was not fitted on?",
+            "notes": ["Each calendar month is held out in turn, with the week on either side, and predicted by a "
+                      "model fitted on the other weeks; the typical error on those months, with the extra inputs. "
+                      "Every setting and stacking weight is chosen within the training weeks. For each target the "
+                      "model with the lowest error is chosen (blue)."],
+            "chart": model_choice_chart, "table": model_choice_table,
         },
         {
             "name": "f23_stack_checks",

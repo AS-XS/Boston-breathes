@@ -237,3 +237,18 @@ def test_model_search_chart_shows_every_model_with_both_sets_of_inputs():
         len(fig.TARGETS) * len(fig.SEARCH_MODELS))
     reference = df.filter((pl.col("model") == pl.col("reference")) & (pl.col("inputs") == "the comparison's"))
     assert len(reference) == len(fig.TARGETS) and (reference["change_pct"] == 0).all()
+
+
+def test_index_example_adds_up_to_the_published_index():
+    rows = fig.index_function_data()
+    week = fig.presence_data().filter(pl.col("week_start") == fig.INDEX_EXAMPLE_WEEK)
+    assert rows.height == fig.INDEX_EXAMPLE_ROWS + 1
+    assert round(rows["students_in_session"].sum() / rows["in_person"].sum(), 4) == week["presence_index"].item()
+
+
+def test_model_choice_picks_the_lowest_error_for_each_target():
+    models = fig.model_choice_data()
+    chosen = models.filter(pl.col("chosen"))
+    assert sorted(chosen["target"]) == sorted(fig.TARGETS)
+    for row in chosen.iter_rows(named=True):
+        assert row["typical_error_pct"] == models.filter(pl.col("target") == row["target"])["typical_error_pct"].min()
